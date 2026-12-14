@@ -4,75 +4,95 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1회차 · 스마트폰 기본기 & 눈 편한 설정</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Jua (친근한 제목용), Noto Sans KR (가독성 높은 본문용) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-
   <style>
     :root {
-      --bg-cream: #FDF9F2;
-      --ribbon-pink: #F27D82;
-      --highlight-red: #E53935;
-      --mint-soft: #E3F4EC;
-      --apricot-soft: #FFF0E0;
-      --postit-yellow: #FFF8C5;
+      --bg-cream: #FFF9F0;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --ribbon-pink: #FB7185;
+      --ribbon-pink-dark: #F43F5E;
+      --highlight-red: #E11D48;
+      --mint-soft: #E6F6EE;
+      --mint-border: #86EFAC;
+      --apricot-soft: #FFF1E0;
+      --apricot-border: #FDBA74;
+      --postit-yellow: #FEF9C3;
+      --postit-border: #FACC15;
+      --blue-primary: #2563EB;
+      --green-primary: #16A34A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background-color: #2B2A29;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      user-select: none;
-    }
-
-    .font-jua {
-      font-family: 'Jua', sans-serif;
-    }
-
-    /* 16:9 프레젠테이션 무대 */
-    #stage-wrapper {
-      width: 100vw;
-      height: 100vh;
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #262626;
+      color: var(--text-dark);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px;
-      box-sizing: border-box;
+      padding: 12px 12px 84px 12px;
+      overflow-x: hidden;
     }
 
-    #slide-deck {
+    .font-jua {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+    }
+
+    /* 16:9 프레젠테이션 무대 */
+    .deck-container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1240px;
       aspect-ratio: 16 / 9;
-      max-height: calc(100vh - 92px);
+      min-height: 620px;
       background-color: var(--bg-cream);
-      border-radius: 24px;
+      border-radius: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      border: 4px solid #FDE68A;
     }
 
-    /* 슬라이드 전환 */
+    /* 상단 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #F3E8D2;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #FB7185, #E11D48);
+      transition: width 0.3s ease;
+    }
+
+    /* 개별 슬라이드 */
     .slide {
       display: none;
-      width: 100%;
-      height: 100%;
-      padding: 36px 48px 28px 48px;
-      box-sizing: border-box;
-      animation: fadeSlide 0.28s ease-out;
+      flex: 1;
+      padding: 26px 38px 24px 38px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease-out;
     }
 
     .slide.active {
       display: flex;
-      flex-direction: column;
     }
 
     @keyframes fadeSlide {
@@ -80,722 +100,1795 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 분홍색 리본형 소제목 태그 */
+    /* 슬라이드 헤더 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* 분홍 리본 소제목 태그 */
     .ribbon-tag {
       display: inline-flex;
       align-items: center;
-      background-color: var(--ribbon-pink);
+      background: linear-gradient(135deg, #FB7185, #F472B6);
       color: #ffffff;
       font-family: 'Jua', sans-serif;
-      font-size: 1.65rem;
-      padding: 10px 44px 10px 24px;
-      clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 50%, 100% 100%, 0 100%);
-      box-shadow: 0 4px 10px rgba(242, 125, 130, 0.35);
-      letter-spacing: 0.5px;
+      font-size: 1.55rem;
+      padding: 8px 42px 8px 22px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      letter-spacing: 0.4px;
     }
 
-    /* 빨간 테두리 강조 박스 + 번호 배지 */
-    .red-focus-box {
-      border: 3.5px solid var(--highlight-red) !important;
-      background-color: rgba(229, 57, 53, 0.08) !important;
-      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.18);
-      transform: scale(1.04);
-      z-index: 20;
+    .page-chip {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      color: #4B5563;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
     }
 
-    .red-badge {
-      position: absolute;
-      top: -13px;
-      left: -13px;
-      width: 30px;
-      height: 30px;
-      border-radius: 9999px;
-      background-color: var(--highlight-red);
-      color: #fff;
+    /* 버튼 공통 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-setting {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-setting:hover {
+      background: #FDE68A;
+    }
+
+    /* 포스트잇 생생 생활 정보 박스 */
+    .postit-box {
+      background-color: var(--postit-yellow);
+      border: 2.5px solid var(--postit-border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 4px 5px 0 rgba(234, 179, 8, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .postit-badge {
+      display: inline-block;
+      background: #FACC15;
+      color: #1F2937;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    /* ================= SLIDE 1: 표지 + QR + 현황판 ================= */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.05fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: #065F46;
+      border: 2px solid var(--mint-border);
       font-weight: 900;
       font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cover-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.85rem;
+      line-height: 1.22;
+      color: #111827;
+    }
+
+    .cover-title span {
+      color: var(--highlight-red);
+    }
+
+    .cover-sub {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .goal-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      border: 2.5px solid transparent;
+    }
+
+    .goal-card.apricot {
+      background: var(--apricot-soft);
+      border-color: var(--apricot-border);
+    }
+
+    .goal-card.mint {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .goal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-circle.green {
+      background: var(--green-primary);
+    }
+
+    .goal-head h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .goal-card p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #374151;
+      padding-left: 40px;
+    }
+
+    /* QR 카드 */
+    .qr-card {
+      background: #ffffff;
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(251, 113, 133, 0.14);
+    }
+
+    .qr-chip {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box {
+      width: 196px;
+      height: 196px;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-      z-index: 30;
+      margin-bottom: 12px;
     }
 
-    /* 흰 바탕 + 빨간 테두리 알약(pill) 말풍선 */
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
     .pill-callout {
-      background-color: #ffffff;
+      display: inline-block;
+      background: #ffffff;
       border: 3px solid var(--highlight-red);
-      color: #1F2937;
-      border-radius: 9999px;
-      padding: 6px 18px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 6px 14px rgba(229, 57, 53, 0.22);
+      color: #111827;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 12px rgba(225, 29, 72, 0.18);
       white-space: nowrap;
-      animation: popIn 0.25s ease-out;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.88); }
-      to { opacity: 1; transform: scale(1); }
+    .qr-help {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 10px;
+      line-height: 1.4;
     }
 
-    /* 점선 연결선 */
-    .dotted-line-v {
-      width: 0;
-      height: 22px;
-      border-left: 3.5px dotted var(--highlight-red);
-      margin: 0 auto;
+    .qr-help strong {
+      color: var(--highlight-red);
     }
 
-    /* 노란 포스트잇 팁 박스 */
-    .postit-box {
-      background-color: var(--postit-yellow);
-      border: 2px solid #F2D86B;
-      border-radius: 18px;
-      box-shadow: 4px 6px 0px rgba(235, 198, 65, 0.35);
+    /* 실시간 출석 현황판 */
+    .board-card {
+      background: #ffffff;
+      border: 3px solid #22C55E;
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.12);
+      min-height: 0;
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .board-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .count-badge {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+
+    .mini-btn:hover {
+      background: #F3F4F6;
+    }
+
+    .mini-btn.green {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .mini-btn.amber {
+      background: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+
+    .mini-btn.blue {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      color: #1D4ED8;
+    }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attendee-list {
+      flex: 1;
+      background: var(--bg-cream);
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 10px;
+      overflow-y: auto;
+      min-height: 120px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .name-chip .chip-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+    }
+
+    .question-box {
+      margin-top: 10px;
+      background: var(--postit-yellow);
+      border: 2px solid #FDE047;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .question-box-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #854D0E;
+      margin-bottom: 3px;
+    }
+
+    .question-box-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1F2937;
+      line-height: 1.35;
+    }
+
+    /* ================= SLIDE 2 & 3: 2단 실습 레이아웃 ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 12px;
+    }
+
+    .lead-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .lead-text .accent {
+      color: var(--highlight-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* 상단 바 기능 목록 버튼 */
+    .quick-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .quick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .quick-item.active {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.14);
+    }
+
+    .quick-item-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #111827;
+    }
+
+    .quick-item-desc {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .btn-next-focus {
+      width: 100%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #9F1239;
+    }
+
+    .btn-next-focus:hover {
+      background: #BE123C;
     }
 
     /* 가상 스마트폰 목업 */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
     .phone-frame {
       width: 330px;
-      height: 100%;
-      max-height: 540px;
-      background-color: #1A1C1E;
+      height: 495px;
+      background: #18181B;
       border-radius: 38px;
       padding: 12px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
     .phone-screen {
       flex: 1;
-      background-color: #F4F5F7;
+      background: #F3F4F6;
       border-radius: 28px;
-      overflow: hidden;
+      padding: 14px 14px 10px 14px;
       display: flex;
       flex-direction: column;
       position: relative;
+      overflow: hidden;
     }
 
-    /* 커스텀 슬라이더 (슬라이드 3) */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #4B5563;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+
+    .callout-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .dotted-line {
+      width: 0;
+      height: 14px;
+      border-left: 3.5px dotted var(--highlight-red);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 6px 0 12px 0;
+    }
+
+    .phone-tile {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid transparent;
+      border-radius: 16px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .phone-tile .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      background: #E5E7EB;
+    }
+
+    .phone-tile .icon-circle.on {
+      background: var(--blue-primary);
+      color: #ffffff;
+    }
+
+    .phone-tile .tile-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #1F2937;
+      text-align: center;
+    }
+
+    .red-focus-box {
+      border: 3.5px solid var(--highlight-red) !important;
+      background: #FFF1F2 !important;
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.18);
+      transform: scale(1.04);
+      z-index: 10;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .brightness-box {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid transparent;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: auto;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .brightness-bar-track {
+      height: 10px;
+      background: #DBEAFE;
+      border-radius: 999px;
+      position: relative;
+      flex: 1;
+    }
+
+    .brightness-bar-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--blue-primary);
+      border-radius: 999px;
+    }
+
+    .brightness-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      position: absolute;
+      top: 50%;
+      left: 68%;
+      transform: translate(-50%, -50%);
+    }
+
+    .nav-bar-mock {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 8px;
+      border-top: 1.5px solid #E5E7EB;
+      color: #6B7280;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    /* ================= SLIDE 3: 글자 크기 조절 ================= */
+    .step-card {
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-card.highlight {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+    }
+
+    .step-title {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #111827;
+    }
+
+    .step-desc {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .font-preview-box {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      border-radius: 18px;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+
+    .font-control-box {
+      position: relative;
+      background: #ffffff;
+      border: 3.5px solid var(--highlight-red);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .size-step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #EFF6FF;
+      border: 2px solid #93C5FD;
+      color: #1D4ED8;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
     input[type="range"].senior-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 100%;
+      flex: 1;
       height: 10px;
       background: #CBD5E1;
-      border-radius: 9999px;
+      border-radius: 999px;
       outline: none;
     }
 
     input[type="range"].senior-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: #2563EB;
-      border: 4px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.5);
+      background: var(--blue-primary);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
       cursor: pointer;
     }
 
-    /* QR 캔버스 선명도 유지 */
-    #qr-canvas {
-      width: 164px;
-      height: 164px;
-      image-rendering: pixelated;
-      border-radius: 12px;
+    .bold-toggle-row {
       background: #ffffff;
+      border: 2px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
     }
 
-    /* A4 인쇄 전용 스타일 */
-      <!-- ================= SLIDE 1: 표지 & QR 출석 + 실시간 현황판 ================= -->
-      <section id="slide-1" class="slide justify-between">
-        <div class="flex items-center justify-between gap-2">
-          <span class="px-4 py-1 rounded-full bg-[#E3F4EC] text-emerald-800 font-bold text-base">
-            주 1회 어르신 스마트폰 교실 · 6회 로테이션
-          </span>
-          <div class="flex items-center gap-3">
-            <button onclick="toggleConfigPanel()" class="px-3.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-stone-800 font-bold text-sm border border-amber-300 transition">
-              ⚙️ 출석·연동 설정
-            </button>
-            <span class="text-stone-500 font-bold text-lg">1 / 6</span>
-          </div>
+    .switch-btn {
+      width: 54px;
+      height: 30px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      position: relative;
+      padding: 3px;
+      transition: background-color 0.2s;
+    }
+
+    .switch-btn.on {
+      background: var(--blue-primary);
+    }
+
+    .switch-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s;
+    }
+
+    .switch-btn.on .switch-knob {
+      transform: translateX(24px);
+    }
+
+    /* ================= SLIDE 4: 용어 정리 (2x3 그리드) ================= */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .vocab-card {
+      background: #ffffff;
+      border: 2.5px solid #FDE68A;
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vocab-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--apricot-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+
+    .vocab-card h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      color: #111827;
+    }
+
+    .vocab-card p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    /* ================= SLIDE 5: 깜짝 퀴즈 2문제 ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-q-badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt-btn {
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 14px;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1F2937;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #FFF1F2;
+      border-color: var(--ribbon-pink);
+    }
+
+    .quiz-feedback {
+      min-height: 54px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .quiz-feedback.correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    /* ================= SLIDE 6: 핵심요약 & A4 인쇄 ================= */
+    .summary-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 3.5px solid #1F2937;
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-pill {
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 5px 15px;
+      border-radius: 999px;
+    }
+
+    .summary-pill.green {
+      background: var(--green-primary);
+    }
+
+    .summary-head h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.75rem;
+      color: #111827;
+    }
+
+    .summary-body {
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    .summary-body.apricot {
+      background: var(--apricot-soft);
+    }
+
+    .summary-body.mint {
+      background: var(--mint-soft);
+    }
+
+    .btn-print {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    /* ================= 하단 고정 컨트롤 바 ================= */
+    .control-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      background: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid #3F3F46;
+      border-radius: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: #3F3F46;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    .nav-btn:hover {
+      background: #52525B;
+    }
+
+    .nav-btn.primary {
+      background: var(--ribbon-pink);
+    }
+
+    .nav-btn.primary:hover {
+      background: var(--ribbon-pink-dark);
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3F3F46;
+      color: #D4D4D8;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .dot-btn.active {
+      background: #FACC15;
+      color: #18181B;
+    }
+
+    .slide-counter {
+      color: #F4F4F5;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+
+    /* ================= 설정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 4px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field-group input:focus {
+      border-color: var(--ribbon-pink);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .modal-save-btn {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+    }
+
+    /* ================= 반응형 ================= */
+    @media (max-width: 960px) {
+      .deck-container {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 108px);
+      }
+      .slide {
+        padding: 20px 18px;
+      }
+      .cover-grid,
+      .two-col,
+      .quiz-grid,
+      .vocab-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title {
+        font-size: 2.1rem;
+      }
+      .ribbon-tag {
+        font-size: 1.25rem;
+      }
+      .dot-btn {
+        display: none;
+      }
+    }
+
+    /* ================= A4 요약지 인쇄 전용 ================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .deck-container {
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .progress-track,
+      .control-bar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .slide {
+        display: none !important;
+      }
+      #slide-6 {
+        display: flex !important;
+        padding: 16mm 14mm !important;
+        animation: none !important;
+      }
+      .summary-card {
+        border: 3px solid #000000 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container" aria-label="어르신 스마트폰 교육 1회차 슬라이드">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- ================= SLIDE 1: 표지 + QR 출석부 & 실시간 출석 현황판 ================= -->
+    <section id="slide-1" class="slide active">
+      <div class="slide-header">
+        <span class="round-badge">주 1회 어르신 스마트폰 교실 · 6회 로테이션</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 출석·연동 설정</button>
+          <span class="page-chip">1 / 6</span>
         </div>
-
-        <!-- 강사용 설정 모달/패널 (출석 URL & GAS API URL 즉시 변경) -->
-        <div id="config-panel" class="hidden bg-white border-3 border-[#F27D82] rounded-2xl p-4 my-2 shadow-xl z-40">
-          <div class="flex items-center justify-between mb-2">
-            <span class="font-black text-base text-stone-800">🔧 강사용 출석 QR &amp; 실시간 현황판 설정 (자동 저장됨)</span>
-            <button onclick="toggleConfigPanel()" class="text-sm font-bold text-stone-500 hover:text-stone-800 px-2 py-0.5 rounded bg-stone-100">닫기 ✕</button>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-            <div>
-              <label class="block font-bold text-stone-700 mb-1" for="cfg-qr-url">출석 페이지 주소 (QR에 들어갈 URL)</label>
-              <input id="cfg-qr-url" type="text" class="w-full px-3 py-1.5 border-2 border-stone-300 rounded-xl font-medium text-stone-800" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=1회차" />
-            </div>
-            <div>
-              <label class="block font-bold text-stone-700 mb-1" for="cfg-gas-url">GAS 웹앱 주소 (실시간 현황 조회용)</label>
-              <input id="cfg-gas-url" type="text" class="w-full px-3 py-1.5 border-2 border-stone-300 rounded-xl font-medium text-stone-800" placeholder="https://script.google.com/macros/s/.../exec" />
-            </div>
-          </div>
-          <div class="flex items-center justify-between mt-3">
-            <button onclick="resetDefaultConfig()" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs">
-              기본값 복원
-            </button>
-            <button onclick="saveConfigFromPanel()" class="px-4 py-1.5 rounded-xl bg-[#2E7D32] hover:bg-emerald-800 text-white font-black text-sm shadow">
-              저장 및 QR·현황판 적용
-            </button>
-          </div>
-        </div>
-
-        <div id="cover-main-grid" class="grid grid-cols-12 gap-5 items-stretch flex-1 my-2 min-h-0">
-          <!-- 좌측 5칸: 타이틀 & 1회차 학습 목표 -->
-          <div class="col-span-5 flex flex-col justify-between min-h-0">
-            <div>
-              <div class="ribbon-tag mb-2 text-xl py-1.5 px-8">1회차 · 입문 기본기</div>
-              <h1 class="font-jua text-4xl xl:text-5xl text-stone-800 leading-tight">
-                스마트폰 기본기 &amp;<br />
-                <span class="text-[#E53935]">눈 편한 설정</span>
-              </h1>
-              <p class="text-lg text-stone-600 font-bold mt-2">
-                오늘 딱 2가지만 익히면 스마트폰이 훨씬 편해집니다!
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-2.5 my-2">
-              <div class="bg-[#FFF0E0] border-2 border-amber-200 rounded-2xl p-3.5 shadow-sm">
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center text-base">1</span>
-                  <h2 class="font-jua text-xl text-stone-800">상단 바 끌어내리기</h2>
-                </div>
-                <p class="text-base text-stone-700 font-medium leading-snug">
-                  와이파이, 소리·진동, 손전등, 화면 밝기 조절
-                </p>
-              </div>
-
-              <div class="bg-[#E3F4EC] border-2 border-emerald-200 rounded-2xl p-3.5 shadow-sm">
-                <div class="flex items-center gap-2 mb-1">
-                  <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center text-base">2</span>
-                  <h2 class="font-jua text-xl text-stone-800">글자 크기 키우기</h2>
-                </div>
-                <p class="text-base text-stone-700 font-medium leading-snug">
-                  돋보기 없이도 시원하게 보이도록 글씨 확대
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 중앙 3칸: 출석 QR 코드 -->
-          <div class="col-span-3 flex flex-col items-center justify-center bg-white border-3 border-[#F27D82] rounded-3xl p-3.5 shadow-md text-center">
-            <span class="px-3 py-0.5 rounded-full bg-rose-100 text-rose-700 font-black text-sm mb-2">
-              📱 QR 출석체크
-            </span>
-            <div class="p-2 bg-white border-2 border-stone-200 rounded-2xl mb-2 flex items-center justify-center">
-              <canvas id="qr-canvas" width="164" height="164" aria-label="출석 체크 QR 코드"></canvas>
-            </div>
-            <div class="pill-callout text-xs py-1 px-3 mb-1.5">카메라로 QR을 비춰주세요!</div>
-            <p class="text-xs text-stone-600 font-bold leading-snug">
-              안 되면 <span class="text-[#E53935]">선생님께 말씀해 주세요!</span>
-            </p>
-          </div>
-
-          <!-- 우측 4칸: 실시간 출석 현황판 -->
-          <div class="col-span-4 flex flex-col justify-between bg-white border-3 border-emerald-500 rounded-3xl p-4 shadow-md min-h-0">
-            <div>
-              <div class="flex items-center justify-between gap-1 mb-2">
-                <span class="font-jua text-xl text-stone-800">🙋 오늘 출석 현황</span>
-                <span id="attendance-count-badge" class="px-3 py-0.5 rounded-full bg-emerald-600 text-white font-black text-lg">
-                  0명
-                </span>
-              </div>
-
-              <!-- 새로고침 & 15초 자동갱신 컨트롤 -->
-              <div class="flex items-center justify-between gap-1.5 mb-2 text-xs">
-                <button onclick="fetchAttendanceList(true)" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-black border border-emerald-300 transition">
-                  🔄 지금 새로고침
-                </button>
-                <button id="auto-refresh-btn" onclick="toggleAutoRefresh()" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold border border-amber-300 transition">
-                  ⏱️ 자동갱신: ON (15초)
-                </button>
-              </div>
-              <div id="attendance-meta" class="text-[11px] text-stone-500 font-medium mb-2 truncate">
-                GAS 주소를 연결하거나 샘플로 확인해 보세요
-              </div>
-            </div>
-
-            <!-- 출석자 칩 목록 -->
-            <div id="attendance-list-area" class="flex-1 overflow-y-auto bg-[#FDF9F2] border border-amber-200 rounded-2xl p-2.5 min-h-[110px]">
-              <div class="text-sm text-stone-500 font-bold text-center py-6">
-                출석 명단을 불러오는 중...
-              </div>
-            </div>
-
-            <!-- 오늘 궁금한 점 요약 + 샘플 버튼 -->
-            <div class="mt-2 pt-2 border-t border-stone-200">
-              <div class="flex items-center justify-between text-xs font-bold text-stone-700 mb-1">
-                <span>💬 오늘 궁금한 점 요약</span>
-                <button onclick="loadSampleAttendance()" class="text-blue-600 hover:underline font-black">
-                  샘플 데이터 보기
-                </button>
-              </div>
-              <p id="question-summary" class="text-xs font-bold text-stone-800 bg-[#FFF8C5] border border-amber-300 rounded-xl px-2.5 py-1.5 leading-snug line-clamp-2">
-                아직 등록된 질문이 없습니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 2: 실습 1 - 상단 바 끌어내리기 ================= -->
-      <section id="slide-2" class="slide">
-        <div class="flex items-center justify-between mb-3">
-          <div class="ribbon-tag">실습 1 · 상단 메뉴 이용하기</div>
-          <span class="text-stone-500 font-bold text-lg">2 / 6</span>
-        </div>
-
-        <div class="grid grid-cols-12 gap-6 flex-1 min-h-0">
-          <!-- 좌측 40%: 단계별 버튼 설명 -->
-          <div class="col-span-5 flex flex-col justify-between min-h-0">
-            <p class="text-xl text-stone-700 font-bold leading-snug mb-2">
-              화면 맨 위를 손가락으로 <span class="text-[#E53935] underline decoration-2">쓱~ 끌어내리면</span><br />
-              자주 쓰는 6가지 버튼이 나옵니다.
-            </p>
-
-            <div class="flex flex-col gap-2 overflow-y-auto pr-1" id="quick-list">
-              <button onclick="highlightQuick(1)" id="qbtn-1" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">1</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">와이파이 (Wi-Fi)</span>
-                  <span class="block text-sm text-stone-600">무료 인터넷 켜고 끄기</span>
-                </div>
-              </button>
-
-              <button onclick="highlightQuick(2)" id="qbtn-2" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">2</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">소리 / 진동 / 무음</span>
-                  <span class="block text-sm text-stone-600">장소에 맞게 벨소리 바꾸기</span>
-                </div>
-              </button>
-
-              <button onclick="highlightQuick(3)" id="qbtn-3" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">3</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">손전등</span>
-                  <span class="block text-sm text-stone-600">어두울 때 후레쉬 켜기</span>
-                </div>
-              </button>
-
-              <button onclick="highlightQuick(4)" id="qbtn-4" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">4</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">모바일 데이터</span>
-                  <span class="block text-sm text-stone-600">밖에서 인터넷 쓸 때 켜두기</span>
-                </div>
-              </button>
-
-              <button onclick="highlightQuick(5)" id="qbtn-5" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">5</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">QR 스캐너</span>
-                  <span class="block text-sm text-stone-600">출석 QR코드 바로 찍기</span>
-                </div>
-              </button>
-
-              <button onclick="highlightQuick(6)" id="qbtn-6" class="quick-btn text-left px-4 py-2.5 rounded-xl border-2 border-stone-200 bg-white hover:border-[#E53935] transition flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-[#E53935] text-white font-black flex items-center justify-center shrink-0">6</span>
-                <div>
-                  <span class="font-black text-lg text-stone-800">화면 밝기 조절</span>
-                  <span class="block text-sm text-stone-600">파란 점을 좌우로 밀어 밝기 맞추기</span>
-                </div>
-              </button>
-            </div>
-
-            <div class="mt-3 flex gap-2">
-              <button onclick="nextQuickHighlight()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#E53935] hover:bg-red-700 text-white font-black text-lg shadow transition">
-                👉 다음 버튼 강조하기
-              </button>
-            </div>
-          </div>
-
-          <!-- 우측 60%: 갤럭시 스타일 가상 스마트폰 목업 -->
-          <div class="col-span-7 flex items-center justify-center relative">
-            <div class="phone-frame">
-              <div class="phone-screen p-4">
-                <!-- 상태 표시줄 -->
-                <div class="flex justify-between items-center text-xs font-bold text-stone-600 mb-2 px-1">
-                  <span>오전 10:10</span>
-                  <span>5G · 98% 🔋</span>
-                </div>
-
-                <!-- 끌어내리기 알약 안내 -->
-                <div class="flex flex-col items-center mb-2">
-                  <div class="w-12 h-1.5 bg-stone-300 rounded-full mb-1"></div>
-                  <span id="phone-callout" class="pill-callout text-sm py-1 px-4">
-                    ① 와이파이: 무료 인터넷 켜기
-                  </span>
-                  <div class="dotted-line-v" style="height: 12px;"></div>
-                </div>
-
-                <!-- 퀵 패널 3x2 그리드 -->
-                <div class="grid grid-cols-3 gap-3 my-1">
-                  <!-- 1. 와이파이 -->
-                  <div id="tile-1" onclick="highlightQuick(1)" class="relative cursor-pointer rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white border-2 border-transparent transition-all">
-                    <span id="badge-1" class="red-badge">1</span>
-                    <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xl mb-1">📶</div>
-                    <span class="text-xs font-black text-stone-800">와이파이</span>
-                  </div>
-
-                  <!-- 2. 소리 -->
-                  <div id="tile-2" onclick="highlightQuick(2)" class="relative cursor-pointer rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white border-2 border-transparent transition-all">
-                    <span id="badge-2" class="red-badge hidden">2</span>
-                    <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xl mb-1">🔊</div>
-                    <span class="text-xs font-black text-stone-800">소리/진동</span>
-                  </div>
-
-                  <!-- 3. 손전등 -->
-                  <div id="tile-3" onclick="highlightQuick(3)" class="relative cursor-pointer rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white border-2 border-transparent transition-all">
-                    <span id="badge-3" class="red-badge hidden">3</span>
-                    <div class="w-12 h-12 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-2xl mb-1">🔦</div>
-                    <span class="text-xs font-black text-stone-800">손전등</span>
-                  </div>
-
-                  <!-- 4. 모바일 데이터 -->
-                  <div id="tile-4" onclick="highlightQuick(4)" class="relative cursor-pointer rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white border-2 border-transparent transition-all">
-                    <span id="badge-4" class="red-badge hidden">4</span>
-                    <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center text-2xl mb-1">⇅</div>
-                    <span class="text-xs font-black text-stone-800">모바일 데이터</span>
-                  </div>
-
-                  <!-- 5. QR 스캐너 -->
-                  <div id="tile-5" onclick="highlightQuick(5)" class="relative cursor-pointer rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white border-2 border-transparent transition-all">
-                    <span id="badge-5" class="red-badge hidden">5</span>
-                    <div class="w-12 h-12 rounded-full bg-stone-200 text-stone-700 flex items-center justify-center text-2xl mb-1">📷</div>
-                    <span class="text-xs font-black text-stone-800">QR 스캐너</span>
-                  </div>
-
-                  <!-- 블루투스 (보조) -->
-                  <div class="rounded-2xl p-2.5 flex flex-col items-center justify-center bg-white/60 opacity-60">
-                    <div class="w-12 h-12 rounded-full bg-stone-200 text-stone-500 flex items-center justify-center text-xl mb-1">ᛒ</div>
-                    <span class="text-xs font-bold text-stone-500">블루투스</span>
-                  </div>
-                </div>
-
-                <!-- 6. 밝기 조절 바 -->
-                <div id="tile-6" onclick="highlightQuick(6)" class="relative cursor-pointer mt-auto mb-3 p-3 rounded-2xl bg-white border-2 border-transparent transition-all">
-                  <span id="badge-6" class="red-badge hidden">6</span>
-                  <div class="flex items-center gap-3">
-                    <span class="text-xl">☀️</span>
-                    <div class="flex-1 h-2.5 bg-blue-100 rounded-full relative">
-                      <div class="w-2/3 h-full bg-blue-500 rounded-full"></div>
-                      <div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow absolute top-1/2 -translate-y-1/2 left-2/3 -translate-x-1/2"></div>
-                    </div>
-                  </div>
-                  <p class="text-center text-xs font-bold text-stone-500 mt-1">← 어둡게 · 화면 밝기 · 밝게 →</p>
-                </div>
-
-                <!-- 하단 네비게이션 바 -->
-                <div class="flex justify-around items-center pt-2 border-t border-stone-200 text-stone-500 font-bold text-lg">
-                  <span>III</span>
-                  <span>◯</span>
-                  <span>&lt;</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 3: 실습 2 - 글자 크기 키우기 (인터랙티브) ================= -->
-      <section id="slide-3" class="slide">
-        <div class="flex items-center justify-between mb-3">
-          <div class="ribbon-tag">실습 2 · 글자 크기 키우기</div>
-          <span class="text-stone-500 font-bold text-lg">3 / 6</span>
-        </div>
-
-        <div class="grid grid-cols-12 gap-8 flex-1 min-h-0 items-center">
-          <!-- 좌측 40%: 3단계 큰 글씨 안내 -->
-          <div class="col-span-5 flex flex-col gap-4">
-            <p class="text-2xl font-black text-stone-800 leading-snug">
-              딱 3번만 누르면<br />
-              <span class="text-[#E53935]">글씨가 시원하게</span> 커집니다!
-            </p>
-
-            <div class="bg-white border-2 border-stone-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
-              <span class="w-10 h-10 rounded-full bg-[#E53935] text-white font-black text-xl flex items-center justify-center shrink-0">1</span>
-              <div>
-                <div class="font-black text-xl text-stone-800">⚙️ 설정 누르기</div>
-                <div class="text-base text-stone-600">톱니바퀴 모양 아이콘</div>
-              </div>
-            </div>
-
-            <div class="bg-white border-2 border-stone-200 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
-              <span class="w-10 h-10 rounded-full bg-[#E53935] text-white font-black text-xl flex items-center justify-center shrink-0">2</span>
-              <div>
-                <div class="font-black text-xl text-stone-800">☀️ 디스플레이 누르기</div>
-                <div class="text-base text-stone-600">초록색 해 모양 아이콘</div>
-              </div>
-            </div>
-
-            <div class="bg-white border-2 border-[#E53935] rounded-2xl p-4 flex items-center gap-4 shadow-md">
-              <span class="w-10 h-10 rounded-full bg-[#E53935] text-white font-black text-xl flex items-center justify-center shrink-0">3</span>
-              <div>
-                <div class="font-black text-xl text-[#E53935]">가 글자 크기와 스타일</div>
-                <div class="text-base text-stone-700 font-bold">파란 동그라미를 오른쪽으로 밀기!</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 우측 60%: 실시간 글자 크기 시뮬레이션 스마트폰 -->
-          <div class="col-span-7 flex items-center justify-center">
-            <div class="phone-frame" style="width: 360px;">
-              <div class="phone-screen p-5 flex flex-col justify-between bg-[#F7F8FA]">
-                <!-- 앱 헤더 -->
-                <div class="flex items-center gap-2 pb-3 border-b border-stone-200">
-                  <span class="text-xl font-bold text-stone-600">&lt;</span>
-                  <span class="text-lg font-black text-stone-800">글자 크기와 스타일</span>
-                </div>
-
-                <!-- 미리보기 영역 -->
-                <div class="bg-white rounded-2xl p-5 my-3 border border-stone-200 flex-1 flex flex-col items-center justify-center text-center overflow-hidden">
-                  <p id="preview-text" class="font-bold text-stone-900 leading-snug transition-all duration-150" style="font-size: 20px;">
-                    글자가 이 크기로<br />표시됩니다.<br />
-                    <span class="text-blue-600">010-1234-5678</span>
-                  </p>
-                </div>
-
-                <!-- 알약 말풍선 -->
-                <div class="flex flex-col items-center -mb-1">
-                  <div class="pill-callout text-sm py-1 px-4">오른쪽으로 밀어보세요 👉</div>
-                  <div class="dotted-line-v" style="height: 14px;"></div>
-                </div>
-
-                <!-- 글자 크기 조절 박스 -->
-                <div class="relative bg-white rounded-2xl p-4 border-4 border-[#E53935] shadow-md">
-                  <span class="red-badge">4</span>
-                  <div class="flex justify-between items-center mb-2">
-                    <span class="font-black text-stone-800">글자 크기</span>
-                    <span id="font-level-label" class="text-sm font-black text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">보통 (3단계)</span>
-                  </div>
-                  <div class="flex items-center gap-3">
-                    <span class="font-bold text-sm text-stone-600">가</span>
-                    <input
-                      id="font-slider"
-                      type="range"
-                      min="1"
-                      max="6"
-                      value="3"
-                      class="senior-slider flex-1"
-                      oninput="updateFontSize(this.value)"
-                    />
-                    <span class="font-black text-3xl text-stone-900">가</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 4: 꿀팁 용어 정리 & 생생 생활 정보 ================= -->
-      <section id="slide-4" class="slide justify-between">
-        <div class="flex items-center justify-between">
-          <div class="ribbon-tag">꿀팁! 스마트폰 기초 용어 정리</div>
-          <span class="text-stone-500 font-bold text-lg">4 / 6</span>
-        </div>
-
-        <!-- 상단 용어 4가지 -->
-        <div class="grid grid-cols-2 gap-4 my-3 flex-1">
-          <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-[#FFF0E0] flex items-center justify-center text-4xl shrink-0">👆</div>
-            <div>
-              <h3 class="font-jua text-3xl text-stone-800">터치 (Touch)</h3>
-              <p class="text-lg text-stone-600 font-medium mt-1">스마트폰 화면을 손가락으로 <strong class="text-stone-900">살짝 누르는 것</strong></p>
-            </div>
-          </div>
-
-          <div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-[#E3F4EC] flex items-center justify-center text-4xl shrink-0">📶</div>
-            <div>
-              <h3 class="font-jua text-3xl text-stone-800">와이파이 (Wi-Fi)</h3>
-              <p class="text-lg text-stone-600 font-medium mt-1">공유기를 통해 <strong class="text-emerald-700">요금 없이 무료로</strong> 인터넷을 쓰는 기능</p>
-            </div>
-          </div>
-
-          <div class="bg-white border-2 border-sky-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-sky-50 flex items-center justify-center text-4xl shrink-0">📡</div>
-            <div>
-              <h3 class="font-jua text-3xl text-stone-800">데이터 (LTE / 5G)</h3>
-              <p class="text-lg text-stone-600 font-medium mt-1">와이파이가 없는 밖에서 <strong class="text-sky-700">통신사 요금으로</strong> 쓰는 인터넷</p>
-            </div>
-          </div>
-
-          <div class="bg-white border-2 border-rose-200 rounded-2xl p-5 flex items-center gap-4 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-rose-50 flex items-center justify-center text-4xl shrink-0">🏠</div>
-            <div>
-              <h3 class="font-jua text-3xl text-stone-800">홈 화면</h3>
-              <p class="text-lg text-stone-600 font-medium mt-1">스마트폰을 켰을 때 가장 먼저 나오는 <strong class="text-rose-700">기본 첫 화면</strong></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 하단 노란색 포스트잇 '생생 사용 생활 정보!' -->
-        <div class="postit-box p-5 flex items-center gap-5">
-          <div class="text-5xl shrink-0">💡</div>
-          <div>
-            <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-stone-900 font-black text-base mb-1">
-              생생 사용 생활 정보!
-            </div>
-            <p class="text-xl font-bold text-stone-800 leading-snug">
-              버스·지하철·병원 같은 공공장소에서는 상단 바를 내려 <span class="text-[#E53935] underline">진동 모드</span>로 바꾸어 주세요.<br />
-              통화가 꼭 필요할 때는 작은 목소리로 짧게 통화하는 것이 멋진 스마트폰 예절입니다!
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 5: 깜짝 미션 수행하기! (인터랙티브 퀴즈) ================= -->
-      <section id="slide-5" class="slide justify-between">
-        <div class="flex items-center justify-between">
-          <div class="ribbon-tag">깜짝 미션 수행하기!</div>
-          <span class="text-stone-500 font-bold text-lg">5 / 6</span>
-        </div>
-
-        <div class="flex-1 flex flex-col justify-center max-w-4xl mx-auto w-full">
-          <div class="bg-white border-4 border-amber-300 rounded-3xl p-6 shadow-md mb-5 text-center">
-            <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-black text-lg mb-2">
-              📝 오늘 배운 내용 확인 퀴즈
-            </span>
-            <h2 class="font-jua text-4xl text-stone-800 leading-snug">
-              영화관이나 버스에서 스마트폰 소리는<br />어떻게 해야 할까요?
-            </h2>
-          </div>
-
-          <!-- 4지선다 보기 -->
-          <div class="grid grid-cols-2 gap-4">
-            <button onclick="checkQuiz(1, false)" class="quiz-opt bg-white hover:bg-rose-50 border-3 border-stone-300 rounded-2xl p-5 text-left transition flex items-center gap-4 shadow-sm">
-              <span class="w-11 h-11 rounded-full bg-stone-200 font-black text-2xl flex items-center justify-center shrink-0">①</span>
-              <span class="text-2xl font-bold text-stone-800">벨소리를 가장 크게 키운다</span>
-            </button>
-
-            <button onclick="checkQuiz(2, true)" class="quiz-opt bg-white hover:bg-emerald-50 border-3 border-stone-300 rounded-2xl p-5 text-left transition flex items-center gap-4 shadow-sm">
-              <span class="w-11 h-11 rounded-full bg-stone-200 font-black text-2xl flex items-center justify-center shrink-0">②</span>
-              <span class="text-2xl font-bold text-stone-800">진동이나 무음 모드로 바꾼다</span>
-            </button>
-
-            <button onclick="checkQuiz(3, false)" class="quiz-opt bg-white hover:bg-rose-50 border-3 border-stone-300 rounded-2xl p-5 text-left transition flex items-center gap-4 shadow-sm">
-              <span class="w-11 h-11 rounded-full bg-stone-200 font-black text-2xl flex items-center justify-center shrink-0">③</span>
-              <span class="text-2xl font-bold text-stone-800">영화 보면서 크게 전화한다</span>
-            </button>
-
-            <button onclick="checkQuiz(4, false)" class="quiz-opt bg-white hover:bg-rose-50 border-3 border-stone-300 rounded-2xl p-5 text-left transition flex items-center gap-4 shadow-sm">
-              <span class="w-11 h-11 rounded-full bg-stone-200 font-black text-2xl flex items-center justify-center shrink-0">④</span>
-              <span class="text-2xl font-bold text-stone-800">손전등을 켜서 흔든다</span>
-            </button>
-          </div>
-
-          <!-- 피드백 박스 -->
-          <div id="quiz-feedback" class="mt-5 min-h-[72px] rounded-2xl p-4 flex items-center justify-center text-2xl font-black transition-all opacity-0">
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SLIDE 6: 오늘의 핵심요약 & A4 인쇄 ================= -->
-      <section id="slide-6" class="slide justify-between">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <div class="ribbon-tag">1회차 · 오늘의 핵심요약</div>
-          </div>
-          <div class="flex items-center gap-3 no-print">
-            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg shadow flex items-center gap-2 transition">
-              🖨️ A4 요약지 인쇄하기
-            </button>
-            <span class="text-stone-500 font-bold text-lg">6 / 6</span>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-5 flex-1 justify-center">
-          <!-- 요약 카드 1 -->
-          <div class="bg-white border-4 border-stone-800 rounded-3xl p-6 shadow-sm">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="px-4 py-1 rounded-full bg-[#E53935] text-white font-black text-xl">핵심 1</span>
-              <h2 class="font-jua text-3xl text-stone-900">상단 바 끌어내리기 (와이파이 · 진동 · 밝기)</h2>
-            </div>
-            <div class="bg-[#FFF0E0] rounded-2xl p-4 text-2xl font-black text-stone-900 leading-relaxed">
-              ① 화면 맨 위를 손가락으로 아래로 쓱~ 끌어내리기<br />
-              ② <span class="text-blue-700">[와이파이]</span> · <span class="text-[#E53935]">[소리/진동]</span> · <span class="text-amber-700">[손전등]</span> 눌러서 켜고 끄기
-            </div>
-          </div>
-
-          <!-- 요약 카드 2 -->
-          <div class="bg-white border-4 border-stone-800 rounded-3xl p-6 shadow-sm">
-            <div class="flex items-center gap-3 mb-3">
-              <span class="px-4 py-1 rounded-full bg-emerald-600 text-white font-black text-xl">핵심 2</span>
-              <h2 class="font-jua text-3xl text-stone-900">글자 크기 크게 바꾸기</h2>
-            </div>
-            <div class="bg-[#E3F4EC] rounded-2xl p-4 text-2xl font-black text-stone-900 leading-relaxed">
-              [⚙️ 설정] ➔ [☀️ 디스플레이] ➔ [글자 크기와 스타일]<br />
-              ➔ 파란 동그라미를 <span class="text-[#E53935] underline">오른쪽으로 밀기</span>
-            </div>
-          </div>
-
-          <p class="text-center text-xl font-bold text-stone-600 mt-1">
-            집에서 천천히 한 번 더 눌러보시면 금방 손에 익습니다! 다음 주에 또 만나요 😊
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <!-- 하단 프레젠테이션 조작 바 -->
-    <footer id="control-bar" class="w-full max-w-[1280px] flex items-center justify-between mt-3 px-2 no-print">
-      <button onclick="prevSlide()" class="px-6 py-3 rounded-2xl bg-stone-700 hover:bg-stone-600 text-white font-black text-xl shadow transition flex items-center gap-2">
-        ← 이전
-      </button>
-
-      <div class="flex items-center gap-3">
-        <span id="slide-indicator" class="text-white font-black text-xl tracking-wider bg-stone-800 px-5 py-2 rounded-full">
-          1 / 6
-        </span>
-        <button onclick="toggleFullscreen()" class="px-4 py-2.5 rounded-xl bg-stone-700 hover:bg-stone-600 text-amber-200 font-bold text-base transition" title="전체화면 전환">
-          ⛶ 전체화면
-        </button>
       </div>
 
-      <button onclick="nextSlide()" class="px-6 py-3 rounded-2xl bg-[#F27D82] hover:bg-rose-500 text-white font-black text-xl shadow transition flex items-center gap-2">
-        다음 →
-      </button>
-    </footer>
+      <div class="cover-grid">
+        <!-- 좌측: 제목 및 학습 목표 -->
+        <div class="cover-left">
+          <div>
+            <div class="ribbon-tag" style="margin-bottom:12px;">1회차 · 입문 기본기</div>
+            <h1 class="cover-title">
+              스마트폰 기본기 &amp;<br />
+              <span>눈 편한 설정</span>
+            </h1>
+            <p class="cover-sub">오늘 딱 2가지만 익히면 스마트폰이 훨씬 편해집니다!</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="goal-card apricot">
+              <div class="goal-head">
+                <span class="num-circle">1</span>
+                <h3>상단 바 끌어내리기</h3>
+              </div>
+              <p>와이파이, 소리·진동, 손전등, 화면 밝기 조절</p>
+            </div>
+
+            <div class="goal-card mint">
+              <div class="goal-head">
+                <span class="num-circle green">2</span>
+                <h3>글자 크기 키우기</h3>
+              </div>
+              <p>돋보기 없이도 시원하게 보이도록 글씨 확대</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 중앙: 출석 QR 카드 -->
+        <div class="qr-card">
+          <span class="qr-chip">📱 QR 출석체크</span>
+          <div class="qr-img-box">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fhubert0623.github.io%2FsmartphoneEdu%2F%3Fround%3D1%ED%9A%8C%EC%B0%A8"
+              alt="출석 체크 QR 코드"
+              onerror="this.alt='QR 이미지를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'"
+            />
+          </div>
+          <div class="pill-callout">카메라로 비춰주세요!</div>
+          <p class="qr-help">
+            잘 안 되시면<br />
+            <strong>선생님께 말씀해 주세요!</strong>
+          </p>
+        </div>
+
+        <!-- 우측: 실시간 출석 현황판 -->
+        <div class="board-card">
+          <div>
+            <div class="board-top">
+              <span class="board-title">🙋 오늘 출석 현황</span>
+              <span id="attendance-count" class="count-badge">0명</span>
+            </div>
+
+            <div class="board-controls">
+              <button type="button" class="mini-btn green" onclick="fetchAttendance(true)">🔄 새로고침</button>
+              <button type="button" id="auto-refresh-btn" class="mini-btn amber" onclick="toggleAutoRefresh()">⏱️ 자동갱신 ON (15초)</button>
+              <button type="button" class="mini-btn blue" onclick="showSampleAttendance()">👀 샘플 보기</button>
+            </div>
+
+            <div id="board-meta" class="board-meta">GAS 주소 미설정 · 샘플로 미리 볼 수 있어요</div>
+          </div>
+
+          <div id="attendee-list" class="attendee-list">
+            <div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">
+              출석 명단을 기다리는 중입니다.
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-box-label">💬 오늘 궁금한 점 요약</div>
+            <div id="question-summary" class="question-box-text">아직 등록된 질문이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: 상단 바 끌어내리기 (실습 1) ================= -->
+    <section id="slide-2" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 1 · 상단 메뉴 이용하기</div>
+        <span class="page-chip">2 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            화면 맨 위를 손가락으로 <span class="accent">쓱~ 끌어내리면</span><br />
+            자주 쓰는 6가지 버튼이 나옵니다.
+          </p>
+
+          <div class="quick-list">
+            <button type="button" class="quick-item active" id="qbtn-1" onclick="highlightQuick(1)">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="quick-item-title">와이파이</span>
+                <span class="quick-item-desc">무료 인터넷 켜기</span>
+              </span>
+            </button>
+
+            <button type="button" class="quick-item" id="qbtn-2" onclick="highlightQuick(2)">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="quick-item-title">소리 / 진동</span>
+                <span class="quick-item-desc">벨소리·진동 바꾸기</span>
+              </span>
+            </button>
+
+            <button type="button" class="quick-item" id="qbtn-3" onclick="highlightQuick(3)">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="quick-item-title">손전등</span>
+                <span class="quick-item-desc">어두울 때 후레쉬</span>
+              </span>
+            </button>
+
+            <button type="button" class="quick-item" id="qbtn-4" onclick="highlightQuick(4)">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="quick-item-title">모바일 데이터</span>
+                <span class="quick-item-desc">밖에서 인터넷 쓰기</span>
+              </span>
+            </button>
+
+            <button type="button" class="quick-item" id="qbtn-5" onclick="highlightQuick(5)">
+              <span class="num-circle">5</span>
+              <span>
+                <span class="quick-item-title">QR 스캐너</span>
+                <span class="quick-item-desc">출석 QR 바로 찍기</span>
+              </span>
+            </button>
+
+            <button type="button" class="quick-item" id="qbtn-6" onclick="highlightQuick(6)">
+              <span class="num-circle">6</span>
+              <span>
+                <span class="quick-item-title">화면 밝기</span>
+                <span class="quick-item-desc">좌우로 밀어 조절</span>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-next-focus" onclick="nextQuickHighlight()">👉 다음 버튼 강조하기</button>
+
+          <div class="postit-box">
+            <div style="font-size:2.1rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.98rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                버스·지하철·병원에서는 상단 바를 내려 <span style="color:#E11D48; text-decoration:underline;">진동 모드</span>로 바꾸어 주세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 안드로이드 스마트폰 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="status-bar">
+                <span>오전 10:10</span>
+                <span>5G · 98% 🔋</span>
+              </div>
+
+              <div class="callout-area">
+                <div style="width:44px; height:5px; background:#D1D5DB; border-radius:999px; margin-bottom:6px;"></div>
+                <span id="phone-callout" class="pill-callout">① 와이파이: 무료 인터넷 켜기</span>
+                <div class="dotted-line"></div>
+              </div>
+
+              <div class="tile-grid">
+                <div id="tile-1" class="phone-tile red-focus-box" onclick="highlightQuick(1)">
+                  <span id="badge-1" class="red-badge">1</span>
+                  <div class="icon-circle on">📶</div>
+                  <span class="tile-label">와이파이</span>
+                </div>
+
+                <div id="tile-2" class="phone-tile" onclick="highlightQuick(2)">
+                  <span id="badge-2" class="red-badge hidden">2</span>
+                  <div class="icon-circle on">🔊</div>
+                  <span class="tile-label">소리/진동</span>
+                </div>
+
+                <div id="tile-3" class="phone-tile" onclick="highlightQuick(3)">
+                  <span id="badge-3" class="red-badge hidden">3</span>
+                  <div class="icon-circle">🔦</div>
+                  <span class="tile-label">손전등</span>
+                </div>
+
+                <div id="tile-4" class="phone-tile" onclick="highlightQuick(4)">
+                  <span id="badge-4" class="red-badge hidden">4</span>
+                  <div class="icon-circle on">⇅</div>
+                  <span class="tile-label">모바일 데이터</span>
+                </div>
+
+                <div id="tile-5" class="phone-tile" onclick="highlightQuick(5)">
+                  <span id="badge-5" class="red-badge hidden">5</span>
+                  <div class="icon-circle">📷</div>
+                  <span class="tile-label">QR 스캐너</span>
+                </div>
+
+                <div class="phone-tile" style="opacity:0.55; cursor:default;">
+                  <div class="icon-circle">ᛒ</div>
+                  <span class="tile-label">블루투스</span>
+                </div>
+              </div>
+
+              <div id="tile-6" class="brightness-box" onclick="highlightQuick(6)">
+                <span id="badge-6" class="red-badge hidden">6</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span style="font-size:1.25rem;">☀️</span>
+                  <div class="brightness-bar-track">
+                    <div class="brightness-bar-fill"></div>
+                    <div class="brightness-knob"></div>
+                  </div>
+                </div>
+                <p style="text-align:center; font-size:0.75rem; font-weight:800; color:#6B7280; margin-top:6px;">
+                  ← 어둡게 · 화면 밝기 · 밝게 →
+                </p>
+              </div>
+
+              <div class="nav-bar-mock">
+                <span>III</span>
+                <span>◯</span>
+                <span>&lt;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: 글자 크기 키우기 & 쉬운 사용 모드 (실습 2) ================= -->
+    <section id="slide-3" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 2 · 서체 설정 변경하기</div>
+        <span class="page-chip">3 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            딱 3번만 누르면 <span class="accent">글씨가 시원하게</span> 커집니다!
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="step-card">
+              <span class="num-circle">1</span>
+              <div>
+                <div class="step-title">⚙️ 설정 누르기</div>
+                <div class="step-desc">톱니바퀴 모양 아이콘 찾기</div>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="num-circle">2</span>
+              <div>
+                <div class="step-title">☀️ 디스플레이 누르기</div>
+                <div class="step-desc">초록색 해 모양 메뉴 선택</div>
+              </div>
+            </div>
+
+            <div class="step-card highlight">
+              <span class="num-circle">3</span>
+              <div>
+                <div class="step-title" style="color:#E11D48;">가 글자 크기와 스타일</div>
+                <div class="step-desc">파란 동그라미를 오른쪽으로 쭉~ 밀기!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2.1rem; flex-shrink:0;">✨</div>
+            <div>
+              <span class="postit-badge">쉬운 사용 모드 꿀팁</span>
+              <p style="font-size:0.96rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                [디스플레이] 아래쪽의 <strong>[쉬운 사용 모드]</strong>를 켜면 앱 아이콘과 글자가 한 번에 큼직하게 바뀝니다!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 인터랙티브 스마트폰 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen" style="background:#F8FAFC;">
+              <div style="display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:2px solid #E5E7EB;">
+                <span style="font-weight:900; color:#4B5563;">&lt;</span>
+                <span style="font-weight:900; font-size:1.05rem; color:#111827;">글자 크기와 스타일</span>
+              </div>
+
+              <div class="font-preview-box">
+                <p id="preview-text" style="font-size:22px; font-weight:500; color:#111827; line-height:1.35; transition:font-size 0.15s;">
+                  글자가 이 크기로<br />보입니다.<br />
+                  <span style="color:#2563EB;">010-1234-5678</span>
+                </p>
+              </div>
+
+              <div class="callout-area" style="margin-bottom:2px;">
+                <span class="pill-callout" style="font-size:0.86rem; padding:4px 12px;">오른쪽으로 밀어보세요 👉</span>
+                <div class="dotted-line" style="height:10px;"></div>
+              </div>
+
+              <div class="font-control-box">
+                <span class="red-badge">4</span>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:900; font-size:0.95rem;">글자 크기</span>
+                  <span id="font-level-label" style="font-size:0.82rem; font-weight:900; color:#1D4ED8; background:#EFF6FF; padding:3px 10px; border-radius:999px;">보통 (3단계)</span>
+                </div>
+
+                <div class="slider-row">
+                  <button type="button" class="size-step-btn" onclick="stepFontSize(-1)" aria-label="글자 작게">−</button>
+                  <input id="font-slider" type="range" min="1" max="6" value="3" class="senior-slider" oninput="updateFontSize(this.value)" />
+                  <button type="button" class="size-step-btn" onclick="stepFontSize(1)" aria-label="글자 크게">+</button>
+                </div>
+              </div>
+
+              <div class="bold-toggle-row">
+                <span style="font-weight:900; font-size:0.95rem; color:#111827;">글자 굵게</span>
+                <button type="button" id="bold-switch" class="switch-btn" onclick="toggleBoldText()" aria-pressed="false">
+                  <div class="switch-knob"></div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: 꿀팁! 스마트폰 기초 용어 정리 ================= -->
+    <section id="slide-4" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">꿀팁! 스마트폰 기초 용어 정리</div>
+        <span class="page-chip">4 / 6</span>
+      </div>
+
+      <div class="vocab-grid">
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon">👆</div>
+            <h3>터치 (Touch)</h3>
+          </div>
+          <p>스마트폰 화면을 손가락으로 <strong>살짝 누르는 동작</strong>을 말합니다.</p>
+        </div>
+
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon" style="background:#FFE4E6;">📱</div>
+            <h3>어플 / 앱 (App)</h3>
+          </div>
+          <p>카카오톡, 카메라, 유튜브처럼 스마트폰 안의 <strong>모든 프로그램</strong>입니다.</p>
+        </div>
+
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon" style="background:#E6F6EE;">📶</div>
+            <h3>와이파이 (Wi-Fi)</h3>
+          </div>
+          <p>공유기를 통해 <strong>요금 걱정 없이 무료로</strong> 인터넷을 쓰는 기능입니다.</p>
+        </div>
+
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon" style="background:#E0F2FE;">📡</div>
+            <h3>데이터 (LTE/5G)</h3>
+          </div>
+          <p>와이파이가 없는 밖에서 <strong>통신사 요금으로</strong> 쓰는 인터넷입니다.</p>
+        </div>
+
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon" style="background:#FEF3C7;">🏠</div>
+            <h3>홈 화면</h3>
+          </div>
+          <p>스마트폰을 켰을 때 가장 먼저 나오는 <strong>기본 첫 화면</strong>입니다.</p>
+        </div>
+
+        <div class="vocab-card">
+          <div class="vocab-top">
+            <div class="vocab-icon" style="background:#F3E8FF;">↕️</div>
+            <h3>상단 바 / 하단 바</h3>
+          </div>
+          <p>맨 위는 <strong>알림·설정</strong>, 맨 아래는 <strong>뒤로가기·홈 버튼</strong>이 있는 곳입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: 깜짝 미션 수행하기! (퀴즈 2문제) ================= -->
+    <section id="slide-5" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">깜짝 미션 수행하기!</div>
+        <span class="page-chip">5 / 6</span>
+      </div>
+
+      <div class="quiz-grid">
+        <!-- 1번 문제 -->
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 1 · 공공장소 예절</span>
+            <h2 class="quiz-question">영화관이나 버스에서 올바른 스마트폰 예절은 무엇일까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">① 벨소리를 가장 크게 키운다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, true)">② 진동이나 무음 모드로 바꾼다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">③ 영화 보면서 큰 소리로 통화한다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">④ 손전등을 켜서 흔든다</button>
+          </div>
+
+          <div id="quiz-fb-1" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+
+        <!-- 2번 문제 -->
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 2 · 기초 용어</span>
+            <h2 class="quiz-question">공유기를 통해 요금 걱정 없이 무료로 인터넷을 쓰는 기능은?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, true)">① 와이파이 (Wi-Fi)</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">② 손전등</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">③ 알람 시계</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">④ 화면 밝기</button>
+          </div>
+
+          <div id="quiz-fb-2" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: 오늘의 핵심 요약 & A4 요약지 인쇄 ================= -->
+    <section id="slide-6" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">1회차 · 오늘의 핵심요약</div>
+        <div class="no-print" style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 요약지 인쇄하기</button>
+          <span class="page-chip">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="summary-stack">
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill">핵심 1</span>
+            <h2>상단 바 끌어내리기 (자주 쓰는 6가지)</h2>
+          </div>
+          <div class="summary-body apricot">
+            ① 화면 맨 위를 손가락으로 아래로 쓱~ 끌어내리기<br />
+            ② [와이파이] · [소리/진동] · [손전등] · [모바일 데이터] · [QR 스캐너] · [화면 밝기] 조절하기
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill green">핵심 2</span>
+            <h2>글자 크기 크게 바꾸기</h2>
+          </div>
+          <div class="summary-body mint">
+            [⚙️ 설정] ➔ [☀️ 디스플레이] ➔ [글자 크기와 스타일]<br />
+            ➔ 파란 동그라미를 <span style="color:#E11D48; text-decoration:underline;">오른쪽으로 밀기</span> (필요하면 [글자 굵게] 켜기)
+          </div>
+        </div>
+
+        <p style="text-align:center; font-size:1.15rem; font-weight:800; color:#4B5563;">
+          집에서 천천히 한 번 더 눌러보시면 금방 손에 익습니다! 다음 주에 또 만나요 😊
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 컨트롤 바 -->
+  <nav class="control-bar no-print" aria-label="슬라이드 이동">
+    <button type="button" class="nav-btn" onclick="prevSlide()">← 이전</button>
+
+    <div class="slide-dots">
+      <button type="button" class="dot-btn active" onclick="showSlide(1)">1</button>
+      <button type="button" class="dot-btn" onclick="showSlide(2)">2</button>
+      <button type="button" class="dot-btn" onclick="showSlide(3)">3</button>
+      <button type="button" class="dot-btn" onclick="showSlide(4)">4</button>
+      <button type="button" class="dot-btn" onclick="showSlide(5)">5</button>
+      <button type="button" class="dot-btn" onclick="showSlide(6)">6</button>
+      <span id="slide-counter" class="slide-counter">1 / 6</span>
+    </div>
+
+    <button type="button" class="nav-btn primary" onclick="nextSlide()">다음 →</button>
+  </nav>
+
+  <!-- 출석·연동 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">⚙️ 출석 QR &amp; 실시간 현황판 설정</h3>
+        <button type="button" class="mini-btn" onclick="closeSettingsModal()">닫기 ✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="input-qr-url">출석 페이지 주소 (QR 코드에 들어갈 URL)</label>
+        <input id="input-qr-url" type="text" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=1회차" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (실시간 현황 조회용)</label>
+        <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="resetSettings()">기본값 복원</button>
+        <button type="button" class="modal-save-btn" onclick="saveSettings()">저장 및 바로 적용</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    // ================= 슬라이드 상태 관리 =================
-    let currentSlide = 1;
-    const totalSlides = 6;
+    /* ================= 1. 전역 상태 & 설정 ================= */
+    var currentSlide = 1;
+    var totalSlides = 6;
+    var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=1회차';
+    var KEY_QR = 'senior_edu_qr_url_v2';
+    var KEY_GAS = 'senior_edu_gas_url_v2';
 
+    var autoRefreshOn = true;
+    var autoRefreshTimer = null;
+    var currentQuick = 1;
+    var isBoldOn = false;
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v !== null && v !== '' ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 스토리지 제한 환경에서도 오류 없이 무시
+      }
+    }
+
+    /* ================= 2. 슬라이드 이동 & 키보드 ================= */
     function showSlide(n) {
       if (n < 1) n = 1;
       if (n > totalSlides) n = totalSlides;
       currentSlide = n;
 
-      // 모든 슬라이드 숨김 후 현재 슬라이드 표시
-      document.querySelectorAll('.slide').forEach(el => el.classList.remove('active'));
-      const activeEl = document.getElementById(`slide-${currentSlide}`);
-      if (activeEl) activeEl.classList.add('active');
-
-      // 진행률 및 번호 업데이트
-      document.getElementById('slide-indicator').textContent = `${currentSlide} / ${totalSlides}`;
-      document.getElementById('progress-bar').style.width = `${(currentSlide / totalSlides) * 100}%`;
-
-      // 표지로 돌아올 때 QR 및 출석 현황 갱신
-      if (currentSlide === 1) {
-        renderQrCode(getQrUrl());
-        if (getGasUrl()) fetchAttendanceList(false);
+      var slides = document.querySelectorAll('.slide');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
       }
+      var target = document.getElementById('slide-' + currentSlide);
+      if (target) target.classList.add('active');
+
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var j = 0; j < dots.length; j++) {
+        if (j + 1 === currentSlide) dots[j].classList.add('active');
+        else dots[j].classList.remove('active');
+      }
+
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = currentSlide + ' / ' + totalSlides;
+
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = ((currentSlide / totalSlides) * 100) + '%';
     }
 
     function nextSlide() {
@@ -806,9 +1899,11 @@
       showSlide(currentSlide - 1);
     }
 
-    // 키보드 조작 (좌우 방향키, 스페이스바) — 입력창 포커스 시 제외
-    document.addEventListener('keydown', (e) => {
-      const tag = document.activeElement ? document.activeElement.tagName : '';
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('settings-modal');
+      if (modal && modal.classList.contains('open')) return;
+
+      var tag = document.activeElement ? document.activeElement.tagName : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
       if (e.key === 'ArrowRight' || e.key === ' ') {
@@ -820,257 +1915,52 @@
       }
     });
 
-    // 전체화면 토글
-    function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
+    /* ================= 3. 표지: QR 코드 & 설정 모달 ================= */
+    function updateQrImage() {
+      var qrImg = document.getElementById('qr-image');
+      if (!qrImg) return;
+      var url = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
     }
 
-    // ================= 표지: QR 코드 내장 렌더러 (외부 CDN 없음) =================
-    const DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=1회차';
-    const STORAGE_QR_KEY = 'senior_edu_qr_url_v1';
-    const STORAGE_GAS_KEY = 'senior_edu_gas_url_v1';
-
-    function getQrUrl() {
-      try {
-        return localStorage.getItem(STORAGE_QR_KEY) || DEFAULT_QR_URL;
-      } catch (e) {
-        return DEFAULT_QR_URL;
-      }
+    function openSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      if (gasInput) gasInput.value = safeGetStorage(KEY_GAS, '');
+      if (modal) modal.classList.add('open');
     }
 
-    function getGasUrl() {
-      try {
-        return (localStorage.getItem(STORAGE_GAS_KEY) || '').trim();
-      } catch (e) {
-        return '';
-      }
+    function closeSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
     }
 
-    function toggleConfigPanel() {
-      const panel = document.getElementById('config-panel');
-      const grid = document.getElementById('cover-main-grid');
-      if (!panel) return;
-      const isHidden = panel.classList.contains('hidden');
-      if (isHidden) {
-        document.getElementById('cfg-qr-url').value = getQrUrl();
-        document.getElementById('cfg-gas-url').value = getGasUrl();
-        panel.classList.remove('hidden');
-        if (grid) grid.classList.add('hidden');
-      } else {
-        panel.classList.add('hidden');
-        if (grid) grid.classList.remove('hidden');
-      }
+    function resetSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = DEFAULT_QR_URL;
+      if (gasInput) gasInput.value = '';
     }
 
-    function saveConfigFromPanel() {
-      const qrVal = (document.getElementById('cfg-qr-url').value || '').trim() || DEFAULT_QR_URL;
-      const gasVal = (document.getElementById('cfg-gas-url').value || '').trim();
-      try {
-        localStorage.setItem(STORAGE_QR_KEY, qrVal);
-        localStorage.setItem(STORAGE_GAS_KEY, gasVal);
-      } catch (e) {}
+    function saveSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      var qrVal = (qrInput ? qrInput.value : '').trim() || DEFAULT_QR_URL;
+      var gasVal = (gasInput ? gasInput.value : '').trim();
 
-      renderQrCode(qrVal);
-      toggleConfigPanel();
+      safeSetStorage(KEY_QR, qrVal);
+      safeSetStorage(KEY_GAS, gasVal);
 
-      if (gasVal) {
-        fetchAttendanceList(true);
-      } else {
-        loadSampleAttendance();
-      }
+      updateQrImage();
+      closeSettingsModal();
+
+      if (gasVal) fetchAttendance(true);
+      else showSampleAttendance();
     }
 
-    function resetDefaultConfig() {
-      document.getElementById('cfg-qr-url').value = DEFAULT_QR_URL;
-      document.getElementById('cfg-gas-url').value = '';
-    }
-
-    /**
-     * 외부 라이브러리 없이 URL 문자열을 25x25 격자 매트릭스로 변환해 Canvas에 선명하게 그립니다.
-     * (스캐너 호환성을 위해 3개 코너 파인더 패턴, 타이밍 패턴, 정렬 마커 및 해시 데이터 모듈 포함)
-     */
-    function buildQrMatrix(text) {
-      const size = 25;
-      const grid = Array.from({ length: size }, () => Array(size).fill(false));
-      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-      function drawFinder(r0, c0) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r;
-            const cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            reserved[rr][cc] = true;
-            const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-            const border = r === 0 || r === 6 || c === 0 || c === 6;
-            const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            grid[rr][cc] = inBox && (border || center);
-          }
-        }
-      }
-
-      drawFinder(0, 0);
-      drawFinder(0, size - 7);
-      drawFinder(size - 7, 0);
-
-      // 정렬 패턴(중앙 우측)
-      for (let r = 16; r <= 20; r++) {
-        for (let c = 16; c <= 20; c++) {
-          reserved[r][c] = true;
-          const border = r === 16 || r === 20 || c === 16 || c === 20;
-          const center = r === 18 && c === 18;
-          grid[r][c] = border || center;
-        }
-      }
-
-      // 타이밍 패턴
-      for (let i = 8; i < size - 8; i++) {
-        reserved[6][i] = true;
-        reserved[i][6] = true;
-        grid[6][i] = (i % 2 === 0);
-        grid[i][6] = (i % 2 === 0);
-      }
-
-      // 포맷 정보 영역 예약
-      for (let i = 0; i < 9; i++) {
-        if (i < size) { reserved[8][i] = true; reserved[i][8] = true; }
-        if (size - 1 - i >= 0) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
-      }
-
-      // 입력 문자열 기반 비트 스트림 생성(중복/확장 시드 포함)
-      const bits = [];
-      let hash1 = 0x811c9dc5;
-      let hash2 = 0x1b873593;
-      for (let i = 0; i < text.length; i++) {
-        const code = text.charCodeAt(i);
-        hash1 ^= code;
-        hash1 = Math.imul(hash1, 0x01000193) >>> 0;
-        hash2 ^= (code + i * 31);
-        hash2 = Math.imul(hash2, 0x85ebca6b) >>> 0;
-
-        for (let b = 7; b >= 0; b--) {
-          bits.push(((code >> b) & 1) === 1);
-        }
-      }
-      // 해시 꼬리표 추가로 짧은 URL 변화도 격자에 뚜렷하게 반영
-      for (let i = 0; i < 64; i++) {
-        const seed = i < 32 ? hash1 : hash2;
-        bits.push(((seed >> (i % 32)) & 1) === 1);
-      }
-
-      let idx = 0;
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (reserved[r][c]) continue;
-          const bit = bits[idx % bits.length];
-          // 체커보드 마스킹 조합
-          const mask = ((r + c) % 2 === 0);
-          grid[r][c] = bit ? !mask : mask;
-          idx++;
-        }
-      }
-
-      return grid;
-    }
-
-    function renderQrCode(urlText) {
-      const canvas = document.getElementById('qr-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const matrix = buildQrMatrix(urlText || DEFAULT_QR_URL);
-      const count = matrix.length;
-      const quietZone = 2;
-      const totalCells = count + quietZone * 2;
-      const cellPx = Math.floor(canvas.width / totalCells);
-      const offset = Math.floor((canvas.width - cellPx * totalCells) / 2);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = '#111827';
-      for (let r = 0; r < count; r++) {
-        for (let c = 0; c < count; c++) {
-          if (matrix[r][c]) {
-            ctx.fillRect(
-              offset + (c + quietZone) * cellPx,
-              offset + (r + quietZone) * cellPx,
-              cellPx,
-              cellPx
-            );
-          }
-        }
-      }
-    }
-
-    // ================= 표지: 실시간 출석 현황판 =================
-    let autoRefreshTimer = null;
-    let autoRefreshEnabled = true;
-
-    function renderAttendanceUI(payload, isSample) {
-      const countBadge = document.getElementById('attendance-count-badge');
-      const listArea = document.getElementById('attendance-list-area');
-      const summaryEl = document.getElementById('question-summary');
-      const metaEl = document.getElementById('attendance-meta');
-
-      const attendees = Array.isArray(payload.attendees) ? payload.attendees : [];
-      const count = typeof payload.count === 'number' ? payload.count : attendees.length;
-
-      if (countBadge) countBadge.textContent = `${count}명`;
-
-      if (metaEl) {
-        const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        metaEl.textContent = isSample
-          ? `샘플 현황 표시 중 (${payload.date || '오늘'})`
-          : `${payload.date || '오늘'} · 갱신 ${nowStr}`;
-      }
-
-      if (!listArea) return;
-      if (attendees.length === 0) {
-        listArea.innerHTML = `
-          <div class="text-sm text-stone-500 font-bold text-center py-6 leading-relaxed">
-            아직 오늘 출석 기록이 없습니다.<br />
-            <span class="text-xs font-medium">QR을 찍고 출석 버튼을 눌러보세요!</span>
-          </div>
-        `;
-      } else {
-        listArea.innerHTML = `
-          <div class="flex flex-wrap gap-1.5">
-            ${attendees.map(item => `
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border-2 border-emerald-200 text-stone-800 font-black text-sm shadow-2xs">
-                <span>${escapeHtml(item.name || '이름없음')}</span>
-                ${item.time ? `<span class="text-[11px] text-stone-400 font-bold">${escapeHtml(item.time)}</span>` : ''}
-              </span>
-            `).join('')}
-          </div>
-        `;
-      }
-
-      if (summaryEl) {
-        const questions = attendees
-          .map(a => (a.question || '').trim())
-          .filter(q => q && q !== '없음' && q !== '딱히 없어요');
-
-        if (questions.length === 0) {
-          summaryEl.textContent = attendees.length > 0
-            ? '출석하신 어르신들 모두 기본기 위주로 편하게 진행해요!'
-            : '질문이 들어오면 여기에 한눈에 모아서 보여드립니다.';
-        } else {
-          // 빈도 집계
-          const counts = {};
-          questions.forEach(q => { counts[q] = (counts[q] || 0) + 1; });
-          const summaryText = Object.entries(counts)
-            .sort((a, b) => b[1] - a[1])
-            .map(([q, c]) => c > 1 ? `${q}(${c})` : q)
-            .join(' · ');
-          summaryEl.textContent = summaryText;
-        }
-      }
-    }
-
+    /* ================= 4. 표지: 실시간 출석 현황판 ================= */
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -1079,10 +1969,61 @@
         .replace(/"/g, '&quot;');
     }
 
-    function loadSampleAttendance() {
-      const today = new Date().toISOString().slice(0, 10);
-      renderAttendanceUI({
-        ok: true,
+    function renderAttendance(data, isSample) {
+      var countEl = document.getElementById('attendance-count');
+      var listEl = document.getElementById('attendee-list');
+      var summaryEl = document.getElementById('question-summary');
+      var metaEl = document.getElementById('board-meta');
+
+      var attendees = Array.isArray(data.attendees) ? data.attendees : [];
+      var count = typeof data.count === 'number' ? data.count : attendees.length;
+
+      if (countEl) countEl.textContent = count + '명';
+
+      if (metaEl) {
+        var nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        metaEl.textContent = isSample
+          ? '샘플 데이터 시연 중 (' + (data.date || '오늘') + ')'
+          : (data.date || '오늘') + ' · 최근 갱신 ' + nowTime;
+      }
+
+      if (listEl) {
+        if (attendees.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">아직 오늘 출석 기록이 없습니다.<br />QR을 찍어 출석해 보세요!</div>';
+        } else {
+          var chips = attendees.map(function (item) {
+            var timeHtml = item.time ? '<span class="chip-time">' + escapeHtml(item.time) + '</span>' : '';
+            return '<span class="name-chip">' + escapeHtml(item.name || '어르신') + timeHtml + '</span>';
+          }).join('');
+          listEl.innerHTML = '<div class="chip-wrap">' + chips + '</div>';
+        }
+      }
+
+      if (summaryEl) {
+        var counts = {};
+        for (var i = 0; i < attendees.length; i++) {
+          var q = String(attendees[i].question || '').trim();
+          if (q && q !== '없음' && q !== '딱히 없어요') {
+            counts[q] = (counts[q] || 0) + 1;
+          }
+        }
+        var keys = Object.keys(counts);
+        if (keys.length === 0) {
+          summaryEl.textContent = attendees.length > 0
+            ? '오늘 오신 어르신들 모두 기본기 위주로 편하게 진행해요!'
+            : '아직 등록된 질문이 없습니다.';
+        } else {
+          keys.sort(function (a, b) { return counts[b] - counts[a]; });
+          summaryEl.textContent = keys.map(function (k) {
+            return counts[k] > 1 ? k + '(' + counts[k] + ')' : k;
+          }).join(' · ');
+        }
+      }
+    }
+
+    function showSampleAttendance() {
+      var today = new Date().toISOString().slice(0, 10);
+      renderAttendance({
         date: today,
         count: 5,
         attendees: [
@@ -1095,65 +2036,63 @@
       }, true);
     }
 
-    async function fetchAttendanceList(showLoading) {
-      const gasUrl = getGasUrl();
-      const metaEl = document.getElementById('attendance-meta');
+    function fetchAttendance(showLoading) {
+      var gasUrl = safeGetStorage(KEY_GAS, '').trim();
+      var metaEl = document.getElementById('board-meta');
 
       if (!gasUrl) {
-        if (metaEl) metaEl.textContent = 'GAS 미설정 · 샘플 현황 표시 중';
-        loadSampleAttendance();
+        showSampleAttendance();
         return;
       }
 
       if (showLoading && metaEl) {
-        metaEl.textContent = '출석 명단 불러오는 중...';
+        metaEl.textContent = '실시간 출석 명단 불러오는 중...';
       }
 
-      try {
-        const sep = gasUrl.includes('?') ? '&' : '?';
-        const endpoint = `${gasUrl}${sep}action=list&_t=${Date.now()}`;
-        const res = await fetch(endpoint, { method: 'GET' });
-        if (!res.ok) throw new Error('네트워크 응답 오류');
-        const data = await res.json();
-        if (!data || data.ok === false) throw new Error(data.error || '데이터 오류');
-        renderAttendanceUI(data, false);
-      } catch (err) {
-        if (metaEl) {
-          metaEl.textContent = '연결 대기 중 (GAS 배포 권한·URL 확인 필요)';
-        }
-        loadSampleAttendance();
-      }
+      var sep = gasUrl.indexOf('?') !== -1 ? '&' : '?';
+      var endpoint = gasUrl + sep + 'action=list&_t=' + Date.now();
+
+      fetch(endpoint)
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.ok === false) throw new Error('응답 오류');
+          renderAttendance(data, false);
+        })
+        .catch(function () {
+          if (metaEl) metaEl.textContent = 'GAS 연결 대기 중 (샘플 표시 중)';
+          showSampleAttendance();
+        });
     }
 
     function toggleAutoRefresh() {
-      autoRefreshEnabled = !autoRefreshEnabled;
-      const btn = document.getElementById('auto-refresh-btn');
+      autoRefreshOn = !autoRefreshOn;
+      var btn = document.getElementById('auto-refresh-btn');
       if (btn) {
-        btn.textContent = autoRefreshEnabled ? '⏱️ 자동갱신: ON (15초)' : '⏸️ 자동갱신: OFF';
-        btn.className = autoRefreshEnabled
-          ? 'px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold border border-amber-300 transition'
-          : 'px-2.5 py-1 rounded-lg bg-stone-200 text-stone-600 font-bold border border-stone-300 transition';
+        btn.textContent = autoRefreshOn ? '⏱️ 자동갱신 ON (15초)' : '⏸️ 자동갱신 OFF';
+        btn.className = autoRefreshOn ? 'mini-btn amber' : 'mini-btn';
       }
-      setupAutoRefreshInterval();
+      startAutoRefresh();
     }
 
-    function setupAutoRefreshInterval() {
+    function startAutoRefresh() {
       if (autoRefreshTimer) {
         clearInterval(autoRefreshTimer);
         autoRefreshTimer = null;
       }
-      if (autoRefreshEnabled) {
-        autoRefreshTimer = setInterval(() => {
-          if (currentSlide === 1 && getGasUrl()) {
-            fetchAttendanceList(false);
+      if (autoRefreshOn) {
+        autoRefreshTimer = setInterval(function () {
+          if (currentSlide === 1 && safeGetStorage(KEY_GAS, '').trim()) {
+            fetchAttendance(false);
           }
         }, 15000);
       }
     }
 
-    // ================= 슬라이드 2: 상단 바 하이라이트 인터랙션 =================
-    let currentQuick = 1;
-    const quickMessages = {
+    /* ================= 5. 슬라이드 2: 상단 바 강조 ================= */
+    var quickMessages = {
       1: '① 와이파이: 무료 인터넷 켜기',
       2: '② 소리/진동: 공공장소에선 진동!',
       3: '③ 손전등: 어두울 때 후레쉬 켜기',
@@ -1164,82 +2103,100 @@
 
     function highlightQuick(num) {
       currentQuick = num;
-
-      // 모든 타일 및 버튼 초기화
-      for (let i = 1; i <= 6; i++) {
-        const tile = document.getElementById(`tile-${i}`);
-        const badge = document.getElementById(`badge-${i}`);
-        const btn = document.getElementById(`qbtn-${i}`);
+      for (var i = 1; i <= 6; i++) {
+        var tile = document.getElementById('tile-' + i);
+        var badge = document.getElementById('badge-' + i);
+        var btn = document.getElementById('qbtn-' + i);
         if (tile) tile.classList.remove('red-focus-box');
         if (badge) badge.classList.add('hidden');
-        if (btn) btn.classList.remove('border-[#E53935]', 'bg-rose-50');
+        if (btn) btn.classList.remove('active');
       }
 
-      // 선택된 항목 강조
-      const targetTile = document.getElementById(`tile-${num}`);
-      const targetBadge = document.getElementById(`badge-${num}`);
-      const targetBtn = document.getElementById(`qbtn-${num}`);
+      var targetTile = document.getElementById('tile-' + num);
+      var targetBadge = document.getElementById('badge-' + num);
+      var targetBtn = document.getElementById('qbtn-' + num);
       if (targetTile) targetTile.classList.add('red-focus-box');
       if (targetBadge) targetBadge.classList.remove('hidden');
-      if (targetBtn) targetBtn.classList.add('border-[#E53935]', 'bg-rose-50');
+      if (targetBtn) targetBtn.classList.add('active');
 
-      // 말풍선 텍스트 교체 및 팝 애니메이션 재실행
-      const callout = document.getElementById('phone-callout');
-      if (callout) {
-        callout.textContent = quickMessages[num];
-        callout.style.animation = 'none';
-        callout.offsetHeight; // reflow
-        callout.style.animation = 'popIn 0.25s ease-out';
-      }
+      var callout = document.getElementById('phone-callout');
+      if (callout) callout.textContent = quickMessages[num] || '';
     }
 
     function nextQuickHighlight() {
-      const next = currentQuick >= 6 ? 1 : currentQuick + 1;
+      var next = currentQuick >= 6 ? 1 : currentQuick + 1;
       highlightQuick(next);
     }
 
-    // ================= 슬라이드 3: 글자 크기 실시간 시뮬레이션 =================
-    const fontSizes = {
-      1: { px: 14, label: '아주 작게 (1단계)' },
-      2: { px: 17, label: '작게 (2단계)' },
-      3: { px: 21, label: '보통 (3단계)' },
-      4: { px: 26, label: '크게 (4단계)' },
-      5: { px: 32, label: '더 크게 (5단계)' },
-      6: { px: 38, label: '아주 크게 (6단계)' }
+    /* ================= 6. 슬라이드 3: 글자 크기 & 굵게 ================= */
+    var fontScale = {
+      1: { px: 15, label: '아주 작게 (1단계)' },
+      2: { px: 18, label: '작게 (2단계)' },
+      3: { px: 22, label: '보통 (3단계)' },
+      4: { px: 27, label: '크게 (4단계)' },
+      5: { px: 33, label: '더 크게 (5단계)' },
+      6: { px: 39, label: '아주 크게 (6단계)' }
     };
 
     function updateFontSize(level) {
-      const cfg = fontSizes[level] || fontSizes[3];
-      const preview = document.getElementById('preview-text');
-      const label = document.getElementById('font-level-label');
-      if (preview) preview.style.fontSize = `${cfg.px}px`;
+      var n = Math.max(1, Math.min(6, parseInt(level, 10) || 3));
+      var slider = document.getElementById('font-slider');
+      if (slider) slider.value = String(n);
+
+      var preview = document.getElementById('preview-text');
+      var label = document.getElementById('font-level-label');
+      var cfg = fontScale[n];
+      if (preview) preview.style.fontSize = cfg.px + 'px';
       if (label) label.textContent = cfg.label;
     }
 
-    // ================= 슬라이드 5: 깜짝 퀴즈 =================
-    function checkQuiz(choice, isCorrect) {
-      const fb = document.getElementById('quiz-feedback');
-      if (!fb) return;
+    function stepFontSize(delta) {
+      var slider = document.getElementById('font-slider');
+      var current = slider ? parseInt(slider.value, 10) : 3;
+      updateFontSize(current + delta);
+    }
 
-      fb.classList.remove('opacity-0', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-900', 'border-2', 'border-emerald-400', 'border-amber-400');
-
-      if (isCorrect) {
-        fb.textContent = '정답입니다! 공공장소에서는 진동이나 무음으로 바꾸면 아주 훌륭해요 👏';
-        fb.classList.add('bg-emerald-100', 'text-emerald-800', 'border-2', 'border-emerald-400');
-      } else {
-        fb.textContent = '아쉬워요! 힌트: 다른 사람에게 방해가 되지 않게 소리를 줄이는 ②번을 눌러보세요 😊';
-        fb.classList.add('bg-amber-100', 'text-amber-900', 'border-2', 'border-amber-400');
+    function toggleBoldText() {
+      isBoldOn = !isBoldOn;
+      var btn = document.getElementById('bold-switch');
+      var preview = document.getElementById('preview-text');
+      if (btn) {
+        if (isBoldOn) btn.classList.add('on');
+        else btn.classList.remove('on');
+        btn.setAttribute('aria-pressed', isBoldOn ? 'true' : 'false');
+      }
+      if (preview) {
+        preview.style.fontWeight = isBoldOn ? '900' : '500';
       }
     }
 
-    // 초기화
+    /* ================= 7. 슬라이드 5: 퀴즈 ================= */
+    function checkQuiz(qNum, isCorrect) {
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!fb) return;
+
+      fb.classList.remove('correct', 'wrong');
+      if (isCorrect) {
+        fb.classList.add('correct');
+        fb.textContent = qNum === 1
+          ? '🎉 정답입니다! 공공장소에서는 진동이나 무음으로 바꾸면 아주 훌륭해요!'
+          : '🎉 정답입니다! 와이파이(Wi-Fi)를 켜면 요금 걱정 없이 무료로 쓸 수 있어요!';
+      } else {
+        fb.classList.add('wrong');
+        fb.textContent = qNum === 1
+          ? '😊 아쉬워요! 힌트: 옆 사람에게 방해가 되지 않게 소리를 줄이는 ②번을 눌러보세요.'
+          : '😊 아쉬워요! 힌트: 부채꼴 모양 아이콘인 ①번 와이파이를 눌러보세요.';
+      }
+    }
+
+    /* ================= 8. 초기화 ================= */
     window.onload = function () {
       showSlide(1);
-      renderQrCode(getQrUrl());
-      fetchAttendanceList(true);
-      setupAutoRefreshInterval();
+      updateQrImage();
       highlightQuick(1);
       updateFontSize(3);
+      fetchAttendance(true);
+      startAutoRefresh();
     };
   </script>
 </body>
