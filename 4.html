@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트폰 할만하군 - 4회차: 유튜브 즐기기 &amp; 보이스피싱·스미싱 예방</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F0;
+      --bg-warm: #FDF6EC;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --ribbon-pink: #FF7E8A;
+      --ribbon-pink-dark: #F43F5E;
+      --highlight-red: #E53935;
+      --mint-soft: #E6F6EE;
+      --mint-border: #86EFAC;
+      --apricot-soft: #FFF1E0;
+      --apricot-border: #FDBA74;
+      --postit-yellow: #FEF9C3;
+      --postit-border: #FACC15;
+      --blue-primary: #2563EB;
+      --green-primary: #16A34A;
+      --yt-red: #FF0000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #262626;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 12px 84px 12px;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+    }
+
+    /* 16:9 프레젠테이션 무대 */
+    .deck-container {
+      width: 100%;
+      max-width: 1240px;
+      aspect-ratio: 16 / 9;
+      min-height: 620px;
+      background-color: var(--bg-cream);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 4px solid #FDE68A;
+    }
+
+    /* 상단 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #F3E8D2;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #FF7E8A, #E53935);
+      transition: width 0.3s ease;
+    }
+
+    /* 개별 슬라이드 */
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 24px 36px 22px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 슬라이드 헤더 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* 분홍 리본 소제목 태그 */
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #FF7E8A, #F472B6);
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      padding: 8px 42px 8px 22px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      letter-spacing: 0.4px;
+    }
+
+    .page-chip {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      color: #4B5563;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* 버튼 공통 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-setting {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-setting:hover {
+      background: #FDE68A;
+    }
+
+    /* 포스트잇 생생 생활 정보 박스 */
+    .postit-box {
+      background-color: var(--postit-yellow);
+      border: 2.5px solid var(--postit-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 4px 5px 0 rgba(234, 179, 8, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .postit-badge {
+      display: inline-block;
+      background: #FACC15;
+      color: #1F2937;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-circle.green {
+      background: var(--green-primary);
+    }
+
+    .pill-callout {
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid var(--highlight-red);
+      color: #111827;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 5px 12px rgba(229, 57, 53, 0.2);
+      white-space: nowrap;
+    }
+
+    .dotted-line {
+      width: 0;
+      height: 12px;
+      border-left: 3.5px dotted var(--highlight-red);
+    }
+
+    .red-focus-box {
+      border: 3.5px solid var(--highlight-red) !important;
+      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25) !important;
+      z-index: 10;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= SLIDE 1: 표지 + QR + 현황판 ================= */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.05fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: #065F46;
+      border: 2px solid var(--mint-border);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.7rem;
+      line-height: 1.22;
+      color: #111827;
+    }
+
+    .cover-title span {
+      color: var(--highlight-red);
+    }
+
+    .cover-sub {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .goal-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      border: 2.5px solid transparent;
+    }
+
+    .goal-card.apricot {
+      background: var(--apricot-soft);
+      border-color: var(--apricot-border);
+    }
+
+    .goal-card.mint {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .goal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .goal-head h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.38rem;
+      color: #111827;
+    }
+
+    .goal-card p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #374151;
+      padding-left: 40px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 126, 138, 0.16);
+    }
+
+    .qr-chip {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box {
+      width: 196px;
+      height: 196px;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-help {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .qr-help strong {
+      color: var(--highlight-red);
+    }
+
+    .board-card {
+      background: #ffffff;
+      border: 3px solid #22C55E;
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.12);
+      min-height: 0;
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .board-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .count-badge {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+
+    .mini-btn:hover { background: #F3F4F6; }
+    .mini-btn.green { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .mini-btn.amber { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .mini-btn.blue { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attendee-list {
+      flex: 1;
+      background: var(--bg-cream);
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 10px;
+      overflow-y: auto;
+      min-height: 120px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .name-chip .chip-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+    }
+
+    .question-box {
+      margin-top: 10px;
+      background: var(--postit-yellow);
+      border: 2px solid #FDE047;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .question-box-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #854D0E;
+      margin-bottom: 3px;
+    }
+
+    .question-box-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1F2937;
+      line-height: 1.35;
+    }
+
+    /* ================= 2단 실습 공통 ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .lead-text {
+      font-size: 1.26rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .lead-text .accent {
+      color: var(--highlight-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .step-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .step-btn.active {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+      box-shadow: 0 4px 12px rgba(229, 57, 53, 0.14);
+    }
+
+    .step-btn-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #111827;
+    }
+
+    .step-btn-desc {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .btn-next-focus {
+      width: 100%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #B71C1C;
+    }
+
+    .btn-next-focus:hover {
+      background: #C62828;
+    }
+
+    /* 스마트폰 목업 공통 */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .phone-frame {
+      width: 344px;
+      height: 495px;
+      background: #18181B;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .phone-toast {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .phone-toast.show {
+      opacity: 1;
+    }
+
+    /* ================= SLIDE 2: 유튜브 목업 ================= */
+    .yt-screen {
+      background: #ffffff;
+      padding: 10px;
+      justify-content: space-between;
+    }
+
+    .yt-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .yt-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #111827;
+    }
+
+    .yt-play-icon {
+      background: var(--yt-red);
+      color: #ffffff;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .yt-search-btn {
+      position: relative;
+      flex: 1;
+      background: #F1F5F9;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #1F2937;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .yt-player-box {
+      position: relative;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: height 0.25s ease, background 0.25s ease;
+    }
+
+    .yt-player-box.expanded {
+      height: 235px;
+      background: linear-gradient(135deg, #7F1D1D, #1E1B4B);
+    }
+
+    .yt-player-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .yt-speed-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .yt-gear-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111827;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+    }
+
+    .yt-video-center {
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .yt-caption-bar {
+      background: rgba(0, 0, 0, 0.82);
+      color: #FDE047;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .yt-player-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .yt-full-btn {
+      position: relative;
+      background: #ffffff;
+      color: #111827;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 2.5px solid transparent;
+    }
+
+    .yt-channel-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .yt-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .yt-sub-btn {
+      position: relative;
+      background: var(--yt-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+    }
+
+    .yt-sub-btn.subscribed {
+      background: #E2E8F0;
+      color: #1F2937;
+    }
+
+    .yt-control-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .yt-mini-ctrl {
+      background: #FFFBEB;
+      border: 2px solid #FCD34D;
+      border-radius: 10px;
+      padding: 6px 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    /* ================= SLIDE 3: 스미싱 차단 & 출처 불명 앱 방지 ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-tab-btn {
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      background: #ffffff;
+      border: 2.5px solid #D1D5DB;
+      color: #374151;
+    }
+
+    .mode-tab-btn.active {
+      background: #FFF1F2;
+      border-color: var(--highlight-red);
+      color: #BE123C;
+    }
+
+    .sec-screen {
+      background: #F1F5F9;
+      justify-content: space-between;
+    }
+
+    .sec-header {
+      background: #ffffff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .sec-body {
+      flex: 1;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .sms-alert-card {
+      background: #ffffff;
+      border: 3px solid var(--highlight-red);
+      border-radius: 16px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 12px rgba(229, 57, 53, 0.12);
+    }
+
+    .sms-fake-link {
+      display: inline-block;
+      margin-top: 6px;
+      background: #FEF2F2;
+      color: #1D4ED8;
+      text-decoration: underline;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px dashed #EF4444;
+    }
+
+    .sec-action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      text-align: left;
+      border: 2px solid #CBD5E1;
+      background: #ffffff;
+      color: #111827;
+    }
+
+    .sec-action-btn.safe {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .sec-action-btn.warn {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #78350F;
+    }
+
+    .perm-row {
+      background: #ffffff;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .perm-toggle {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 2px solid #EF4444;
+    }
+
+    .perm-toggle.blocked {
+      background: #DCFCE7;
+      color: #166534;
+      border-color: #22C55E;
+    }
+
+    /* ================= SLIDE 4: 와이파이 확인법 ================= */
+    .wifi-screen {
+      background: #0F172A;
+      color: #ffffff;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .wifi-status-bar {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .wifi-tile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .wifi-tile {
+      border-radius: 18px;
+      padding: 13px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      border: 3px solid #475569;
+      background: #1E293B;
+      color: #CBD5E1;
+      font-weight: 900;
+    }
+
+    .wifi-tile.on-blue {
+      background: #2563EB;
+      border-color: #93C5FD;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+    }
+
+    .wifi-tile.on-amber {
+      background: #D97706;
+      border-color: #FDE68A;
+      color: #ffffff;
+    }
+
+    .wifi-meter-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .wifi-test-btn {
+      background: var(--yt-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    /* ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-q-badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt-btn {
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1F2937;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #FFF1F2;
+      border-color: var(--ribbon-pink);
+    }
+
+    .quiz-feedback {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .quiz-feedback.correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .mission-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #FFE4E6, #FEF3C7);
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 20px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.36rem;
+      color: #111827;
+      text-align: center;
+    }
+
+    /* ================= SLIDE 6: A4 요약지 ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 3px solid #1F2937;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .summary-pill.green { background: var(--green-primary); }
+    .summary-pill.blue { background: var(--blue-primary); }
+    .summary-pill.pink { background: #DB2777; }
+
+    .summary-head h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      color: #111827;
+    }
+
+    .summary-body {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #111827;
+      flex: 1;
+    }
+
+    .summary-body.apricot { background: var(--apricot-soft); }
+    .summary-body.mint { background: var(--mint-soft); }
+    .summary-body.sky { background: #EFF6FF; }
+    .summary-body.rose { background: #FFF1F2; }
+
+    .btn-print {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    /* ================= 하단 고정 컨트롤 바 ================= */
+    .control-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      background: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid #3F3F46;
+      border-radius: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: #3F3F46;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    .nav-btn:hover { background: #52525B; }
+    .nav-btn.primary { background: var(--ribbon-pink); }
+    .nav-btn.primary:hover { background: var(--ribbon-pink-dark); }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3F3F46;
+      color: #D4D4D8;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .dot-btn.active {
+      background: #FACC15;
+      color: #18181B;
+    }
+
+    .slide-counter {
+      color: #F4F4F5;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+
+    /* ================= 설정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 4px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field-group input:focus { border-color: var(--ribbon-pink); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .modal-save-btn {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+    }
+
+    /* ================= 반응형 ================= */
+    @media (max-width: 960px) {
+      .deck-container {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 108px);
+      }
+      .slide { padding: 20px 18px; }
+      .cover-grid,
+      .two-col,
+      .quiz-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title { font-size: 2.1rem; }
+      .ribbon-tag { font-size: 1.25rem; }
+      .dot-btn { display: none; }
+    }
+
+    /* ================= A4 요약지 인쇄 전용 ================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .deck-container {
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .progress-track,
+      .control-bar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .slide { display: none !important; }
+      #slide-6 {
+        display: flex !important;
+        padding: 12mm 12mm !important;
+        animation: none !important;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .summary-card {
+        border: 3px solid #000000 !important;
+        page-break-inside: avoid;
+      }
+      .summary-body {
+        background: #ffffff !important;
+        border: 1.5px solid #9CA3AF !important;
+        font-size: 1.15rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container" aria-label="어르신 스마트폰 교육 4회차 슬라이드">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- ================= SLIDE 1: 표지 + QR 출석부 & 실시간 출석 현황판 ================= -->
+    <section id="slide-1" class="slide active">
+      <div class="slide-header">
+        <span class="round-badge">4회차 로테이션 교실 · 스마트폰 할만하군</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 출석·연동 설정</button>
+          <span class="page-chip">1 / 6</span>
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div>
+            <div class="ribbon-tag" style="margin-bottom:12px;">4회차 · 유튜브 &amp; 피싱 예방</div>
+            <h1 class="cover-title">
+              유튜브 즐기기 &amp;<br />
+              <span>보이스피싱·스미싱 예방</span>
+            </h1>
+            <p class="cover-sub">좋아하는 영상 크게 보고, 수상한 문자·전화 철벽 방어하기</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="goal-card apricot">
+              <div class="goal-head">
+                <span class="num-circle">1</span>
+                <h3>유튜브 큰 화면 보기·구독·속도 조절</h3>
+              </div>
+              <p>검색부터 가로 전체화면 확대, 자막·말 빠르기 조절까지</p>
+            </div>
+
+            <div class="goal-card mint">
+              <div class="goal-head">
+                <span class="num-circle green">2</span>
+                <h3>스미싱 문자 차단 &amp; 출처 불명 앱 방지</h3>
+              </div>
+              <p>수상한 링크 클릭 금지 · 데이터 아끼는 와이파이 확인법</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <span class="qr-chip">📱 4회차 QR 출석</span>
+          <div class="qr-img-box">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fhubert0623.github.io%2FsmartphoneEdu%2F%3Fround%3D4%ED%9A%8C%EC%B0%A8"
+              alt="4회차 출석 체크 QR 코드"
+              onerror="this.alt='QR 이미지를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'"
+            />
+          </div>
+          <div class="pill-callout">카메라로 비춰 출석해 주세요!</div>
+          <p class="qr-help">
+            잘 안 되시면<br />
+            <strong>선생님께 말씀해 주세요!</strong>
+          </p>
+        </div>
+
+        <div class="board-card">
+          <div>
+            <div class="board-top">
+              <span class="board-title">🙋 오늘 출석 현황</span>
+              <span id="attendance-count" class="count-badge">0명</span>
+            </div>
+
+            <div class="board-controls">
+              <button type="button" class="mini-btn green" onclick="fetchAttendance(true)">🔄 새로고침</button>
+              <button type="button" id="auto-refresh-btn" class="mini-btn amber" onclick="toggleAutoRefresh()">⏱️ 자동갱신 ON (15초)</button>
+              <button type="button" class="mini-btn blue" onclick="showSampleAttendance()">👀 샘플 보기</button>
+            </div>
+
+            <div id="board-meta" class="board-meta">GAS 주소 미설정 · 샘플로 미리 볼 수 있어요</div>
+          </div>
+
+          <div id="attendee-list" class="attendee-list">
+            <div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">
+              출석 명단을 기다리는 중입니다.
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-box-label">💬 오늘 궁금한 점 요약</div>
+            <div id="question-summary" class="question-box-text">아직 등록된 질문이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: 실습 1 - 유튜브 큰 화면·구독·글자/배속 조절 ================= -->
+    <section id="slide-2" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 1 · 유튜브 큰 화면·구독·속도 조절</div>
+        <span class="page-chip">2 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            유튜브에서 <span class="accent">검색·구독</span>을 누르고,<br />
+            큰 화면과 자막·재생 속도를 내 눈에 맞게 맞춰보세요!
+          </p>
+
+          <div class="step-btn-list">
+            <button type="button" class="step-btn active" id="ybtn-1" onclick="highlightYoutube(1)">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">위쪽 돋보기(🔍) 눌러 보고 싶은 영상 검색</span>
+                <span class="step-btn-desc">좋아하는 노래, 건강 체조, 뉴스를 검색해 터치</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="ybtn-2" onclick="highlightYoutube(2)">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">검은색·빨간색 [구독] 버튼 누르기</span>
+                <span class="step-btn-desc">구독은 무료! 마음에 드는 채널의 새 영상을 모아봅니다</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="ybtn-3" onclick="highlightYoutube(3)">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">영상 오른쪽 아래 [⛶ 전체화면]으로 크게 보기</span>
+                <span class="step-btn-desc">작은 화면을 폰 전체로 키워 글씨·화면을 시원하게 감상</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="ybtn-4" onclick="highlightYoutube(4)">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="step-btn-title">오른쪽 위 [⚙️ 설정]에서 자막·재생 속도 조절</span>
+                <span class="step-btn-desc">말이 빠르면 0.75배속(느리게), 글자 자막도 켜고 끄기</span>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-next-focus" onclick="nextYoutubeHighlight()">👉 다음 버튼 강조하기</button>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                유튜브 <strong>[구독]은 돈을 내는 유료 결제가 아닙니다!</strong> 오른쪽 화면의 <strong>검색·구독·전체화면·설정</strong>을 직접 눌러보세요.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 유튜브 화면 -->
+        <div class="phone-wrap">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span id="yt-callout" class="pill-callout">① 위쪽 돋보기(🔍)를 눌러 검색!</span>
+            <div class="dotted-line"></div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen yt-screen">
+              <div class="yt-topbar">
+                <span class="yt-logo"><span class="yt-play-icon">▶</span> YouTube</span>
+                <button type="button" id="yt-el-1" class="yt-search-btn red-focus-box" onclick="cycleYoutubeVideo()">
+                  <span id="yt-badge-1" class="red-badge">1</span>
+                  <span id="yt-search-label">🔍 아침 10분 허리 건강 체조</span>
+                </button>
+              </div>
+
+              <div id="yt-player-box" class="yt-player-box">
+                <div class="yt-player-top">
+                  <span id="yt-speed-pill" class="yt-speed-pill">속도: 1.0x (보통)</span>
+                  <button type="button" id="yt-el-4" class="yt-gear-btn" onclick="cycleYoutubeSpeed()">
+                    <span id="yt-badge-4" class="red-badge hidden">4</span>
+                    ⚙️ 속도·자막
+                  </button>
+                </div>
+
+                <div class="yt-video-center">
+                  <div id="yt-video-emoji" style="font-size:2.4rem;">🧘‍♀️</div>
+                  <div id="yt-video-title" style="font-weight:900; font-size:0.96rem; margin-top:4px;">시원하게 쭉쭉! 아침 10분 건강 체조</div>
+                </div>
+
+                <div>
+                  <div id="yt-caption-bar" class="yt-caption-bar">[자막] 양손을 깍지 끼고 천천히 위로 올려주세요 ♪</div>
+                  <div class="yt-player-bottom">
+                    <span style="font-size:0.75rem; font-weight:800; color:#CBD5E1;">▶ 03:24 / 10:15</span>
+                    <button type="button" id="yt-el-3" class="yt-full-btn" onclick="toggleYoutubeFullscreen()">
+                      <span id="yt-badge-3" class="red-badge hidden">3</span>
+                      ⛶ 전체화면
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="yt-channel-card">
+                <div class="yt-sub-row">
+                  <div>
+                    <div id="yt-channel-name" style="font-weight:900; font-size:0.92rem; color:#111827;">🏥 백세건강TV</div>
+                    <div style="font-size:0.75rem; font-weight:700; color:#64748B;">구독자 52만명 · 무료 채널</div>
+                  </div>
+                  <button type="button" id="yt-el-2" class="yt-sub-btn" onclick="toggleYoutubeSubscribe()">
+                    <span id="yt-badge-2" class="red-badge hidden">2</span>
+                    구독
+                  </button>
+                </div>
+
+                <div class="yt-control-strip">
+                  <button type="button" class="yt-mini-ctrl" onclick="cycleYoutubeSpeed()">🐢 말 속도 바꾸기</button>
+                  <button type="button" class="yt-mini-ctrl" onclick="toggleYoutubeCaption()">💬 글자 자막 켜기/끄기</button>
+                </div>
+              </div>
+
+              <div id="yt-toast" class="phone-toast">유튜브 기능이 변경되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: 실습 2 - 의심 문자 링크 차단 & 출처 알 수 없는 앱 설치 방지 ================= -->
+    <section id="slide-3" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 2 · 스미싱 문자 차단 &amp; 앱 설치 방지</div>
+        <span class="page-chip">3 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <div class="mode-tabs">
+            <button type="button" id="sec-tab-smishing" class="mode-tab-btn active" onclick="setSecurityTab('smishing')">📩 의심 문자 링크 차단</button>
+            <button type="button" id="sec-tab-unknown" class="mode-tab-btn" onclick="setSecurityTab('unknown')">🛡️ 출처 불명 앱 설치 방지</button>
+          </div>
+
+          <!-- 가이드 1: 의심 문자 링크 차단 -->
+          <div id="sec-guide-smishing" style="display:flex; flex-direction:column; gap:9px;">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">[국외발신] 택배·부고·검진 문자 의심하기</span>
+                <span class="step-btn-desc">모르는 번호로 온 문자 속 파란 글씨(인터넷 주소)를 조심!</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title" style="color:#E53935;">파란 인터넷 주소(http://...) 절대 클릭 금지!</span>
+                <span class="step-btn-desc">누르는 순간 나쁜 앱이 깔려 내 연락처·돈을 노립니다</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">누르지 말고 바로 [번호 차단 및 메시지 삭제]</span>
+                <span class="step-btn-desc">오른쪽 문자 화면에서 안전한 차단 버튼을 눌러 체험해 보세요</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 가이드 2: 출처 알 수 없는 앱 설치 방지 -->
+          <div id="sec-guide-unknown" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">앱은 오직 공식 스토어(Play 스토어)에서만 설치</span>
+                <span class="step-btn-desc">문자·카톡으로 보내주는 설치 파일(.apk)은 무조건 거절!</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">[설정] → [보안] → [출처를 알 수 없는 앱 설치]</span>
+                <span class="step-btn-desc">문자·카카오톡·인터넷에서 앱이 바로 깔리지 않게 잠금</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title" style="color:#16A34A;">모든 항목을 [허용 안 함(차단됨)]으로 유지!</span>
+                <span class="step-btn-desc">오른쪽 설정 화면에서 빨간 '허용됨' 버튼을 눌러 차단해 보세요</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">🚨</div>
+            <div>
+              <span class="postit-badge">철벽 예방 수칙</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                자녀가 <strong>"엄마 폰 액정이 깨져서 수리비 보내줘"</strong>라고 문자를 보내면, 절대 돈부터 보내지 말고 <strong>원래 저장된 자녀 번호로 직접 전화</strong>하세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 보안 스마트폰 화면 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen sec-screen">
+              <div class="sec-header">
+                <span id="sec-screen-title" style="font-weight:900; font-size:0.95rem; color:#111827;">&lt; 📩 수신 문자함 (006-82-...)</span>
+                <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.75rem;" onclick="resetSecurityDemo()">↩️ 초기화</button>
+              </div>
+
+              <!-- 화면 1: 스미싱 문자 화면 -->
+              <div id="sec-view-smishing" class="sec-body">
+                <div id="sms-danger-card" class="sms-alert-card">
+                  <div style="font-size:0.78rem; font-weight:900; color:#DC2626; margin-bottom:4px;">⚠️ 스미싱 의심 문자 (출처 불분명)</div>
+                  <div style="font-size:0.86rem; font-weight:800; color:#111827; line-height:1.45;">
+                    [국외발신] 고객님 우체국 택배 주소지 불일치로 반송 예정입니다. 주소 확인:<br />
+                    <span class="sms-fake-link">http://kr-post-check88.xyz</span>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                  <button type="button" class="sec-action-btn safe" onclick="handleSmishingSafe()">
+                    ✅ 링크 안 누르고 [번호 차단 및 문자 삭제] (정답)
+                  </button>
+                  <button type="button" class="sec-action-btn warn" onclick="handleSmishingEmergency()">
+                    🆘 실수로 파란 주소를 눌렀을 때 긴급 대처법 보기
+                  </button>
+                </div>
+              </div>
+
+              <!-- 화면 2: 출처 알 수 없는 앱 설치 방지 설정 -->
+              <div id="sec-view-unknown" class="sec-body hidden">
+                <div style="font-size:0.82rem; font-weight:900; color:#1E293B; background:#E2E8F0; padding:7px 10px; border-radius:10px;">
+                  🔒 아래 빨간 [허용됨] 버튼을 눌러 모두 차단하세요!
+                </div>
+
+                <div class="perm-row">
+                  <span style="font-weight:900; font-size:0.9rem;">💬 문자 메시지</span>
+                  <button type="button" id="perm-btn-0" class="perm-toggle" onclick="toggleAppPerm(0)">⚠️ 허용됨 (위험)</button>
+                </div>
+
+                <div class="perm-row">
+                  <span style="font-weight:900; font-size:0.9rem;">💛 카카오톡</span>
+                  <button type="button" id="perm-btn-1" class="perm-toggle" onclick="toggleAppPerm(1)">⚠️ 허용됨 (위험)</button>
+                </div>
+
+                <div class="perm-row">
+                  <span style="font-weight:900; font-size:0.9rem;">🌐 인터넷 브라우저</span>
+                  <button type="button" id="perm-btn-2" class="perm-toggle" onclick="toggleAppPerm(2)">⚠️ 허용됨 (위험)</button>
+                </div>
+
+                <div id="perm-status-box" style="background:#FEF2F2; border:2px solid #FCA5A5; border-radius:12px; padding:8px 10px; font-size:0.82rem; font-weight:900; color:#991B1B; text-align:center;">
+                  아직 위험한 통로가 열려 있습니다. 버튼을 눌러 차단해 주세요!
+                </div>
+              </div>
+
+              <div id="sec-toast" class="phone-toast">안전하게 차단되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: 생활정보 - 데이터 요금 폭탄 피하는 와이파이 확인법 ================= -->
+    <section id="slide-4" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">생활정보 · 데이터 폭탄 피하는 와이파이 확인</div>
+        <span class="page-chip">4 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            유튜브나 영상을 오래 보기 전에는<br />
+            꼭 화면 맨 위 <span class="accent">부채꼴 와이파이(Wi-Fi)</span>를 확인하세요!
+          </p>
+
+          <div class="step-btn-list">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">화면 맨 위에서 아래로 쓸어내려 빠른 설정 열기</span>
+                <span class="step-btn-desc">부채꼴 모양 아이콘(Wi-Fi)에 파란불이 켜져 있는지 확인</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">와이파이(📶) 켜짐 = 무료 / 꺼짐(⇅) = 내 데이터 차감</span>
+                <span class="step-btn-desc">집·복지관·경로당에서는 와이파이를 켜면 데이터 요금 0원!</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">공공 무료 와이파이에서는 은행·결제 앱 자제하기</span>
+                <span class="step-btn-desc">카페·지하철 와이파이는 유튜브·뉴스만, 송금은 내 데이터로!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">📶</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                오른쪽 화면에서 <strong>[Wi-Fi]와 [모바일 데이터]</strong> 버튼을 직접 켜고 끄면서 <strong>유튜브 30분 보기 테스트</strong>를 눌러보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 빠른 설정창 & 데이터 요금 테스트 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen wifi-screen">
+              <div>
+                <div class="wifi-status-bar">
+                  <span>오전 10:30</span>
+                  <span id="wifi-top-indicator" style="color:#60A5FA;">📶 Wi-Fi 연결됨 (안전)</span>
+                </div>
+
+                <div style="font-size:0.82rem; font-weight:800; color:#94A3B8; margin-top:10px; text-align:center;">
+                  ▼ 상단 빠른 설정창 (눌러서 켜고 끄기)
+                </div>
+
+                <div class="wifi-tile-grid">
+                  <button type="button" id="tile-wifi" class="wifi-tile on-blue" onclick="toggleWifiSetting()">
+                    <span style="font-size:2rem;">📶</span>
+                    <span style="font-size:0.95rem;">Wi-Fi (와이파이)</span>
+                    <span id="tile-wifi-state" style="font-size:0.78rem;">켜짐 · 무료 인터넷</span>
+                  </button>
+
+                  <button type="button" id="tile-data" class="wifi-tile on-amber" onclick="toggleMobileDataSetting()">
+                    <span style="font-size:2rem;">⇅</span>
+                    <span style="font-size:0.95rem;">모바일 데이터</span>
+                    <span id="tile-data-state" style="font-size:0.78rem;">켜짐 · 요금제 데이터</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="wifi-meter-card">
+                <div style="font-weight:900; font-size:0.98rem; color:#111827;">📊 지금 상태로 유튜브 30분 보면?</div>
+                <div id="wifi-result-box" style="background:#DCFCE7; border:2px solid #22C55E; border-radius:12px; padding:10px; font-size:0.86rem; font-weight:900; color:#166534; line-height:1.4;">
+                  ✅ 와이파이(부채꼴)가 켜져 있어서<br />내 데이터 차감 0원! 마음껏 보세요!
+                </div>
+                <button type="button" class="wifi-test-btn" onclick="simulateYoutubeDataUse()">🎬 유튜브 30분 보기 테스트</button>
+              </div>
+
+              <div id="wifi-toast" class="phone-toast">설정이 변경되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= -->
+    <section id="slide-5" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">깜짝 퀴즈 &amp; 오늘의 미션</div>
+        <span class="page-chip">5 / 6</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 1 · 보이스피싱·스미싱 예방</span>
+            <h2 class="quiz-question">모르는 번호로 "[국외발신] 택배 주소 확인: http://..." 문자와 파란 인터넷 주소가 왔을 때 가장 안전한 행동은?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, true)">① 파란 주소를 절대 누르지 않고 바로 삭제·차단한다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">② 궁금하니까 일단 파란 주소를 눌러본다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">③ 문자 속 번호로 전화해 주민등록번호를 알려준다</button>
+          </div>
+
+          <div id="quiz-fb-1" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 2 · 데이터 요금 아끼기</span>
+            <h2 class="quiz-question">집이나 복지관에서 유튜브 영상을 데이터 요금 걱정 없이 보려면 화면 맨 위에서 어떤 모양을 켜야 할까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, true)">① 부채꼴 모양의 와이파이(Wi-Fi)</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">② 비행기 모양의 탑승 모드</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">③ 손전등 모양 아이콘</button>
+          </div>
+
+          <div id="quiz-fb-2" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <span>🎯</span>
+        <span>오늘의 깜짝 미션: 화면 위 와이파이(부채꼴) 연결을 확인하고, 유튜브에서 좋아하는 채널 1개 구독해 보기!</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: 오늘의 핵심 요약 (A4 인쇄 전용) ================= -->
+    <section id="slide-6" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">4회차 · 오늘의 핵심 요약</div>
+        <div class="no-print" style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 요약지 인쇄하기</button>
+          <span class="page-chip">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill">핵심 1</span>
+            <h2>유튜브 크게 보기 &amp; 구독·속도 조절</h2>
+          </div>
+          <div class="summary-body apricot">
+            ① 위쪽 <strong>돋보기(🔍)</strong>로 노래·건강 체조를 검색해 영상 선택<br />
+            ② <strong>[구독]</strong>을 누르면 무료로 좋아하는 채널의 새 영상을 모아봄<br />
+            ③ 오른쪽 아래 <strong>[⛶ 전체화면]</strong>으로 키우고, <strong>[⚙️]</strong>에서 속도·자막 조절
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill green">핵심 2</span>
+            <h2>스미싱 의심 문자 링크 절대 금지</h2>
+          </div>
+          <div class="summary-body mint">
+            ① 택배·부고·건강검진·지원금 문자의 <strong>파란 인터넷 주소(URL)</strong> 주의<br />
+            ② 출처 불명 파란 링크는 <strong>절대 누르지 말고</strong> 바로 차단·삭제<br />
+            ③ 가족이 돈을 부탁하는 문자는 <strong>원래 저장된 번호로 직접 전화</strong> 확인
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill blue">핵심 3</span>
+            <h2>출처를 알 수 없는 앱 설치 방지</h2>
+          </div>
+          <div class="summary-body sky">
+            ① 안전한 앱은 오직 공식 스토어(<strong>Play 스토어·앱스토어</strong>)에서만 설치<br />
+            ② 문자·카톡 링크를 눌러 뜨는 설치 파일(.apk) 경고창은 무조건 <strong>[취소]</strong><br />
+            ③ <strong>[설정] → [보안]</strong>에서 '출처를 알 수 없는 앱 설치'를 <strong>허용 안 함</strong>으로 유지
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill pink">핵심 4</span>
+            <h2>데이터 요금 아끼는 와이파이(Wi-Fi) 확인</h2>
+          </div>
+          <div class="summary-body rose">
+            ① 유튜브·영상 보기 전 화면 맨 위를 내려 <strong>부채꼴 [Wi-Fi]</strong> 켜짐 확인<br />
+            ② 와이파이가 꺼진 채 <strong>⇅(모바일 데이터)</strong>로 영상을 보면 요금 폭탄 위험<br />
+            ③ 카페·지하철 무료 와이파이에서는 계좌이체·결제 대신 영상·뉴스만 이용
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 컨트롤 바 -->
+  <nav class="control-bar no-print" aria-label="슬라이드 이동">
+    <button type="button" class="nav-btn" onclick="prevSlide()">← 이전</button>
+
+    <div class="slide-dots">
+      <button type="button" class="dot-btn active" onclick="showSlide(1)">1</button>
+      <button type="button" class="dot-btn" onclick="showSlide(2)">2</button>
+      <button type="button" class="dot-btn" onclick="showSlide(3)">3</button>
+      <button type="button" class="dot-btn" onclick="showSlide(4)">4</button>
+      <button type="button" class="dot-btn" onclick="showSlide(5)">5</button>
+      <button type="button" class="dot-btn" onclick="showSlide(6)">6</button>
+      <span id="slide-counter" class="slide-counter">1 / 6</span>
+    </div>
+
+    <button type="button" class="nav-btn primary" onclick="nextSlide()">다음 →</button>
+  </nav>
+
+  <!-- 출석·연동 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">⚙️ 4회차 출석 QR &amp; 실시간 현황판 설정</h3>
+        <button type="button" class="mini-btn" onclick="closeSettingsModal()">닫기 ✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="input-qr-url">4회차 출석 페이지 주소 (QR 코드 URL)</label>
+        <input id="input-qr-url" type="text" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=4회차" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (전 회차 공용 저장)</label>
+        <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="resetSettings()">기본값 복원</button>
+        <button type="button" class="modal-save-btn" onclick="saveSettings()">저장 및 바로 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. 전역 상태 & localStorage ================= */
+    var currentSlide = 1;
+    var totalSlides = 6;
+    var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=4회차';
+    var KEY_QR = 'smartphoneEdu_qrUrl_4';
+    var KEY_GAS = 'smartphoneEdu_gasUrl';
+
+    var autoRefreshOn = true;
+    var autoRefreshTimer = null;
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v !== null && v !== '' ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+    }
+
+    /* ================= 2. 슬라이드 전환 & 키보드 ================= */
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      var slides = document.querySelectorAll('.slide');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
+      }
+      var target = document.getElementById('slide-' + currentSlide);
+      if (target) target.classList.add('active');
+
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var j = 0; j < dots.length; j++) {
+        if (j + 1 === currentSlide) dots[j].classList.add('active');
+        else dots[j].classList.remove('active');
+      }
+
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = currentSlide + ' / ' + totalSlides;
+
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = ((currentSlide / totalSlides) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('settings-modal');
+      if (modal && modal.classList.contains('open')) return;
+      var tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* ================= 3. 표지 QR & GAS 실시간 현황판 ================= */
+    function updateQrImage() {
+      var qrImg = document.getElementById('qr-image');
+      if (!qrImg) return;
+      var url = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
+    }
+
+    function openSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      if (gasInput) gasInput.value = safeGetStorage(KEY_GAS, '');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function resetSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = DEFAULT_QR_URL;
+      if (gasInput) gasInput.value = '';
+    }
+
+    function saveSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      var qrVal = (qrInput ? qrInput.value : '').trim() || DEFAULT_QR_URL;
+      var gasVal = (gasInput ? gasInput.value : '').trim();
+
+      safeSetStorage(KEY_QR, qrVal);
+      safeSetStorage(KEY_GAS, gasVal);
+
+      updateQrImage();
+      closeSettingsModal();
+
+      if (gasVal) fetchAttendance(true);
+      else showSampleAttendance();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAttendance(data, isSample) {
+      var countEl = document.getElementById('attendance-count');
+      var listEl = document.getElementById('attendee-list');
+      var summaryEl = document.getElementById('question-summary');
+      var metaEl = document.getElementById('board-meta');
+
+      var attendees = Array.isArray(data.attendees) ? data.attendees : [];
+      var count = typeof data.count === 'number' ? data.count : attendees.length;
+
+      if (countEl) countEl.textContent = count + '명';
+      if (metaEl) {
+        var nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        metaEl.textContent = isSample
+          ? '샘플 데이터 시연 중 (' + (data.date || '오늘') + ')'
+          : (data.date || '오늘') + ' · 최근 갱신 ' + nowTime;
+      }
+
+      if (listEl) {
+        if (attendees.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">아직 오늘 출석 기록이 없습니다.<br />QR을 찍어 출석해 보세요!</div>';
+        } else {
+          var chips = attendees.map(function (item) {
+            var timeHtml = item.time ? '<span class="chip-time">' + escapeHtml(item.time) + '</span>' : '';
+            return '<span class="name-chip">' + escapeHtml(item.name || '어르신') + timeHtml + '</span>';
+          }).join('');
+          listEl.innerHTML = '<div class="chip-wrap">' + chips + '</div>';
+        }
+      }
+
+      if (summaryEl) {
+        var counts = {};
+        for (var i = 0; i < attendees.length; i++) {
+          var q = String(attendees[i].question || '').trim();
+          if (q && q !== '없음' && q !== '딱히 없어요') {
+            counts[q] = (counts[q] || 0) + 1;
+          }
+        }
+        var keys = Object.keys(counts);
+        if (keys.length === 0) {
+          summaryEl.textContent = attendees.length > 0
+            ? '오늘 오신 어르신들 모두 유튜브 활용과 스미싱 예방법을 배워봐요!'
+            : '아직 등록된 질문이 없습니다.';
+        } else {
+          keys.sort(function (a, b) { return counts[b] - counts[a]; });
+          summaryEl.textContent = keys.map(function (k) {
+            return counts[k] > 1 ? k + '(' + counts[k] + ')' : k;
+          }).join(' · ');
+        }
+      }
+    }
+
+    function showSampleAttendance() {
+      var today = new Date().toISOString().slice(0, 10);
+      renderAttendance({
+        date: today,
+        count: 6,
+        attendees: [
+          { time: '09:50', name: '김영숙', question: '유튜브' },
+          { time: '09:53', name: '박순자', question: '보이스피싱' },
+          { time: '09:55', name: '이정호', question: '유튜브' },
+          { time: '09:58', name: '최미자', question: '와이파이' },
+          { time: '10:00', name: '정태식', question: '보이스피싱' },
+          { time: '10:02', name: '한옥순', question: '없음' }
+        ]
+      }, true);
+    }
+
+    function fetchAttendance(showLoading) {
+      var gasUrl = safeGetStorage(KEY_GAS, '').trim();
+      var metaEl = document.getElementById('board-meta');
+      if (!gasUrl) {
+        showSampleAttendance();
+        return;
+      }
+      if (showLoading && metaEl) metaEl.textContent = '실시간 출석 명단 불러오는 중...';
+
+      var sep = gasUrl.indexOf('?') !== -1 ? '&' : '?';
+      fetch(gasUrl + sep + 'action=list&_t=' + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.ok === false) throw new Error('응답 오류');
+          renderAttendance(data, false);
+        })
+        .catch(function () {
+          if (metaEl) metaEl.textContent = 'GAS 연결 대기 중 (샘플 표시 중)';
+          showSampleAttendance();
+        });
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshOn = !autoRefreshOn;
+      var btn = document.getElementById('auto-refresh-btn');
+      if (btn) {
+        btn.textContent = autoRefreshOn ? '⏱️ 자동갱신 ON (15초)' : '⏸️ 자동갱신 OFF';
+        btn.className = autoRefreshOn ? 'mini-btn amber' : 'mini-btn';
+      }
+      startAutoRefresh();
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      if (autoRefreshOn) {
+        autoRefreshTimer = setInterval(function () {
+          if (currentSlide === 1 && safeGetStorage(KEY_GAS, '').trim()) {
+            fetchAttendance(false);
+          }
+        }, 15000);
+      }
+    }
+
+    function showPhoneToast(id, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    }
+
+    /* ================= 4. SLIDE 2: 유튜브 큰 화면·구독·속도 조절 ================= */
+    var currentYoutubeStep = 1;
+    var youtubeCallouts = {
+      1: '① 위쪽 돋보기(🔍)를 눌러 검색!',
+      2: '② 빨간 [구독]을 눌러 무료 채널 등록!',
+      3: '③ 오른쪽 아래 [⛶ 전체화면]으로 크게 확대!',
+      4: '④ 오른쪽 위 [⚙️ 속도·자막]에서 말 빠르기 조절!'
+    };
+
+    var ytVideos = [
+      {
+        search: '🔍 아침 10분 허리 건강 체조',
+        emoji: '🧘‍♀️',
+        title: '시원하게 쭉쭉! 아침 10분 건강 체조',
+        channel: '🏥 백세건강TV',
+        caption: '[자막] 양손을 깍지 끼고 천천히 위로 올려주세요 ♪'
+      },
+      {
+        search: '🔍 신나는 옛날 트로트 명곡 모음',
+        emoji: '🎤',
+        title: '듣기만 해도 흥이 나는 트로트 메들리',
+        channel: '🎶 청춘가요무대',
+        caption: '[자막] 오늘도 즐겁고 신나는 노래 한 곡 함께해요 ♬'
+      },
+      {
+        search: '🔍 초간단 제철 나물 반찬 만들기',
+        emoji: '🍲',
+        title: '입맛 돋우는 봄나물 황금 레시피',
+        channel: '👩‍🍳 집밥요리교실',
+        caption: '[자막] 끓는 물에 소금 한 꼬집 넣고 30초만 데쳐주세요!'
+      }
+    ];
+    var ytVideoIdx = 0;
+    var ytSubscribed = false;
+    var ytExpanded = false;
+    var ytCaptionOn = true;
+    var ytSpeeds = ['1.0x (보통)', '0.75x (천천히)', '1.25x (빠르게)'];
+    var ytSpeedIdx = 0;
+
+    function highlightYoutube(step) {
+      currentYoutubeStep = step;
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('yt-el-' + i);
+        var badge = document.getElementById('yt-badge-' + i);
+        var btn = document.getElementById('ybtn-' + i);
+        if (el) el.classList.remove('red-focus-box');
+        if (badge) badge.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      }
+      var tEl = document.getElementById('yt-el-' + step);
+      var tBadge = document.getElementById('yt-badge-' + step);
+      var tBtn = document.getElementById('ybtn-' + step);
+      if (tEl) tEl.classList.add('red-focus-box');
+      if (tBadge) tBadge.classList.remove('hidden');
+      if (tBtn) tBtn.classList.add('active');
+
+      var callout = document.getElementById('yt-callout');
+      if (callout) callout.textContent = youtubeCallouts[step] || '';
+    }
+
+    function nextYoutubeHighlight() {
+      highlightYoutube(currentYoutubeStep >= 4 ? 1 : currentYoutubeStep + 1);
+    }
+
+    function cycleYoutubeVideo() {
+      highlightYoutube(1);
+      ytVideoIdx = (ytVideoIdx + 1) % ytVideos.length;
+      var v = ytVideos[ytVideoIdx];
+      var sLabel = document.getElementById('yt-search-label');
+      var vEmoji = document.getElementById('yt-video-emoji');
+      var vTitle = document.getElementById('yt-video-title');
+      var cName = document.getElementById('yt-channel-name');
+      var capBar = document.getElementById('yt-caption-bar');
+
+      if (sLabel) sLabel.textContent = v.search;
+      if (vEmoji) vEmoji.textContent = v.emoji;
+      if (vTitle) vTitle.textContent = v.title;
+      if (cName) cName.textContent = v.channel;
+      if (capBar) capBar.textContent = v.caption;
+
+      ytSubscribed = false;
+      var subBtn = document.getElementById('yt-el-2');
+      if (subBtn) {
+        subBtn.classList.remove('subscribed');
+        subBtn.innerHTML = '<span id="yt-badge-2" class="red-badge hidden">2</span>구독';
+      }
+      showPhoneToast('yt-toast', '🔍 새 검색 영상을 불러왔습니다!');
+    }
+
+    function toggleYoutubeSubscribe() {
+      highlightYoutube(2);
+      ytSubscribed = !ytSubscribed;
+      var subBtn = document.getElementById('yt-el-2');
+      if (subBtn) {
+        subBtn.classList.toggle('subscribed', ytSubscribed);
+        subBtn.innerHTML = '<span id="yt-badge-2" class="red-badge">2</span>' + (ytSubscribed ? '✓ 구독중 🔔' : '구독');
+      }
+      showPhoneToast('yt-toast', ytSubscribed ? '🔔 무료 구독 완료! 새 영상이 자동으로 뜹니다!' : '구독이 취소되었습니다.');
+    }
+
+    function toggleYoutubeFullscreen() {
+      highlightYoutube(3);
+      ytExpanded = !ytExpanded;
+      var box = document.getElementById('yt-player-box');
+      var btn = document.getElementById('yt-el-3');
+      if (box) box.classList.toggle('expanded', ytExpanded);
+      if (btn) {
+        btn.innerHTML = '<span id="yt-badge-3" class="red-badge">3</span>' + (ytExpanded ? '🗗 원래 화면으로' : '⛶ 전체화면');
+      }
+      showPhoneToast('yt-toast', ytExpanded ? '⛶ 화면을 크게 확대했습니다!' : '원래 크기로 돌아왔습니다.');
+    }
+
+    function cycleYoutubeSpeed() {
+      highlightYoutube(4);
+      ytSpeedIdx = (ytSpeedIdx + 1) % ytSpeeds.length;
+      var pill = document.getElementById('yt-speed-pill');
+      if (pill) pill.textContent = '속도: ' + ytSpeeds[ytSpeedIdx];
+      showPhoneToast('yt-toast', '⚙️ 재생 속도: ' + ytSpeeds[ytSpeedIdx]);
+    }
+
+    function toggleYoutubeCaption() {
+      highlightYoutube(4);
+      ytCaptionOn = !ytCaptionOn;
+      var cap = document.getElementById('yt-caption-bar');
+      if (cap) cap.classList.toggle('hidden', !ytCaptionOn);
+      showPhoneToast('yt-toast', ytCaptionOn ? '💬 글자 자막을 켰습니다!' : '글자 자막을 껐습니다.');
+    }
+
+    /* ================= 5. SLIDE 3: 스미싱 문자 차단 & 출처 불명 앱 설치 방지 ================= */
+    var securityTab = 'smishing';
+    var permBlockedState = [false, false, false];
+
+    function setSecurityTab(tab) {
+      securityTab = tab;
+      var tabS = document.getElementById('sec-tab-smishing');
+      var tabU = document.getElementById('sec-tab-unknown');
+      var guideS = document.getElementById('sec-guide-smishing');
+      var guideU = document.getElementById('sec-guide-unknown');
+      var viewS = document.getElementById('sec-view-smishing');
+      var viewU = document.getElementById('sec-view-unknown');
+      var titleEl = document.getElementById('sec-screen-title');
+
+      if (tabS) tabS.classList.toggle('active', tab === 'smishing');
+      if (tabU) tabU.classList.toggle('active', tab === 'unknown');
+      if (guideS) guideS.classList.toggle('hidden', tab !== 'smishing');
+      if (guideU) guideU.classList.toggle('hidden', tab !== 'unknown');
+      if (viewS) viewS.classList.toggle('hidden', tab !== 'smishing');
+      if (viewU) viewU.classList.toggle('hidden', tab !== 'unknown');
+
+      if (titleEl) {
+        titleEl.textContent = tab === 'smishing'
+          ? '< 📩 수신 문자함 (006-82-...)'
+          : '< ⚙️ 보안 · 출처 불명 앱 설치';
+      }
+    }
+
+    function handleSmishingSafe() {
+      var card = document.getElementById('sms-danger-card');
+      if (card) {
+        card.style.borderColor = '#16A34A';
+        card.style.background = '#F0FDF4';
+        card.innerHTML = '<div style="font-size:1.8rem; text-align:center;">🛡️✅</div>' +
+          '<div style="font-weight:900; font-size:0.95rem; color:#166534; text-align:center; margin-top:4px;">' +
+          '스미싱 번호 차단 및 문자 삭제 완료!' +
+          '</div>' +
+          '<div style="font-size:0.8rem; font-weight:700; color:#15803D; text-align:center; margin-top:4px;">' +
+          '파란 인터넷 주소를 누르지 않아 스마트폰이 안전합니다.' +
+          '</div>';
+      }
+      showPhoneToast('sec-toast', '✅ 안전하게 차단 및 삭제되었습니다!');
+    }
+
+    function handleSmishingEmergency() {
+      var card = document.getElementById('sms-danger-card');
+      if (card) {
+        card.style.borderColor = '#D97706';
+        card.style.background = '#FFFBEB';
+        card.innerHTML = '<div style="font-weight:900; font-size:0.9rem; color:#B45309; margin-bottom:4px;">🆘 실수로 링크를 눌렀다면 즉시 3단계!</div>' +
+          '<div style="font-size:0.8rem; font-weight:800; color:#1F2937; line-height:1.45;">' +
+          '1️⃣ 즉시 <strong>[비행기 탑승 모드]</strong> 켜서 통신 끊기<br />' +
+          '2️⃣ 다른 사람 전화기로 <strong>경찰청(112)·금융감독원(1332)</strong> 신고<br />' +
+          '3️⃣ 가까운 휴대폰 서비스센터에서 점검·초기화 받기' +
+          '</div>';
+      }
+      showPhoneToast('sec-toast', '🆘 긴급 대처 3단계를 꼭 기억하세요!');
+    }
+
+    function toggleAppPerm(idx) {
+      permBlockedState[idx] = !permBlockedState[idx];
+      var btn = document.getElementById('perm-btn-' + idx);
+      if (btn) {
+        btn.classList.toggle('blocked', permBlockedState[idx]);
+        btn.textContent = permBlockedState[idx] ? '🛡️ 허용 안 함 (안전)' : '⚠️ 허용됨 (위험)';
+      }
+
+      var allSafe = permBlockedState[0] && permBlockedState[1] && permBlockedState[2];
+      var statusBox = document.getElementById('perm-status-box');
+      if (statusBox) {
+        if (allSafe) {
+          statusBox.style.background = '#DCFCE7';
+          statusBox.style.borderColor = '#22C55E';
+          statusBox.style.color = '#166534';
+          statusBox.textContent = '🎉 완벽합니다! 모든 출처 불명 앱 설치가 차단되었습니다!';
+        } else {
+          statusBox.style.background = '#FEF2F2';
+          statusBox.style.borderColor = '#FCA5A5';
+          statusBox.style.color = '#991B1B';
+          statusBox.textContent = '나머지 빨간 [허용됨] 버튼도 눌러서 모두 차단해 주세요!';
+        }
+      }
+      showPhoneToast('sec-toast', permBlockedState[idx] ? '🛡️ 허용 안 함으로 잠갔습니다!' : '⚠️ 주의: 출처 불명 앱 설치가 허용되었습니다.');
+    }
+
+    function resetSecurityDemo() {
+      var card = document.getElementById('sms-danger-card');
+      if (card) {
+        card.style.borderColor = '#E53935';
+        card.style.background = '#ffffff';
+        card.innerHTML = '<div style="font-size:0.78rem; font-weight:900; color:#DC2626; margin-bottom:4px;">⚠️ 스미싱 의심 문자 (출처 불분명)</div>' +
+          '<div style="font-size:0.86rem; font-weight:800; color:#111827; line-height:1.45;">' +
+          '[국외발신] 고객님 우체국 택배 주소지 불일치로 반송 예정입니다. 주소 확인:<br />' +
+          '<span class="sms-fake-link">http://kr-post-check88.xyz</span>' +
+          '</div>';
+      }
+      permBlockedState = [false, false, false];
+      for (var i = 0; i < 3; i++) {
+        var b = document.getElementById('perm-btn-' + i);
+        if (b) {
+          b.classList.remove('blocked');
+          b.textContent = '⚠️ 허용됨 (위험)';
+        }
+      }
+      var statusBox = document.getElementById('perm-status-box');
+      if (statusBox) {
+        statusBox.style.background = '#FEF2F2';
+        statusBox.style.borderColor = '#FCA5A5';
+        statusBox.style.color = '#991B1B';
+        statusBox.textContent = '아직 위험한 통로가 열려 있습니다. 버튼을 눌러 차단해 주세요!';
+      }
+      showPhoneToast('sec-toast', '보안 실습 화면을 초기화했습니다.');
+    }
+
+    /* ================= 6. SLIDE 4: 와이파이 & 데이터 요금 확인 ================= */
+    var wifiOn = true;
+    var mobileDataOn = true;
+
+    function updateWifiScreen() {
+      var topInd = document.getElementById('wifi-top-indicator');
+      var tWifi = document.getElementById('tile-wifi');
+      var tWifiState = document.getElementById('tile-wifi-state');
+      var tData = document.getElementById('tile-data');
+      var tDataState = document.getElementById('tile-data-state');
+      var resBox = document.getElementById('wifi-result-box');
+
+      if (tWifi) tWifi.classList.toggle('on-blue', wifiOn);
+      if (tWifiState) tWifiState.textContent = wifiOn ? '켜짐 · 무료 인터넷' : '꺼짐 (터치해 켜기)';
+
+      if (tData) tData.classList.toggle('on-amber', mobileDataOn);
+      if (tDataState) tDataState.textContent = mobileDataOn ? '켜짐 · 요금제 데이터' : '꺼짐';
+
+      if (topInd) {
+        if (wifiOn) {
+          topInd.style.color = '#60A5FA';
+          topInd.textContent = '📶 Wi-Fi 연결됨 (안전)';
+        } else if (mobileDataOn) {
+          topInd.style.color = '#FBBF24';
+          topInd.textContent = '⇅ 5G/LTE 데이터 사용 중';
+        } else {
+          topInd.style.color = '#94A3B8';
+          topInd.textContent = '📴 인터넷 연결 안 됨';
+        }
+      }
+
+      if (resBox) {
+        if (wifiOn) {
+          resBox.style.background = '#DCFCE7';
+          resBox.style.borderColor = '#22C55E';
+          resBox.style.color = '#166534';
+          resBox.innerHTML = '✅ 와이파이(부채꼴)가 켜져 있어서<br />내 데이터 차감 0원! 마음껏 보세요!';
+        } else if (mobileDataOn) {
+          resBox.style.background = '#FEF2F2';
+          resBox.style.borderColor = '#EF4444';
+          resBox.style.color = '#991B1B';
+          resBox.innerHTML = '🚨 주의! 와이파이가 꺼져 있어요!<br />30분 보면 내 데이터 약 850MB가 빠집니다!';
+        } else {
+          resBox.style.background = '#F1F5F9';
+          resBox.style.borderColor = '#94A3B8';
+          resBox.style.color = '#334155';
+          resBox.innerHTML = '📴 와이파이와 데이터가 모두 꺼져 있어<br />영상이 재생되지 않습니다.';
+        }
+      }
+    }
+
+    function toggleWifiSetting() {
+      wifiOn = !wifiOn;
+      updateWifiScreen();
+      showPhoneToast('wifi-toast', wifiOn ? '📶 와이파이를 켰습니다! (무료 사용)' : '⚠️ 와이파이를 껐습니다.');
+    }
+
+    function toggleMobileDataSetting() {
+      mobileDataOn = !mobileDataOn;
+      updateWifiScreen();
+      showPhoneToast('wifi-toast', mobileDataOn ? '⇅ 모바일 데이터를 켰습니다.' : '모바일 데이터를 껐습니다.');
+    }
+
+    function simulateYoutubeDataUse() {
+      updateWifiScreen();
+      if (wifiOn) {
+        showPhoneToast('wifi-toast', '🎉 와이파이 연결 상태! 데이터 요금 0원!');
+      } else if (mobileDataOn) {
+        showPhoneToast('wifi-toast', '🚨 데이터 850MB 소모! 와이파이를 켜주세요!');
+      } else {
+        showPhoneToast('wifi-toast', '먼저 위쪽 [Wi-Fi] 버튼을 눌러 켜주세요!');
+      }
+    }
+
+    /* ================= 7. SLIDE 5: 깜짝 퀴즈 ================= */
+    function checkQuiz(qNum, isCorrect) {
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!fb) return;
+      fb.classList.remove('correct', 'wrong');
+
+      if (isCorrect) {
+        fb.classList.add('correct');
+        fb.textContent = qNum === 1
+          ? '🎉 정답입니다! 출처 불명의 파란 인터넷 주소(URL)는 절대 누르지 말고 바로 차단·삭제해야 안전해요!'
+          : '🎉 정답입니다! 부채꼴 모양의 와이파이(Wi-Fi)를 켜야 데이터 요금 폭탄을 피할 수 있어요!';
+      } else {
+        fb.classList.add('wrong');
+        fb.textContent = qNum === 1
+          ? '😊 아쉬워요! 힌트: 파란 인터넷 주소는 누르는 순간 위험하니 ①번처럼 바로 삭제·차단하세요.'
+          : '😊 아쉬워요! 힌트: 화면 맨 위 ①번 [부채꼴 모양 와이파이(Wi-Fi)]를 확인해 보세요!';
+      }
+    }
+
+    /* ================= 8. 초기화 ================= */
+    window.onload = function () {
+      showSlide(1);
+      updateQrImage();
+      highlightYoutube(1);
+      updateWifiScreen();
+      fetchAttendance(true);
+      startAutoRefresh();
+    };
+  </script>
+</body>
+</html>

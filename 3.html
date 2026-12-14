@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트폰 할만하군 - 3회차: 카카오톡 입문 (프로필·사진·메시지 삭제)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F0;
+      --bg-warm: #FDF6EC;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --ribbon-pink: #FF7E8A;
+      --ribbon-pink-dark: #F43F5E;
+      --highlight-red: #E53935;
+      --mint-soft: #E6F6EE;
+      --mint-border: #86EFAC;
+      --apricot-soft: #FFF1E0;
+      --apricot-border: #FDBA74;
+      --postit-yellow: #FEF9C3;
+      --postit-border: #FACC15;
+      --blue-primary: #2563EB;
+      --green-primary: #16A34A;
+      --kakao-yellow: #FEE500;
+      --kakao-brown: #3C1E1E;
+      --kakao-chat-bg: #BACEE0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #262626;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 12px 84px 12px;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+    }
+
+    /* 16:9 프레젠테이션 무대 */
+    .deck-container {
+      width: 100%;
+      max-width: 1240px;
+      aspect-ratio: 16 / 9;
+      min-height: 620px;
+      background-color: var(--bg-cream);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 4px solid #FDE68A;
+    }
+
+    /* 상단 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #F3E8D2;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #FF7E8A, #E53935);
+      transition: width 0.3s ease;
+    }
+
+    /* 개별 슬라이드 */
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 24px 36px 22px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 슬라이드 헤더 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* 분홍 리본 소제목 태그 */
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #FF7E8A, #F472B6);
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      padding: 8px 42px 8px 22px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      letter-spacing: 0.4px;
+    }
+
+    .page-chip {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      color: #4B5563;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* 버튼 공통 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-setting {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-setting:hover {
+      background: #FDE68A;
+    }
+
+    /* 포스트잇 생생 생활 정보 박스 */
+    .postit-box {
+      background-color: var(--postit-yellow);
+      border: 2.5px solid var(--postit-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 4px 5px 0 rgba(234, 179, 8, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .postit-badge {
+      display: inline-block;
+      background: #FACC15;
+      color: #1F2937;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-circle.green {
+      background: var(--green-primary);
+    }
+
+    .pill-callout {
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid var(--highlight-red);
+      color: #111827;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 5px 12px rgba(229, 57, 53, 0.2);
+      white-space: nowrap;
+    }
+
+    .dotted-line {
+      width: 0;
+      height: 12px;
+      border-left: 3.5px dotted var(--highlight-red);
+    }
+
+    .red-focus-box {
+      border: 3.5px solid var(--highlight-red) !important;
+      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25) !important;
+      z-index: 10;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= SLIDE 1: 표지 + QR + 현황판 ================= */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.05fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: #065F46;
+      border: 2px solid var(--mint-border);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.75rem;
+      line-height: 1.22;
+      color: #111827;
+    }
+
+    .cover-title span {
+      color: var(--highlight-red);
+    }
+
+    .cover-sub {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .goal-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      border: 2.5px solid transparent;
+    }
+
+    .goal-card.apricot {
+      background: var(--apricot-soft);
+      border-color: var(--apricot-border);
+    }
+
+    .goal-card.mint {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .goal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .goal-head h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      color: #111827;
+    }
+
+    .goal-card p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #374151;
+      padding-left: 40px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 126, 138, 0.16);
+    }
+
+    .qr-chip {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box {
+      width: 196px;
+      height: 196px;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-help {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .qr-help strong {
+      color: var(--highlight-red);
+    }
+
+    .board-card {
+      background: #ffffff;
+      border: 3px solid #22C55E;
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.12);
+      min-height: 0;
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .board-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .count-badge {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+
+    .mini-btn:hover { background: #F3F4F6; }
+    .mini-btn.green { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .mini-btn.amber { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .mini-btn.blue { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attendee-list {
+      flex: 1;
+      background: var(--bg-cream);
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 10px;
+      overflow-y: auto;
+      min-height: 120px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .name-chip .chip-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+    }
+
+    .question-box {
+      margin-top: 10px;
+      background: var(--postit-yellow);
+      border: 2px solid #FDE047;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .question-box-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #854D0E;
+      margin-bottom: 3px;
+    }
+
+    .question-box-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1F2937;
+      line-height: 1.35;
+    }
+
+    /* ================= 2단 실습 공통 ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .lead-text {
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .lead-text .accent {
+      color: var(--highlight-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .step-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .step-btn.active {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+      box-shadow: 0 4px 12px rgba(229, 57, 53, 0.14);
+    }
+
+    .step-btn-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.06rem;
+      color: #111827;
+    }
+
+    .step-btn-desc {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .btn-next-focus {
+      width: 100%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #B71C1C;
+    }
+
+    .btn-next-focus:hover {
+      background: #C62828;
+    }
+
+    /* 스마트폰 목업 공통 */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .phone-frame {
+      width: 344px;
+      height: 495px;
+      background: #18181B;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-toast {
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .phone-toast.show {
+      opacity: 1;
+    }
+
+    /* ================= SLIDE 2: 카카오톡 내 프로필 꾸미기 목업 ================= */
+    .kakao-profile-screen {
+      background: linear-gradient(180deg, #3B82F6 0%, #93C5FD 55%, #FDE68A 100%);
+      color: #ffffff;
+      padding: 14px;
+      justify-content: space-between;
+      transition: background 0.3s ease;
+    }
+
+    .kakao-profile-screen.bg-sunset {
+      background: linear-gradient(180deg, #F97316 0%, #FDBA74 55%, #FEF3C7 100%);
+    }
+
+    .kakao-profile-screen.bg-forest {
+      background: linear-gradient(180deg, #15803D 0%, #86EFAC 60%, #ECFDF5 100%);
+    }
+
+    .kakao-profile-screen.bg-flower {
+      background: linear-gradient(180deg, #EC4899 0%, #F9A8D4 58%, #FFF1F2 100%);
+    }
+
+    .kp-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kp-done-btn {
+      position: relative;
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+    }
+
+    .kp-bg-label {
+      align-self: center;
+      background: rgba(0, 0, 0, 0.42);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .kp-center-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .kp-avatar-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 34px;
+      background: #ffffff;
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+
+    .kp-cam-mini {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1F2937;
+      color: #ffffff;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .kp-name {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #111827;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+    }
+
+    .kp-status-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1F2937;
+      border: 2.5px solid transparent;
+      border-radius: 14px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      max-width: 92%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .kp-bottom-bar {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      padding: 10px 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      color: #1F2937;
+    }
+
+    .kp-action {
+      position: relative;
+      background: #F8FAFC;
+      border: 2.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #1F2937;
+    }
+
+    /* ================= SLIDE 3: 사진 묶어 보내기 & 5분 이내 삭제 ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-tab-btn {
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      background: #ffffff;
+      border: 2.5px solid #D1D5DB;
+      color: #374151;
+    }
+
+    .mode-tab-btn.active {
+      background: #FFF1F2;
+      border-color: var(--highlight-red);
+      color: #BE123C;
+    }
+
+    .kakao-chat-screen {
+      background: var(--kakao-chat-bg);
+      justify-content: space-between;
+    }
+
+    .kc-header {
+      background: rgba(186, 206, 224, 0.95);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .kc-messages {
+      flex: 1;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .kc-bubble-left {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #111827;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      max-width: 82%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .kc-bubble-right {
+      align-self: flex-end;
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      max-width: 84%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .kc-bundle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .kc-bundle-cell {
+      background: #FFFBEB;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.35rem;
+      text-align: center;
+    }
+
+    .kc-album-drawer {
+      background: #ffffff;
+      border-top: 2px solid #CBD5E1;
+      padding: 9px 10px;
+    }
+
+    .kc-mini-photos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 6px 0 8px 0;
+    }
+
+    .kc-mini-photo {
+      border-radius: 10px;
+      padding: 6px 2px;
+      border: 2.5px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 1.25rem;
+      background: #F8FAFC;
+      position: relative;
+    }
+
+    .kc-mini-photo.checked {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+    }
+
+    .kc-bundle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kc-bundle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #1F2937;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      padding: 5px 9px;
+      border-radius: 10px;
+    }
+
+    .kc-bundle-check.on {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #166534;
+    }
+
+    .kc-send-btn {
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid #EAB308;
+    }
+
+    .kc-del-sheet {
+      background: #ffffff;
+      border-top: 2px solid #CBD5E1;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kc-del-choice {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      text-align: left;
+      border: 2px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #111827;
+    }
+
+    .kc-del-choice.all {
+      background: #FFF1F2;
+      border-color: var(--highlight-red);
+      color: #BE123C;
+    }
+
+    /* ================= SLIDE 4: 친구 업데이트 & QR 친구 추가 ================= */
+    .kakao-friends-screen {
+      background: #ffffff;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .kf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #F1F5F9;
+    }
+
+    .kf-add-btn {
+      background: var(--kakao-yellow);
+      color: var(--kakao-brown);
+      border: 2px solid #EAB308;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .kf-update-strip {
+      background: #FFF9F0;
+      border: 2px solid #FDE68A;
+      border-radius: 14px;
+      padding: 9px 10px;
+      margin: 8px 0;
+    }
+
+    .kf-update-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 8px;
+    }
+
+    .kf-friend-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: transparent;
+      position: relative;
+    }
+
+    .kf-avatar-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      background: #FEF3C7;
+      border: 2.5px solid #FDBA74;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      position: relative;
+    }
+
+    .kf-red-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      border: 2px solid #ffffff;
+    }
+
+    .kf-preview-card {
+      flex: 1;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    /* ================= SLIDE 5: 깜짝 퀴즈 & 미션 ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-q-badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.42rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt-btn {
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1F2937;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #FFF1F2;
+      border-color: var(--ribbon-pink);
+    }
+
+    .quiz-feedback {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .quiz-feedback.correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .mission-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #FFE4E6, #FEF3C7);
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 20px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.38rem;
+      color: #111827;
+      text-align: center;
+    }
+
+    /* ================= SLIDE 6: A4 요약지 ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 3px solid #1F2937;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .summary-pill.green { background: var(--green-primary); }
+    .summary-pill.blue { background: var(--blue-primary); }
+    .summary-pill.pink { background: #DB2777; }
+
+    .summary-head h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.42rem;
+      color: #111827;
+    }
+
+    .summary-body {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #111827;
+      flex: 1;
+    }
+
+    .summary-body.apricot { background: var(--apricot-soft); }
+    .summary-body.mint { background: var(--mint-soft); }
+    .summary-body.sky { background: #EFF6FF; }
+    .summary-body.rose { background: #FFF1F2; }
+
+    .btn-print {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    /* ================= 하단 고정 컨트롤 바 ================= */
+    .control-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      background: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid #3F3F46;
+      border-radius: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: #3F3F46;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    .nav-btn:hover { background: #52525B; }
+    .nav-btn.primary { background: var(--ribbon-pink); }
+    .nav-btn.primary:hover { background: var(--ribbon-pink-dark); }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3F3F46;
+      color: #D4D4D8;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .dot-btn.active {
+      background: #FACC15;
+      color: #18181B;
+    }
+
+    .slide-counter {
+      color: #F4F4F5;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+
+    /* ================= 설정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 4px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field-group input:focus { border-color: var(--ribbon-pink); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .modal-save-btn {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+    }
+
+    /* ================= 반응형 ================= */
+    @media (max-width: 960px) {
+      .deck-container {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 108px);
+      }
+      .slide { padding: 20px 18px; }
+      .cover-grid,
+      .two-col,
+      .quiz-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title { font-size: 2.1rem; }
+      .ribbon-tag { font-size: 1.25rem; }
+      .dot-btn { display: none; }
+    }
+
+    /* ================= A4 요약지 인쇄 전용 ================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .deck-container {
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .progress-track,
+      .control-bar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .slide { display: none !important; }
+      #slide-6 {
+        display: flex !important;
+        padding: 12mm 12mm !important;
+        animation: none !important;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .summary-card {
+        border: 3px solid #000000 !important;
+        page-break-inside: avoid;
+      }
+      .summary-body {
+        background: #ffffff !important;
+        border: 1.5px solid #9CA3AF !important;
+        font-size: 1.15rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container" aria-label="어르신 스마트폰 교육 3회차 슬라이드">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- ================= SLIDE 1: 표지 + QR 출석부 & 실시간 출석 현황판 ================= -->
+    <section id="slide-1" class="slide active">
+      <div class="slide-header">
+        <span class="round-badge">3회차 로테이션 교실 · 스마트폰 할만하군</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 출석·연동 설정</button>
+          <span class="page-chip">1 / 6</span>
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div>
+            <div class="ribbon-tag" style="margin-bottom:12px;">3회차 · 카카오톡 입문</div>
+            <h1 class="cover-title">
+              카카오톡 입문<br />
+              <span>프로필·사진·메시지 삭제</span>
+            </h1>
+            <p class="cover-sub">내 얼굴 예쁘게 꾸미고, 사진·메시지 깔끔하게 주고받기</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="goal-card apricot">
+              <div class="goal-head">
+                <span class="num-circle">1</span>
+                <h3>내 프로필 사진·배경·상태메시지 꾸미기</h3>
+              </div>
+              <p>프로필 편집으로 배경사진, 얼굴 사진, 인사말 바꾸기</p>
+            </div>
+
+            <div class="goal-card mint">
+              <div class="goal-head">
+                <span class="num-circle green">2</span>
+                <h3>사진 묶어 보내기 &amp; 잘못 보낸 글 삭제</h3>
+              </div>
+              <p>여러 장 한 번에 묶어 전송 · 5분 이내 모두에게서 삭제</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <span class="qr-chip">📱 3회차 QR 출석</span>
+          <div class="qr-img-box">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fhubert0623.github.io%2FsmartphoneEdu%2F%3Fround%3D3%ED%9A%8C%EC%B0%A8"
+              alt="3회차 출석 체크 QR 코드"
+              onerror="this.alt='QR 이미지를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'"
+            />
+          </div>
+          <div class="pill-callout">카메라로 비춰 출석해 주세요!</div>
+          <p class="qr-help">
+            잘 안 되시면<br />
+            <strong>선생님께 말씀해 주세요!</strong>
+          </p>
+        </div>
+
+        <div class="board-card">
+          <div>
+            <div class="board-top">
+              <span class="board-title">🙋 오늘 출석 현황</span>
+              <span id="attendance-count" class="count-badge">0명</span>
+            </div>
+
+            <div class="board-controls">
+              <button type="button" class="mini-btn green" onclick="fetchAttendance(true)">🔄 새로고침</button>
+              <button type="button" id="auto-refresh-btn" class="mini-btn amber" onclick="toggleAutoRefresh()">⏱️ 자동갱신 ON (15초)</button>
+              <button type="button" class="mini-btn blue" onclick="showSampleAttendance()">👀 샘플 보기</button>
+            </div>
+
+            <div id="board-meta" class="board-meta">GAS 주소 미설정 · 샘플로 미리 볼 수 있어요</div>
+          </div>
+
+          <div id="attendee-list" class="attendee-list">
+            <div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">
+              출석 명단을 기다리는 중입니다.
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-box-label">💬 오늘 궁금한 점 요약</div>
+            <div id="question-summary" class="question-box-text">아직 등록된 질문이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: 실습 1 - 내 프로필 꾸미기 ================= -->
+    <section id="slide-2" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 1 · 카톡 내 프로필 꾸미기</div>
+        <span class="page-chip">2 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            내 프로필을 누르고 <span class="accent">[프로필 편집]</span>에 들어가면<br />
+            사진과 인사말을 마음대로 바꿀 수 있습니다!
+          </p>
+
+          <div class="step-btn-list">
+            <button type="button" class="step-btn active" id="pbtn-1" onclick="highlightProfile(1)">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">내 프로필 누르기 → [프로필 편집]</span>
+                <span class="step-btn-desc">친구 탭 맨 위 내 이름을 누르고 아래 편집 버튼 터치</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="pbtn-2" onclick="highlightProfile(2)">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">배경사진 변경 (왼쪽 아래 사진기)</span>
+                <span class="step-btn-desc">뒷배경을 멋진 풍경·꽃 사진으로 바꾸기</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="pbtn-3" onclick="highlightProfile(3)">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">프로필 사진 변경 (가운데 동그라미 📷)</span>
+                <span class="step-btn-desc">내 얼굴이나 손주·반려동물 사진으로 바꾸기</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="pbtn-4" onclick="highlightProfile(4)">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="step-btn-title">상태메시지 적기 → 오른쪽 위 [완료]</span>
+                <span class="step-btn-desc">"오늘도 건강하세요!" 문구 입력 후 꼭 [완료] 누르기</span>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-next-focus" onclick="nextProfileHighlight()">👉 다음 버튼 강조하기</button>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.94rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                오른쪽 스마트폰 화면의 <strong>사진기·얼굴·상태메시지</strong>를 직접 눌러보며 바뀌는 모습을 체험해 보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 카카오톡 프로필 화면 -->
+        <div class="phone-wrap">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span id="prof-callout" class="pill-callout">① 아래 [프로필 편집]을 눌러 시작!</span>
+            <div class="dotted-line"></div>
+          </div>
+
+          <div class="phone-frame">
+            <div id="kp-screen" class="phone-screen kakao-profile-screen">
+              <div class="kp-topbar">
+                <span style="font-weight:900; font-size:0.92rem; background:rgba(0,0,0,0.35); padding:4px 10px; border-radius:999px;">✕ 닫기</span>
+                <button type="button" id="prof-el-4" class="kp-done-btn" onclick="saveProfileMock()">
+                  <span id="prof-badge-4" class="red-badge hidden">4</span>
+                  완료
+                </button>
+              </div>
+
+              <div id="kp-bg-tag" class="kp-bg-label">배경: 푸른 하늘과 들판</div>
+
+              <div class="kp-center-card">
+                <div id="prof-el-3" class="kp-avatar-box" onclick="cycleProfileAvatar()">
+                  <span id="prof-badge-3" class="red-badge hidden">3</span>
+                  <span id="kp-avatar-emoji">🌻</span>
+                  <span class="kp-cam-mini">📷</span>
+                </div>
+
+                <div class="kp-name">김영숙</div>
+
+                <div id="kp-status-pill" class="kp-status-box" onclick="cycleProfileStatus()">
+                  💬 오늘도 건강하고 행복하세요 ❤️
+                </div>
+              </div>
+
+              <div class="kp-bottom-bar">
+                <button type="button" id="prof-el-2" class="kp-action" onclick="cycleProfileBg()">
+                  <span id="prof-badge-2" class="red-badge hidden">2</span>
+                  <span style="font-size:1.25rem;">🖼️</span>
+                  <span>배경 바꾸기</span>
+                </button>
+
+                <button type="button" id="prof-el-1" class="kp-action red-focus-box" onclick="highlightProfile(1); showPhoneToast('prof-toast', '✏️ 프로필 편집 모드가 열렸습니다!')">
+                  <span id="prof-badge-1" class="red-badge">1</span>
+                  <span style="font-size:1.25rem;">✏️</span>
+                  <span>프로필 편집</span>
+                </button>
+
+                <button type="button" class="kp-action" onclick="cycleProfileStatus()">
+                  <span style="font-size:1.25rem;">💬</span>
+                  <span>상태메시지</span>
+                </button>
+              </div>
+
+              <div id="prof-toast" class="phone-toast">✅ 프로필이 변경되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: 실습 2 - 사진 묶어 보내기 & 5분 이내 삭제 ================= -->
+    <section id="slide-3" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 2 · 사진 묶어 보내기 &amp; 메시지 삭제</div>
+        <span class="page-chip">3 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <div class="mode-tabs">
+            <button type="button" id="chat-tab-bundle" class="mode-tab-btn active" onclick="setChatTab('bundle')">📸 사진 묶어 보내기</button>
+            <button type="button" id="chat-tab-delete" class="mode-tab-btn" onclick="setChatTab('delete')">🗑️ 잘못 보낸 글 삭제</button>
+          </div>
+
+          <!-- 가이드 1: 사진 묶어 보내기 -->
+          <div id="chat-guide-bundle" style="display:flex; flex-direction:column; gap:9px;">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">채팅창 왼쪽 아래 [+] → [앨범] 누르기</span>
+                <span class="step-btn-desc">보낼 사진들을 여러 장 톡톡 눌러 선택합니다</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">아래 [☑️ 사진 묶어 보내기] 꼭 체크!</span>
+                <span class="step-btn-desc">체크해야 사진 10장이 말풍선 1개로 깔끔히 묶여요</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">오른쪽 위 노란색 [전송] 누르기</span>
+                <span class="step-btn-desc">오른쪽 폰에서 사진을 고르고 [전송]을 눌러보세요!</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 가이드 2: 잘못 보낸 메시지 삭제 -->
+          <div id="chat-guide-delete" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">잘못 보낸 말풍선 2초 꾹~ 길게 누르기</span>
+                <span class="step-btn-desc">메뉴가 나타나면 아래 [삭제]를 선택합니다</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">[모든 대화 상대에게서 삭제] 선택!</span>
+                <span class="step-btn-desc">상대방 카톡에서도 "삭제된 메시지입니다"로 바뀝니다</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title" style="color:#E53935;">골든타임은 전송 후 딱 5분 이내!</span>
+                <span class="step-btn-desc">5분이 지나면 [나에게만 삭제]만 가능하니 서두르세요</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                단체방에 사진 15장을 묶지 않고 그냥 보내면 <strong>카톡 알림이 15번 울려</strong> 민폐가 될 수 있어요. 꼭 <strong>[사진 묶어 보내기]</strong>를 켜주세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 카카오톡 채팅창 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen kakao-chat-screen">
+              <div class="kc-header">
+                <span style="font-weight:900; font-size:0.95rem; color:#111827;">&lt; 👨‍👩‍👧‍👦 우리 가족 단톡방 (4)</span>
+                <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.75rem;" onclick="resetChatDemo()">↩️ 초기화</button>
+              </div>
+
+              <div id="kc-messages" class="kc-messages">
+                <div class="kc-bubble-left">어머니, 오늘 나들이 가신 사진 보내주세요! 😊</div>
+              </div>
+
+              <!-- 탭 1: 앨범 묶어 보내기 패널 -->
+              <div id="kc-drawer-bundle" class="kc-album-drawer">
+                <div style="font-size:0.78rem; font-weight:900; color:#475569;">📷 앨범에서 보낼 사진 선택 (여러 장 가능)</div>
+                <div id="kc-mini-photos" class="kc-mini-photos"></div>
+                <div class="kc-bundle-bar">
+                  <button type="button" id="kc-bundle-toggle" class="kc-bundle-check on" onclick="toggleBundleOption()">
+                    ☑️ 사진 묶어 보내기
+                  </button>
+                  <button type="button" class="kc-send-btn" onclick="sendChatPhotos()">전송 ➤</button>
+                </div>
+              </div>
+
+              <!-- 탭 2: 메시지 삭제 선택 패널 -->
+              <div id="kc-drawer-delete" class="kc-del-sheet hidden">
+                <div style="font-size:0.8rem; font-weight:900; color:#BE123C;">🗑️ 잘못 보낸 메시지(전송 1분 전) 삭제 방법 선택:</div>
+                <button type="button" class="kc-del-choice all" onclick="deleteChatMsg('all')">
+                  ✅ 모든 대화 상대에게서 삭제 (5분 이내 가능)
+                </button>
+                <button type="button" class="kc-del-choice" onclick="deleteChatMsg('me')">
+                  ⚠️ 나에게만 삭제 (상대방 화면에는 그대로 남음)
+                </button>
+              </div>
+
+              <div id="chat-toast" class="phone-toast">메시지가 전송되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: 생활정보 - 친구 업데이트 빨간 점 & QR 친구 추가 ================= -->
+    <section id="slide-4" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">생활정보 · 프로필 업데이트 &amp; QR 친구 추가</div>
+        <span class="page-chip">4 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            친구 소식을 한눈에 보고,<br />
+            옆 사람과 <span class="accent">QR코드로 3초 만에</span> 친구가 되어 보세요!
+          </p>
+
+          <div class="step-btn-list">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">업데이트한 프로필 (얼굴 위 빨간 점 ●)</span>
+                <span class="step-btn-desc">최근 사진이나 인사말을 바꾼 친구에게 빨간 점이 뜹니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">친구 얼굴 누르면 바뀐 사진 바로 확인!</span>
+                <span class="step-btn-desc">확인하고 나면 빨간 점이 자연스럽게 사라집니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">오른쪽 위 [👤+ 친구 추가] → [QR코드]</span>
+                <span class="step-btn-desc">전화번호를 일일이 안 적어도 카메라로 비추면 바로 친구 등록!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">🤝</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.94rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                오른쪽 화면에서 <strong>빨간 점 찍힌 친구 얼굴</strong>을 눌러보거나, 위쪽 <strong>[👤+ QR 친구추가]</strong> 버튼을 직접 눌러보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 카카오톡 친구 탭 목업 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen kakao-friends-screen">
+              <div>
+                <div class="kf-header">
+                  <span style="font-weight:900; font-size:1.15rem; color:#111827;">친구</span>
+                  <button type="button" class="kf-add-btn" onclick="showFriendQrMode()">👤+ QR 친구추가</button>
+                </div>
+
+                <div class="kf-update-strip">
+                  <div style="font-size:0.8rem; font-weight:900; color:#92400E;">✨ 업데이트한 프로필 (빨간 점을 눌러보세요!)</div>
+                  <div class="kf-update-row">
+                    <button type="button" class="kf-friend-avatar" onclick="inspectFriendUpdate(0)">
+                      <div class="kf-avatar-circle">
+                        🌸
+                        <span id="fdot-0" class="kf-red-dot"></span>
+                      </div>
+                      <span style="font-size:0.8rem; font-weight:900; color:#1F2937;">김영숙</span>
+                    </button>
+
+                    <button type="button" class="kf-friend-avatar" onclick="inspectFriendUpdate(1)">
+                      <div class="kf-avatar-circle" style="background:#DBEAFE; border-color:#93C5FD;">
+                        ⛰️
+                        <span id="fdot-1" class="kf-red-dot"></span>
+                      </div>
+                      <span style="font-size:0.8rem; font-weight:900; color:#1F2937;">이정호</span>
+                    </button>
+
+                    <button type="button" class="kf-friend-avatar" onclick="inspectFriendUpdate(2)">
+                      <div class="kf-avatar-circle" style="background:#DCFCE7; border-color:#86EFAC;">
+                        🐶
+                        <span id="fdot-2" class="kf-red-dot"></span>
+                      </div>
+                      <span style="font-size:0.8rem; font-weight:900; color:#1F2937;">박순자</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="kf-preview-card" class="kf-preview-card">
+                <div style="font-size:2.6rem;">👆</div>
+                <div style="font-weight:900; font-size:1rem; color:#111827;">위쪽 친구 얼굴을 눌러보세요!</div>
+                <div style="font-size:0.84rem; font-weight:700; color:#4B5563;">
+                  빨간 점이 표시된 친구의 새 사진과<br />상태메시지를 확인할 수 있습니다.
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:space-around; padding-top:8px; border-top:2px solid #F1F5F9; font-size:0.8rem; font-weight:900; color:#64748B;">
+                <span style="color:#111827;">👤 친구</span>
+                <span>💬 채팅</span>
+                <span>🛍️ 쇼핑</span>
+                <span>⋯ 더보기</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= -->
+    <section id="slide-5" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">깜짝 퀴즈 &amp; 오늘의 미션</div>
+        <span class="page-chip">5 / 6</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 1 · 사진 묶어 보내기</span>
+            <h2 class="quiz-question">카카오톡으로 사진 여러 장을 말풍선 1개로 깔끔하게 보내려면 무엇을 체크해야 할까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, true)">① 사진 묶어 보내기</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">② 비행기 탑승 모드</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">③ 화면 밝기 조절</button>
+          </div>
+
+          <div id="quiz-fb-1" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 2 · 잘못 보낸 메시지 삭제</span>
+            <h2 class="quiz-question">잘못 보낸 카톡 메시지를 상대방 화면에서도 지우려면 전송 후 몇 분 이내에 삭제해야 할까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, true)">① 5분 이내 ('모든 대화 상대에게서 삭제')</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">② 1시간 이내</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">③ 하루(24시간) 이내</button>
+          </div>
+
+          <div id="quiz-fb-2" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <span>🎯</span>
+        <span>오늘의 깜짝 미션: 내 카톡 상태메시지를 예쁘게 바꾸고, 짝꿍과 QR코드로 친구 추가해 보기!</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: 오늘의 핵심 요약 (A4 인쇄 전용) ================= -->
+    <section id="slide-6" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">3회차 · 오늘의 핵심 요약</div>
+        <div class="no-print" style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 요약지 인쇄하기</button>
+          <span class="page-chip">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill">핵심 1</span>
+            <h2>카톡 프로필 사진·배경·상태메시지 변경</h2>
+          </div>
+          <div class="summary-body apricot">
+            ① [친구] 탭 맨 위 내 프로필 누르기 → 아래 <strong>[프로필 편집]</strong> 터치<br />
+            ② 가운데 동그라미(📷)로 <strong>내 사진</strong>, 왼쪽 아래 사진기로 <strong>배경사진</strong> 변경<br />
+            ③ 상태메시지 입력 후 오른쪽 위 <strong>[완료]</strong> 꼭 누르기
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill green">핵심 2</span>
+            <h2>사진 여러 장 묶어 보내기</h2>
+          </div>
+          <div class="summary-body mint">
+            ① 채팅방 왼쪽 아래 <strong>[+]</strong> → <strong>[앨범]</strong> 누르기<br />
+            ② 보낼 사진들을 여러 장 선택 후 아래 <strong>[☑️ 사진 묶어 보내기]</strong> 체크<br />
+            ③ 오른쪽 위 노란 <strong>[전송]</strong>을 누르면 한 뭉치로 깔끔하게 전송!
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill blue">핵심 3</span>
+            <h2>잘못 보낸 메시지 삭제 (5분 이내)</h2>
+          </div>
+          <div class="summary-body sky">
+            ① 잘못 보낸 말풍선을 <strong>2초 꾹~ 길게 누르기</strong> → <strong>[삭제]</strong> 선택<br />
+            ② <strong>[모든 대화 상대에게서 삭제]</strong> 누르기 (전송 후 <strong>5분 이내</strong>만 가능)<br />
+            ※ [나에게만 삭제]를 누르면 상대방 화면에는 그대로 남습니다!
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill pink">핵심 4</span>
+            <h2>친구 업데이트 확인 &amp; QR 친구 추가</h2>
+          </div>
+          <div class="summary-body rose">
+            ① [친구] 탭 위쪽 <strong>빨간 점(●)</strong>이 찍힌 친구를 누르면 새 프로필 확인<br />
+            ② 오른쪽 위 <strong>[👤+ 친구 추가] → [QR코드]</strong> 누르기<br />
+            ③ 내 QR코드를 보여주거나 옆 사람 QR을 비추면 바로 친구 등록!
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 컨트롤 바 -->
+  <nav class="control-bar no-print" aria-label="슬라이드 이동">
+    <button type="button" class="nav-btn" onclick="prevSlide()">← 이전</button>
+
+    <div class="slide-dots">
+      <button type="button" class="dot-btn active" onclick="showSlide(1)">1</button>
+      <button type="button" class="dot-btn" onclick="showSlide(2)">2</button>
+      <button type="button" class="dot-btn" onclick="showSlide(3)">3</button>
+      <button type="button" class="dot-btn" onclick="showSlide(4)">4</button>
+      <button type="button" class="dot-btn" onclick="showSlide(5)">5</button>
+      <button type="button" class="dot-btn" onclick="showSlide(6)">6</button>
+      <span id="slide-counter" class="slide-counter">1 / 6</span>
+    </div>
+
+    <button type="button" class="nav-btn primary" onclick="nextSlide()">다음 →</button>
+  </nav>
+
+  <!-- 출석·연동 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">⚙️ 3회차 출석 QR &amp; 실시간 현황판 설정</h3>
+        <button type="button" class="mini-btn" onclick="closeSettingsModal()">닫기 ✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="input-qr-url">3회차 출석 페이지 주소 (QR 코드 URL)</label>
+        <input id="input-qr-url" type="text" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=3회차" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (전 회차 공용 저장)</label>
+        <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="resetSettings()">기본값 복원</button>
+        <button type="button" class="modal-save-btn" onclick="saveSettings()">저장 및 바로 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. 전역 상태 & localStorage ================= */
+    var currentSlide = 1;
+    var totalSlides = 6;
+    var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=3회차';
+    var KEY_QR = 'smartphoneEdu_qrUrl_3';
+    var KEY_GAS = 'smartphoneEdu_gasUrl';
+
+    var autoRefreshOn = true;
+    var autoRefreshTimer = null;
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v !== null && v !== '' ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+    }
+
+    /* ================= 2. 슬라이드 전환 & 키보드 ================= */
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      var slides = document.querySelectorAll('.slide');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
+      }
+      var target = document.getElementById('slide-' + currentSlide);
+      if (target) target.classList.add('active');
+
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var j = 0; j < dots.length; j++) {
+        if (j + 1 === currentSlide) dots[j].classList.add('active');
+        else dots[j].classList.remove('active');
+      }
+
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = currentSlide + ' / ' + totalSlides;
+
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = ((currentSlide / totalSlides) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('settings-modal');
+      if (modal && modal.classList.contains('open')) return;
+      var tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* ================= 3. 표지 QR & GAS 실시간 현황판 ================= */
+    function updateQrImage() {
+      var qrImg = document.getElementById('qr-image');
+      if (!qrImg) return;
+      var url = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
+    }
+
+    function openSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      if (gasInput) gasInput.value = safeGetStorage(KEY_GAS, '');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function resetSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = DEFAULT_QR_URL;
+      if (gasInput) gasInput.value = '';
+    }
+
+    function saveSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      var qrVal = (qrInput ? qrInput.value : '').trim() || DEFAULT_QR_URL;
+      var gasVal = (gasInput ? gasInput.value : '').trim();
+
+      safeSetStorage(KEY_QR, qrVal);
+      safeSetStorage(KEY_GAS, gasVal);
+
+      updateQrImage();
+      closeSettingsModal();
+
+      if (gasVal) fetchAttendance(true);
+      else showSampleAttendance();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAttendance(data, isSample) {
+      var countEl = document.getElementById('attendance-count');
+      var listEl = document.getElementById('attendee-list');
+      var summaryEl = document.getElementById('question-summary');
+      var metaEl = document.getElementById('board-meta');
+
+      var attendees = Array.isArray(data.attendees) ? data.attendees : [];
+      var count = typeof data.count === 'number' ? data.count : attendees.length;
+
+      if (countEl) countEl.textContent = count + '명';
+      if (metaEl) {
+        var nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        metaEl.textContent = isSample
+          ? '샘플 데이터 시연 중 (' + (data.date || '오늘') + ')'
+          : (data.date || '오늘') + ' · 최근 갱신 ' + nowTime;
+      }
+
+      if (listEl) {
+        if (attendees.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">아직 오늘 출석 기록이 없습니다.<br />QR을 찍어 출석해 보세요!</div>';
+        } else {
+          var chips = attendees.map(function (item) {
+            var timeHtml = item.time ? '<span class="chip-time">' + escapeHtml(item.time) + '</span>' : '';
+            return '<span class="name-chip">' + escapeHtml(item.name || '어르신') + timeHtml + '</span>';
+          }).join('');
+          listEl.innerHTML = '<div class="chip-wrap">' + chips + '</div>';
+        }
+      }
+
+      if (summaryEl) {
+        var counts = {};
+        for (var i = 0; i < attendees.length; i++) {
+          var q = String(attendees[i].question || '').trim();
+          if (q && q !== '없음' && q !== '딱히 없어요') {
+            counts[q] = (counts[q] || 0) + 1;
+          }
+        }
+        var keys = Object.keys(counts);
+        if (keys.length === 0) {
+          summaryEl.textContent = attendees.length > 0
+            ? '오늘 오신 어르신들 모두 카카오톡 핵심 기능을 차근차근 배워봐요!'
+            : '아직 등록된 질문이 없습니다.';
+        } else {
+          keys.sort(function (a, b) { return counts[b] - counts[a]; });
+          summaryEl.textContent = keys.map(function (k) {
+            return counts[k] > 1 ? k + '(' + counts[k] + ')' : k;
+          }).join(' · ');
+        }
+      }
+    }
+
+    function showSampleAttendance() {
+      var today = new Date().toISOString().slice(0, 10);
+      renderAttendance({
+        date: today,
+        count: 6,
+        attendees: [
+          { time: '09:51', name: '김영숙', question: '카카오톡' },
+          { time: '09:54', name: '박순자', question: '카카오톡' },
+          { time: '09:56', name: '이정호', question: '사진·앨범' },
+          { time: '09:58', name: '최미자', question: '없음' },
+          { time: '10:01', name: '정태식', question: '카카오톡' },
+          { time: '10:03', name: '한옥순', question: '글자·소리' }
+        ]
+      }, true);
+    }
+
+    function fetchAttendance(showLoading) {
+      var gasUrl = safeGetStorage(KEY_GAS, '').trim();
+      var metaEl = document.getElementById('board-meta');
+      if (!gasUrl) {
+        showSampleAttendance();
+        return;
+      }
+      if (showLoading && metaEl) metaEl.textContent = '실시간 출석 명단 불러오는 중...';
+
+      var sep = gasUrl.indexOf('?') !== -1 ? '&' : '?';
+      fetch(gasUrl + sep + 'action=list&_t=' + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.ok === false) throw new Error('응답 오류');
+          renderAttendance(data, false);
+        })
+        .catch(function () {
+          if (metaEl) metaEl.textContent = 'GAS 연결 대기 중 (샘플 표시 중)';
+          showSampleAttendance();
+        });
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshOn = !autoRefreshOn;
+      var btn = document.getElementById('auto-refresh-btn');
+      if (btn) {
+        btn.textContent = autoRefreshOn ? '⏱️ 자동갱신 ON (15초)' : '⏸️ 자동갱신 OFF';
+        btn.className = autoRefreshOn ? 'mini-btn amber' : 'mini-btn';
+      }
+      startAutoRefresh();
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      if (autoRefreshOn) {
+        autoRefreshTimer = setInterval(function () {
+          if (currentSlide === 1 && safeGetStorage(KEY_GAS, '').trim()) {
+            fetchAttendance(false);
+          }
+        }, 15000);
+      }
+    }
+
+    function showPhoneToast(id, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    }
+
+    /* ================= 4. SLIDE 2: 카톡 내 프로필 꾸미기 ================= */
+    var currentProfileStep = 1;
+    var profileCallouts = {
+      1: '① 아래 [프로필 편집]을 눌러 시작!',
+      2: '② [배경 바꾸기]를 눌러 뒷배경 사진 변경!',
+      3: '③ 가운데 얼굴(📷)을 눌러 내 사진 변경!',
+      4: '④ 상태메시지 적고 오른쪽 위 [완료] 터치!'
+    };
+
+    var bgThemes = [
+      { cls: '', label: '배경: 푸른 하늘과 들판' },
+      { cls: 'bg-sunset', label: '배경: 노을 지는 바다 🌅' },
+      { cls: 'bg-forest', label: '배경: 상쾌한 초록 숲 🌲' },
+      { cls: 'bg-flower', label: '배경: 화사한 봄꽃 정원 🌸' }
+    ];
+    var bgIdx = 0;
+
+    var avatarList = ['🌻', '🐶', '😊', '🌷'];
+    var avatarIdx = 0;
+
+    var statusList = [
+      '💬 오늘도 건강하고 행복하세요 ❤️',
+      '💬 공원 산책 중입니다 🚶‍♂️',
+      '💬 언제든 편하게 전화 주세요 📞',
+      '💬 감사한 마음으로 하루 시작! 🌸'
+    ];
+    var statusIdx = 0;
+
+    function highlightProfile(step) {
+      currentProfileStep = step;
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('prof-el-' + i);
+        var badge = document.getElementById('prof-badge-' + i);
+        var btn = document.getElementById('pbtn-' + i);
+        if (el) el.classList.remove('red-focus-box');
+        if (badge) badge.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      }
+      var tEl = document.getElementById('prof-el-' + step);
+      var tBadge = document.getElementById('prof-badge-' + step);
+      var tBtn = document.getElementById('pbtn-' + step);
+      if (tEl) tEl.classList.add('red-focus-box');
+      if (tBadge) tBadge.classList.remove('hidden');
+      if (tBtn) tBtn.classList.add('active');
+
+      var callout = document.getElementById('prof-callout');
+      if (callout) callout.textContent = profileCallouts[step] || '';
+    }
+
+    function nextProfileHighlight() {
+      highlightProfile(currentProfileStep >= 4 ? 1 : currentProfileStep + 1);
+    }
+
+    function cycleProfileBg() {
+      highlightProfile(2);
+      bgIdx = (bgIdx + 1) % bgThemes.length;
+      var scr = document.getElementById('kp-screen');
+      var tag = document.getElementById('kp-bg-tag');
+      if (scr) scr.className = 'phone-screen kakao-profile-screen ' + bgThemes[bgIdx].cls;
+      if (tag) tag.textContent = bgThemes[bgIdx].label;
+      showPhoneToast('prof-toast', '🖼️ 배경사진이 변경되었습니다!');
+    }
+
+    function cycleProfileAvatar() {
+      highlightProfile(3);
+      avatarIdx = (avatarIdx + 1) % avatarList.length;
+      var emoji = document.getElementById('kp-avatar-emoji');
+      if (emoji) emoji.textContent = avatarList[avatarIdx];
+      showPhoneToast('prof-toast', '📷 프로필 사진이 변경되었습니다!');
+    }
+
+    function cycleProfileStatus() {
+      highlightProfile(4);
+      statusIdx = (statusIdx + 1) % statusList.length;
+      var pill = document.getElementById('kp-status-pill');
+      if (pill) pill.textContent = statusList[statusIdx];
+      showPhoneToast('prof-toast', '💬 상태메시지가 변경되었습니다!');
+    }
+
+    function saveProfileMock() {
+      highlightProfile(4);
+      showPhoneToast('prof-toast', '✅ [완료] 내 프로필이 저장되었습니다!');
+    }
+
+    /* ================= 5. SLIDE 3: 사진 묶어 보내기 & 5분 이내 삭제 ================= */
+    var chatPhotos = [
+      { id: 1, emoji: '🌸', name: '봄꽃', selected: true },
+      { id: 2, emoji: '🐶', name: '강아지', selected: true },
+      { id: 3, emoji: '🍲', name: '점심', selected: true },
+      { id: 4, emoji: '🌅', name: '바다', selected: false }
+    ];
+    var isBundleChecked = true;
+    var chatTab = 'bundle';
+
+    function renderChatMiniPhotos() {
+      var box = document.getElementById('kc-mini-photos');
+      if (!box) return;
+      box.innerHTML = chatPhotos.map(function (p) {
+        return '<button type="button" class="kc-mini-photo' + (p.selected ? ' checked' : '') + '" onclick="toggleChatPhoto(' + p.id + ')">' +
+          '<span>' + p.emoji + '</span>' +
+          '<span style="font-size:0.72rem; font-weight:800; color:#334155;">' + (p.selected ? '✓ ' : '') + p.name + '</span>' +
+          '</button>';
+      }).join('');
+    }
+
+    function toggleChatPhoto(id) {
+      for (var i = 0; i < chatPhotos.length; i++) {
+        if (chatPhotos[i].id === id) chatPhotos[i].selected = !chatPhotos[i].selected;
+      }
+      renderChatMiniPhotos();
+    }
+
+    function toggleBundleOption() {
+      isBundleChecked = !isBundleChecked;
+      var btn = document.getElementById('kc-bundle-toggle');
+      if (btn) {
+        btn.classList.toggle('on', isBundleChecked);
+        btn.textContent = isBundleChecked ? '☑️ 사진 묶어 보내기' : '⬜ 사진 묶어 보내기 (해제됨)';
+      }
+    }
+
+    function sendChatPhotos() {
+      var picked = chatPhotos.filter(function (p) { return p.selected; });
+      if (picked.length === 0) {
+        showPhoneToast('chat-toast', '먼저 보낼 사진을 1장 이상 선택해 주세요!');
+        return;
+      }
+      var msgBox = document.getElementById('kc-messages');
+      if (!msgBox) return;
+
+      if (isBundleChecked) {
+        var cells = picked.map(function (p) {
+          return '<div class="kc-bundle-cell">' + p.emoji + '</div>';
+        }).join('');
+        msgBox.innerHTML += '<div class="kc-bubble-right">' +
+          '<div style="font-size:0.78rem; margin-bottom:2px;">📸 사진 ' + picked.length + '장 묶음 전송</div>' +
+          '<div class="kc-bundle-grid">' + cells + '</div>' +
+          '</div>';
+        showPhoneToast('chat-toast', '✅ 사진 ' + picked.length + '장이 말풍선 1개로 깔끔히 전송됐어요!');
+      } else {
+        for (var i = 0; i < picked.length; i++) {
+          msgBox.innerHTML += '<div class="kc-bubble-right">' + picked[i].emoji + ' ' + picked[i].name + ' 사진 (낱장 ' + (i + 1) + ')</div>';
+        }
+        showPhoneToast('chat-toast', '⚠️ 묶기를 끄면 사진 ' + picked.length + '개가 따로따로 전송됩니다!');
+      }
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function setChatTab(tab) {
+      chatTab = tab;
+      var tabB = document.getElementById('chat-tab-bundle');
+      var tabD = document.getElementById('chat-tab-delete');
+      var guideB = document.getElementById('chat-guide-bundle');
+      var guideD = document.getElementById('chat-guide-delete');
+      var drawerB = document.getElementById('kc-drawer-bundle');
+      var drawerD = document.getElementById('kc-drawer-delete');
+      var msgBox = document.getElementById('kc-messages');
+
+      if (tabB) tabB.classList.toggle('active', tab === 'bundle');
+      if (tabD) tabD.classList.toggle('active', tab === 'delete');
+      if (guideB) guideB.classList.toggle('hidden', tab !== 'bundle');
+      if (guideD) guideD.classList.toggle('hidden', tab !== 'delete');
+      if (drawerB) drawerB.classList.toggle('hidden', tab !== 'bundle');
+      if (drawerD) drawerD.classList.toggle('hidden', tab !== 'delete');
+
+      if (msgBox) {
+        if (tab === 'bundle') {
+          msgBox.innerHTML = '<div class="kc-bubble-left">어머니, 오늘 나들이 가신 사진 보내주세요! 😊</div>';
+        } else {
+          msgBox.innerHTML = '<div class="kc-bubble-left">어머니, 이번 주 토요일에 뵈어요~</div>' +
+            '<div id="wrong-msg-bubble" class="kc-bubble-right" style="border:3px solid #E53935;">' +
+            '어머! 다른 방에 보낼 걸 잘못 보냈네요 😅<br />' +
+            '<span style="font-size:0.72rem; color:#B91C1C;">(전송 1분 전 · 아래에서 삭제 선택)</span>' +
+            '</div>';
+        }
+      }
+    }
+
+    function deleteChatMsg(type) {
+      var bubble = document.getElementById('wrong-msg-bubble');
+      if (!bubble) return;
+      if (type === 'all') {
+        bubble.style.background = '#F1F5F9';
+        bubble.style.color = '#64748B';
+        bubble.style.border = '2px dashed #94A3B8';
+        bubble.innerHTML = '🚫 삭제된 메시지입니다.<br /><span style="font-size:0.72rem; color:#16A34A;">(상대방 화면에서도 지워졌습니다!)</span>';
+        showPhoneToast('chat-toast', '✅ 5분 이내 [모든 대화 상대에게서 삭제] 완료!');
+      } else {
+        bubble.remove();
+        showPhoneToast('chat-toast', '⚠️ 내 화면에서만 지워졌고 상대방은 계속 볼 수 있어요!');
+      }
+    }
+
+    function resetChatDemo() {
+      setChatTab(chatTab);
+      showPhoneToast('chat-toast', '대화창을 처음 상태로 되돌렸습니다.');
+    }
+
+    /* ================= 6. SLIDE 4: 친구 업데이트 & QR 친구 추가 ================= */
+    var friendUpdates = [
+      {
+        name: '김영숙 친구',
+        emoji: '🌸',
+        bg: '#FCE7F3',
+        status: '"봄꽃 구경 다녀왔어요~ 다들 건강하세요!"',
+        time: '방금 프로필 사진 변경'
+      },
+      {
+        name: '이정호 친구',
+        emoji: '⛰️',
+        bg: '#DBEAFE',
+        status: '"주말 아침 등산 완료! 공기가 참 좋네요"',
+        time: '2시간 전 프로필 변경'
+      },
+      {
+        name: '박순자 친구',
+        emoji: '🐶',
+        bg: '#DCFCE7',
+        status: '"우리 집 강아지 복실이 귀엽죠? 😊"',
+        time: '오늘 오전 상태메시지 변경'
+      }
+    ];
+
+    function inspectFriendUpdate(idx) {
+      var dot = document.getElementById('fdot-' + idx);
+      if (dot) dot.classList.add('hidden');
+
+      var f = friendUpdates[idx];
+      var card = document.getElementById('kf-preview-card');
+      if (!card || !f) return;
+
+      card.style.background = f.bg;
+      card.innerHTML = '<div style="font-size:3rem;">' + f.emoji + '</div>' +
+        '<div style="font-weight:900; font-size:1.1rem; color:#111827;">' + f.name + '</div>' +
+        '<div style="background:#ffffff; padding:6px 12px; border-radius:999px; font-size:0.86rem; font-weight:800; color:#1F2937;">' + f.status + '</div>' +
+        '<div style="font-size:0.78rem; font-weight:800; color:#BE123C;">✓ ' + f.time + ' (빨간 점 확인 완료!)</div>';
+    }
+
+    function showFriendQrMode() {
+      var card = document.getElementById('kf-preview-card');
+      if (!card) return;
+      card.style.background = '#FEF9C3';
+      card.innerHTML = '<div style="font-weight:900; font-size:0.98rem; color:#111827;">📱 내 카카오톡 친구 추가 QR코드</div>' +
+        '<div style="background:#ffffff; border:2.5px solid #F59E0B; border-radius:14px; padding:8px 16px; font-size:2.4rem;">🏁📲</div>' +
+        '<div style="font-size:0.82rem; font-weight:800; color:#374151; line-height:1.4;">' +
+        '① 내 화면에 띄운 QR코드를 옆 사람에게 보여주거나<br />' +
+        '② 아래 [코드 스캔]으로 옆 사람 QR을 비추면 친구 추가 끝!' +
+        '</div>';
+    }
+
+    /* ================= 7. SLIDE 5: 깜짝 퀴즈 ================= */
+    function checkQuiz(qNum, isCorrect) {
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!fb) return;
+      fb.classList.remove('correct', 'wrong');
+
+      if (isCorrect) {
+        fb.classList.add('correct');
+        fb.textContent = qNum === 1
+          ? '🎉 정답입니다! [사진 묶어 보내기]를 체크하면 여러 장이 말풍선 1개로 깔끔히 전송돼요!'
+          : '🎉 정답입니다! 전송 후 5분 이내에 [모든 대화 상대에게서 삭제]를 눌러야 상대방 방에서도 지워져요!';
+      } else {
+        fb.classList.add('wrong');
+        fb.textContent = qNum === 1
+          ? '😊 아쉬워요! 힌트: 여러 장을 한데 묶어주는 ①번 [사진 묶어 보내기]를 눌러보세요.'
+          : '😊 아쉬워요! 힌트: 전송한 지 ①번 [5분 이내]가 골든타임입니다!';
+      }
+    }
+
+    /* ================= 8. 초기화 ================= */
+    window.onload = function () {
+      showSlide(1);
+      updateQrImage();
+      highlightProfile(1);
+      renderChatMiniPhotos();
+      fetchAttendance(true);
+      startAutoRefresh();
+    };
+  </script>
+</body>
+</html>
