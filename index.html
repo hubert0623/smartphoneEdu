@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>스마트폰 교실 출석부</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+    body {
+      background: #FFF9F0;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 16px 40px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border: 3px solid #FFE0B2;
+    }
+    .badge {
+      display: inline-block;
+      background: #FF6B6B;
+      color: #FFF;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; line-height: 1.3; margin-bottom: 8px; color: #1A1A1A; }
+    .sub { font-size: 17px; color: #555; margin-bottom: 24px; }
+
+    .label { font-size: 20px; font-weight: 700; margin: 20px 0 10px; display: block; color: #222; }
+    .opt { font-size: 15px; font-weight: 400; color: #777; }
+
+    input[type="text"] {
+      width: 100%;
+      font-size: 24px;
+      padding: 16px 18px;
+      border: 3px solid #CBD5E1;
+      border-radius: 16px;
+      outline: none;
+      background: #F8FAFC;
+    }
+    input[type="text"]:focus { border-color: #FF6B6B; background: #FFF; }
+
+    .btn-row, .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .choice-btn {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 15px 10px;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 14px;
+      background: #FFF;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-btn.active {
+      background: #FFF0F0;
+      border-color: #E53935;
+      color: #C62828;
+      box-shadow: 0 0 0 2px rgba(229,57,53,0.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 28px;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFF;
+      background: #2E7D32;
+      border: none;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1B5E20;
+    }
+    .submit-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #1B5E20; }
+    .submit-btn:disabled { background: #94A3B8; box-shadow: none; }
+
+    .done-box { display: none; text-align: center; padding: 30px 10px; }
+    .done-icon { font-size: 72px; margin-bottom: 16px; }
+    .done-title { font-size: 30px; font-weight: 800; color: #1B5E20; margin-bottom: 12px; }
+    .done-desc { font-size: 20px; color: #444; line-height: 1.5; }
+    .error-msg { color: #D32F2F; font-size: 17px; font-weight: 700; margin-top: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="form-view">
+      <div class="badge" id="round-badge">스마트폰 교실</div>
+      <h1>오늘 출석 도장 찍기</h1>
+      <p class="sub">성함을 적고 아래 초록색 버튼을 눌러주세요.</p>
+
+      <label class="label" for="name">1. 성함</label>
+      <input type="text" id="name" placeholder="예: 홍길동" autocomplete="off">
+      <div id="err" class="error-msg">성함을 먼저 적어주세요!</div>
+
+      <span class="label">2. 오늘 처음 오셨나요?</span>
+      <div class="btn-row" id="visit-group">
+        <button type="button" class="choice-btn" data-val="첫 방문">🌱 처음 왔어요</button>
+        <button type="button" class="choice-btn active" data-val="재방문">😊 또 왔어요</button>
+      </div>
+
+      <span class="label">3. 오늘 궁금한 것 <span class="opt">(선택)</span></span>
+      <div class="chip-grid" id="q-group">
+        <button type="button" class="choice-btn active" data-val="없음">👍 딱히 없어요</button>
+        <button type="button" class="choice-btn" data-val="글자·소리">🔍 글자·소리</button>
+        <button type="button" class="choice-btn" data-val="카카오톡">💬 카카오톡</button>
+        <button type="button" class="choice-btn" data-val="사진·앨범">📷 사진·앨범</button>
+        <button type="button" class="choice-btn" data-val="광고·스팸">🛡️ 광고·스팸</button>
+        <button type="button" class="choice-btn" data-val="기타 질문">🙋 기타 질문</button>
+      </div>
+
+      <button type="button" class="submit-btn" id="submit-btn" onclick="submitForm()">
+        ✅ 출석 완료!
+      </button>
+    </div>
+
+    <div id="done-view" class="done-box">
+      <div class="done-icon">🎉</div>
+      <div class="done-title" id="done-name">출석 완료!</div>
+      <p class="done-desc" id="done-count"></p>
+      <p class="done-desc" style="margin-top:16px; color:#666; font-size:18px;">
+        이제 화면을 끄고<br>편하게 앉아 계시면 됩니다.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxKHDM6VLb0FfAF3GSbp6FG22Sttv88zgaLlkuyP37ocRfVHJBLwqUDz_9_pJ_UshEpwQ/exec';
+
+    const params = new URLSearchParams(location.search);
+    const ROUND = params.get('round') || '스마트폰 교실';
+    document.getElementById('round-badge').textContent = ROUND;
+
+    let visitType = '재방문';
+    let question = '없음';
+
+    function bindGroup(groupId, onSelect) {
+      const btns = document.querySelectorAll('#' + groupId + ' .choice-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          onSelect(btn.dataset.val);
+        });
+      });
+    }
+
+    bindGroup('visit-group', val => visitType = val);
+    bindGroup('q-group', val => question = val);
+
+    async function submitForm() {
+      const nameInput = document.getElementById('name');
+      const name = nameInput.value.trim();
+      const err = document.getElementById('err');
+
+      if (!name) {
+        err.style.display = 'block';
+        nameInput.focus();
+        return;
+      }
+      err.style.display = 'none';
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = '기록하는 중...';
+
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ round: ROUND, name, visitType, question })
+        });
+        const data = await res.json();
+
+        if (!data.ok) throw new Error(data.error || '오류');
+
+        document.getElementById('form-view').style.display = 'none';
+        document.getElementById('done-view').style.display = 'block';
+        document.getElementById('done-name').textContent = data.name + ' 어르신, 출석 완료!';
+        document.getElementById('done-count').textContent = '오늘 ' + data.count + '번째로 오셨습니다.';
+      } catch (e) {
+        alert('잠시 오류가 났습니다. 선생님께 말씀해 주세요!');
+        btn.disabled = false;
+        btn.textContent = '✅ 출석 완료!';
+      }
+    }
+  </script>
+</body>
+</html>
