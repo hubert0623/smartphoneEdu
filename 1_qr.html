@@ -934,7 +934,7 @@
       line-height: 1.45;
     }
 
-    /* ================= SLIDE 5: 깜짝 퀴즈 2문제 ================= */
+    /* ================= SLIDE 5: 깜짝 미션 수행하기! (퀴즈 2문제) ================= */
     .quiz-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1824,7 +1824,7 @@
       </div>
 
       <div class="field-group">
-        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (실시간 현황 조회용)</label>
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (전 회차 공용 저장)</label>
         <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
 
@@ -1840,8 +1840,8 @@
     var currentSlide = 1;
     var totalSlides = 6;
     var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=1회차';
-    var KEY_QR = 'senior_edu_qr_url_v2';
-    var KEY_GAS = 'senior_edu_gas_url_v2';
+    var KEY_QR = 'smartphoneEdu_qrUrl_1';
+    var KEY_GAS = 'smartphoneEdu_gasUrl';
 
     var autoRefreshOn = true;
     var autoRefreshTimer = null;
