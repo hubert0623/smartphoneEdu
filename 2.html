@@ -1,0 +1,2469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트폰 할만하군 - 2회차: 카메라 &amp; 갤러리 정리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F0;
+      --bg-warm: #FDF6EC;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --ribbon-pink: #FF7E8A;
+      --ribbon-pink-dark: #F43F5E;
+      --highlight-red: #E53935;
+      --mint-soft: #E6F6EE;
+      --mint-border: #86EFAC;
+      --apricot-soft: #FFF1E0;
+      --apricot-border: #FDBA74;
+      --postit-yellow: #FEF9C3;
+      --postit-border: #FACC15;
+      --blue-primary: #2563EB;
+      --green-primary: #16A34A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #262626;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 12px 84px 12px;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+    }
+
+    /* 16:9 프레젠테이션 무대 */
+    .deck-container {
+      width: 100%;
+      max-width: 1240px;
+      aspect-ratio: 16 / 9;
+      min-height: 620px;
+      background-color: var(--bg-cream);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 4px solid #FDE68A;
+    }
+
+    /* 상단 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #F3E8D2;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #FF7E8A, #E53935);
+      transition: width 0.3s ease;
+    }
+
+    /* 개별 슬라이드 */
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 24px 36px 22px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 슬라이드 헤더 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* 분홍 리본 소제목 태그 */
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #FF7E8A, #F472B6);
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      padding: 8px 42px 8px 22px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      letter-spacing: 0.4px;
+    }
+
+    .page-chip {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      color: #4B5563;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* 버튼 공통 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-setting {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-setting:hover {
+      background: #FDE68A;
+    }
+
+    /* 포스트잇 생생 생활 정보 박스 */
+    .postit-box {
+      background-color: var(--postit-yellow);
+      border: 2.5px solid var(--postit-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 4px 5px 0 rgba(234, 179, 8, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .postit-badge {
+      display: inline-block;
+      background: #FACC15;
+      color: #1F2937;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-circle.green {
+      background: var(--green-primary);
+    }
+
+    .pill-callout {
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid var(--highlight-red);
+      color: #111827;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 5px 12px rgba(229, 57, 53, 0.2);
+      white-space: nowrap;
+    }
+
+    .dotted-line {
+      width: 0;
+      height: 12px;
+      border-left: 3.5px dotted var(--highlight-red);
+    }
+
+    .red-focus-box {
+      border: 3.5px solid var(--highlight-red) !important;
+      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25) !important;
+      z-index: 10;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= SLIDE 1: 표지 + QR + 현황판 ================= */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.05fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: #065F46;
+      border: 2px solid var(--mint-border);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.85rem;
+      line-height: 1.22;
+      color: #111827;
+    }
+
+    .cover-title span {
+      color: var(--highlight-red);
+    }
+
+    .cover-sub {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .goal-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      border: 2.5px solid transparent;
+    }
+
+    .goal-card.apricot {
+      background: var(--apricot-soft);
+      border-color: var(--apricot-border);
+    }
+
+    .goal-card.mint {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .goal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .goal-head h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      color: #111827;
+    }
+
+    .goal-card p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #374151;
+      padding-left: 40px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 126, 138, 0.16);
+    }
+
+    .qr-chip {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box {
+      width: 196px;
+      height: 196px;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-help {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .qr-help strong {
+      color: var(--highlight-red);
+    }
+
+    .board-card {
+      background: #ffffff;
+      border: 3px solid #22C55E;
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.12);
+      min-height: 0;
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .board-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .count-badge {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+
+    .mini-btn:hover { background: #F3F4F6; }
+    .mini-btn.green { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .mini-btn.amber { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .mini-btn.blue { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attendee-list {
+      flex: 1;
+      background: var(--bg-cream);
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 10px;
+      overflow-y: auto;
+      min-height: 120px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .name-chip .chip-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+    }
+
+    .question-box {
+      margin-top: 10px;
+      background: var(--postit-yellow);
+      border: 2px solid #FDE047;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .question-box-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #854D0E;
+      margin-bottom: 3px;
+    }
+
+    .question-box-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1F2937;
+      line-height: 1.35;
+    }
+
+    /* ================= 2단 실습 공통 ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .lead-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .lead-text .accent {
+      color: var(--highlight-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .step-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .step-btn.active {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+      box-shadow: 0 4px 12px rgba(229, 57, 53, 0.14);
+    }
+
+    .step-btn-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: #111827;
+    }
+
+    .step-btn-desc {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .btn-next-focus {
+      width: 100%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #B71C1C;
+    }
+
+    .btn-next-focus:hover {
+      background: #C62828;
+    }
+
+    /* 스마트폰 목업 공통 */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .phone-frame {
+      width: 340px;
+      height: 495px;
+      background: #18181B;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ================= SLIDE 2: 카메라 목업 ================= */
+    .cam-screen {
+      background: #0F172A;
+      color: #ffffff;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .cam-topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 6px 8px;
+      border: 2.5px solid transparent;
+    }
+
+    .ratio-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .ratio-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .ratio-btn.active {
+      background: #FACC15;
+      color: #111827;
+    }
+
+    .cam-viewfinder-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+      background: #020617;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cam-viewfinder {
+      background: linear-gradient(180deg, #93C5FD 0%, #DBEAFE 52%, #86EFAC 52%, #4ADE80 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.25s ease;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+    }
+
+    .cam-viewfinder.ratio-3-4 { width: 84%; height: 84%; border-radius: 8px; }
+    .cam-viewfinder.ratio-1-1 { width: 210px; height: 210px; border-radius: 8px; }
+    .cam-viewfinder.ratio-9-16 { width: 66%; height: 96%; border-radius: 8px; }
+    .cam-viewfinder.ratio-full { width: 100%; height: 100%; border-radius: 14px; }
+
+    .cam-scene-emoji {
+      font-size: 3.4rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    }
+
+    .cam-ratio-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #FACC15;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .cam-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .cam-flash.show {
+      opacity: 0.85;
+    }
+
+    .cam-mode-bar {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 2.5px solid transparent;
+      margin-bottom: 6px;
+    }
+
+    .cam-mode-pill {
+      background: transparent;
+      color: #94A3B8;
+      font-size: 0.92rem;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .cam-mode-pill.active {
+      background: rgba(250, 204, 21, 0.2);
+      color: #FACC15;
+    }
+
+    .cam-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px 2px 12px;
+    }
+
+    .cam-thumb {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #FEF3C7;
+      border: 2.5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+
+    .cam-shutter-wrap {
+      position: relative;
+      padding: 4px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+    }
+
+    .cam-shutter {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 5px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cam-shutter.video-mode {
+      background: #EF4444;
+      border-color: #ffffff;
+    }
+
+    .cam-flip {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= SLIDE 3: 갤러리 삭제 & 복원 ================= */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-tab-btn {
+      padding: 11px 10px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 1rem;
+      background: #ffffff;
+      border: 2.5px solid #D1D5DB;
+      color: #374151;
+    }
+
+    .mode-tab-btn.active {
+      background: #FFF1F2;
+      border-color: var(--highlight-red);
+      color: #BE123C;
+    }
+
+    .gal-screen {
+      background: #F8FAFC;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .gal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #E2E8F0;
+    }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+      flex: 1;
+      align-content: start;
+    }
+
+    .photo-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .photo-tile:hover {
+      transform: scale(1.03);
+    }
+
+    .photo-tile.selected {
+      border-color: var(--highlight-red);
+      box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.25);
+    }
+
+    .photo-check {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-tile.selected .photo-check {
+      background: var(--highlight-red);
+      border-color: #ffffff;
+    }
+
+    .gal-footer {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 2px solid #E2E8F0;
+    }
+
+    .gal-action-btn {
+      flex: 1;
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: #ffffff;
+    }
+
+    .gal-action-btn.delete { background: var(--highlight-red); }
+    .gal-action-btn.restore { background: var(--green-primary); }
+    .gal-action-btn.reset { flex: 0.55; background: #64748B; }
+
+    .phone-toast {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.92);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+
+    .phone-toast.show {
+      opacity: 1;
+    }
+
+    /* ================= SLIDE 4: 사진 꾸미기 ================= */
+    .editor-screen {
+      background: #111827;
+      color: #ffffff;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+    }
+
+    .editor-save-btn {
+      background: #FACC15;
+      color: #111827;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .editor-canvas {
+      flex: 1;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #FEF3C7 0%, #FDE68A 55%, #BBF7D0 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 6px 0 10px 0;
+    }
+
+    .crop-overlay {
+      position: absolute;
+      inset: 18px;
+      border: 3px dashed #ffffff;
+      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .sticker-item {
+      position: absolute;
+      font-size: 2.8rem;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .editor-text-pill {
+      position: absolute;
+      bottom: 18px;
+      background: #E53935;
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.2s ease-out;
+    }
+
+    .editor-toolbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .tool-btn {
+      background: #1F2937;
+      color: #F9FAFB;
+      border: 2px solid #374151;
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tool-btn.active {
+      background: #FFF1F2;
+      color: #BE123C;
+      border-color: var(--highlight-red);
+    }
+
+    /* ================= SLIDE 5: 깜짝 퀴즈 & 미션 ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-q-badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt-btn {
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1F2937;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #FFF1F2;
+      border-color: var(--ribbon-pink);
+    }
+
+    .quiz-feedback {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .quiz-feedback.correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .mission-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #FFE4E6, #FEF3C7);
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 20px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      color: #111827;
+      text-align: center;
+    }
+
+    /* ================= SLIDE 6: A4 요약지 ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 3px solid #1F2937;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .summary-pill.green { background: var(--green-primary); }
+    .summary-pill.blue { background: var(--blue-primary); }
+    .summary-pill.pink { background: #DB2777; }
+
+    .summary-head h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .summary-body {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #111827;
+      flex: 1;
+    }
+
+    .summary-body.apricot { background: var(--apricot-soft); }
+    .summary-body.mint { background: var(--mint-soft); }
+    .summary-body.sky { background: #EFF6FF; }
+    .summary-body.rose { background: #FFF1F2; }
+
+    .btn-print {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    /* ================= 하단 고정 컨트롤 바 ================= */
+    .control-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      background: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid #3F3F46;
+      border-radius: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: #3F3F46;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    .nav-btn:hover { background: #52525B; }
+    .nav-btn.primary { background: var(--ribbon-pink); }
+    .nav-btn.primary:hover { background: var(--ribbon-pink-dark); }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3F3F46;
+      color: #D4D4D8;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .dot-btn.active {
+      background: #FACC15;
+      color: #18181B;
+    }
+
+    .slide-counter {
+      color: #F4F4F5;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+
+    /* ================= 설정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 4px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field-group input:focus { border-color: var(--ribbon-pink); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .modal-save-btn {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+    }
+
+    /* ================= 반응형 ================= */
+    @media (max-width: 960px) {
+      .deck-container {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 108px);
+      }
+      .slide { padding: 20px 18px; }
+      .cover-grid,
+      .two-col,
+      .quiz-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title { font-size: 2.1rem; }
+      .ribbon-tag { font-size: 1.25rem; }
+      .dot-btn { display: none; }
+    }
+
+    /* ================= A4 요약지 인쇄 전용 ================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .deck-container {
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .progress-track,
+      .control-bar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .slide { display: none !important; }
+      #slide-6 {
+        display: flex !important;
+        padding: 12mm 12mm !important;
+        animation: none !important;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .summary-card {
+        border: 3px solid #000000 !important;
+        page-break-inside: avoid;
+      }
+      .summary-body {
+        background: #ffffff !important;
+        border: 1.5px solid #9CA3AF !important;
+        font-size: 1.15rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container" aria-label="어르신 스마트폰 교육 2회차 슬라이드">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- ================= SLIDE 1: 표지 + QR 출석부 & 실시간 출석 현황판 ================= -->
+    <section id="slide-1" class="slide active">
+      <div class="slide-header">
+        <span class="round-badge">2회차 로테이션 교실 · 스마트폰 할만하군</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 출석·연동 설정</button>
+          <span class="page-chip">1 / 6</span>
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div>
+            <div class="ribbon-tag" style="margin-bottom:12px;">2회차 · 사진 &amp; 앨범</div>
+            <h1 class="cover-title">
+              카메라 &amp;<br />
+              <span>갤러리 정리</span>
+            </h1>
+            <p class="cover-sub">멋지게 사진 찍고, 앨범 깔끔하게 정리하기</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="goal-card apricot">
+              <div class="goal-head">
+                <span class="num-circle">1</span>
+                <h3>흔들림 없이 사진·동영상 찍기</h3>
+              </div>
+              <p>사진↔동영상 전환 및 화면 비율(1:1, 9:16, Full) 조절</p>
+            </div>
+
+            <div class="goal-card mint">
+              <div class="goal-head">
+                <span class="num-circle green">2</span>
+                <h3>여러 장 삭제·복원 &amp; 사진 꾸미기</h3>
+              </div>
+              <p>안 쓰는 사진 지우기, 30일 휴지통 복원, 스티커·글씨 넣기</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <span class="qr-chip">📱 2회차 QR 출석</span>
+          <div class="qr-img-box">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fhubert0623.github.io%2FsmartphoneEdu%2F%3Fround%3D2%ED%9A%8C%EC%B0%A8"
+              alt="2회차 출석 체크 QR 코드"
+              onerror="this.alt='QR 이미지를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'"
+            />
+          </div>
+          <div class="pill-callout">카메라로 비춰 출석해 주세요!</div>
+          <p class="qr-help">
+            잘 안 되시면<br />
+            <strong>선생님께 말씀해 주세요!</strong>
+          </p>
+        </div>
+
+        <div class="board-card">
+          <div>
+            <div class="board-top">
+              <span class="board-title">🙋 오늘 출석 현황</span>
+              <span id="attendance-count" class="count-badge">0명</span>
+            </div>
+
+            <div class="board-controls">
+              <button type="button" class="mini-btn green" onclick="fetchAttendance(true)">🔄 새로고침</button>
+              <button type="button" id="auto-refresh-btn" class="mini-btn amber" onclick="toggleAutoRefresh()">⏱️ 자동갱신 ON (15초)</button>
+              <button type="button" class="mini-btn blue" onclick="showSampleAttendance()">👀 샘플 보기</button>
+            </div>
+
+            <div id="board-meta" class="board-meta">GAS 주소 미설정 · 샘플로 미리 볼 수 있어요</div>
+          </div>
+
+          <div id="attendee-list" class="attendee-list">
+            <div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">
+              출석 명단을 기다리는 중입니다.
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-box-label">💬 오늘 궁금한 점 요약</div>
+            <div id="question-summary" class="question-box-text">아직 등록된 질문이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: 카메라 사용하기 ================= -->
+    <section id="slide-2" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">촬영 기능 사용하기</div>
+        <span class="page-chip">2 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            카메라 화면의 <span class="accent">핵심 버튼 4가지</span>만 알면<br />
+            누구나 멋지게 찍을 수 있습니다!
+          </p>
+
+          <div class="step-btn-list">
+            <button type="button" class="step-btn active" id="cbtn-1" onclick="highlightCam(1)">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">하얀 촬영 버튼</span>
+                <span class="step-btn-desc">눌러서 사진 촬영 (흔들리지 않게 두 손으로!)</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="cbtn-2" onclick="highlightCam(2)">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">촬영 모드 바 (사진 / 동영상)</span>
+                <span class="step-btn-desc">좌우로 쓸어 넘겨 사진↔동영상 전환</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="cbtn-3" onclick="highlightCam(3)">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">상단 비율 설정 (3:4 / 9:16 / 1:1 / Full)</span>
+                <span class="step-btn-desc">1:1(정사각형) · 9:16(전신/가로) · Full(전체화면)</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="cbtn-4" onclick="highlightCam(4)">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="step-btn-title">좌측 하단 미리보기 썸네일</span>
+                <span class="step-btn-desc">방금 찍은 사진 바로 확인 (앨범 이동)</span>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-next-focus" onclick="nextCamHighlight()">👉 다음 버튼 강조하기</button>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.95rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                사진이 흔들릴 땐 <strong>팔꿈치를 몸에 딱 붙이고</strong> 숨을 잠깐 멈춘 뒤 누르세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 카메라 목업 -->
+        <div class="phone-wrap">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span id="cam-callout" class="pill-callout">① 하얀 버튼을 눌러 사진 촬영!</span>
+            <div class="dotted-line"></div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen cam-screen">
+              <!-- 상단 비율 설정 -->
+              <div id="cam-el-3" class="cam-topbar">
+                <span id="cam-badge-3" class="red-badge hidden">3</span>
+                <span style="font-size:0.8rem; font-weight:800; color:#94A3B8;">⚙️ 비율</span>
+                <div class="ratio-group">
+                  <button type="button" class="ratio-btn active" onclick="setCamRatio('3-4', '3:4', this)">3:4</button>
+                  <button type="button" class="ratio-btn" onclick="setCamRatio('9-16', '9:16', this)">9:16</button>
+                  <button type="button" class="ratio-btn" onclick="setCamRatio('1-1', '1:1', this)">1:1</button>
+                  <button type="button" class="ratio-btn" onclick="setCamRatio('full', 'Full', this)">Full</button>
+                </div>
+              </div>
+
+              <!-- 뷰파인더 -->
+              <div class="cam-viewfinder-wrap">
+                <div id="cam-viewfinder" class="cam-viewfinder ratio-3-4">
+                  <span id="cam-ratio-tag" class="cam-ratio-tag">비율 3:4 (기본)</span>
+                  <div class="cam-scene-emoji">🌻🐶</div>
+                  <div style="font-size:0.82rem; font-weight:900; color:#1E3A8A; margin-top:4px; background:rgba(255,255,255,0.8); padding:2px 10px; border-radius:999px;">
+                    찰칵! 찍을 장면
+                  </div>
+                </div>
+                <div id="cam-flash" class="cam-flash"></div>
+              </div>
+
+              <!-- 사진/동영상 모드 바 -->
+              <div id="cam-el-2" class="cam-mode-bar">
+                <span id="cam-badge-2" class="red-badge hidden">2</span>
+                <button type="button" id="mode-photo-btn" class="cam-mode-pill active" onclick="setCamMode('photo')">사진</button>
+                <button type="button" id="mode-video-btn" class="cam-mode-pill" onclick="setCamMode('video')">동영상</button>
+              </div>
+
+              <!-- 하단 썸네일 / 촬영 / 전환 -->
+              <div class="cam-bottom">
+                <div id="cam-el-4" class="cam-thumb" onclick="highlightCam(4); showPhoneToast('cam-toast', '방금 찍은 사진(앨범)을 열었습니다!')">
+                  <span id="cam-badge-4" class="red-badge hidden">4</span>
+                  🐶
+                </div>
+
+                <div id="cam-el-1" class="cam-shutter-wrap red-focus-box">
+                  <span id="cam-badge-1" class="red-badge">1</span>
+                  <button type="button" id="cam-shutter-btn" class="cam-shutter" onclick="triggerShutter()" aria-label="촬영 버튼"></button>
+                </div>
+
+                <div class="cam-flip" title="전면/후면 전환">🔄</div>
+              </div>
+
+              <div id="cam-toast" class="phone-toast">📸 찰칵! 사진이 저장되었습니다.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: 갤러리 여러 장 삭제 & 휴지통 복원 ================= -->
+    <section id="slide-3" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">갤러리 정리 &amp; 복원하기</div>
+        <span class="page-chip">3 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <div class="mode-tabs">
+            <button type="button" id="tab-delete" class="mode-tab-btn active" onclick="setGalleryTab('delete')">🗑️ 여러 장 삭제하기</button>
+            <button type="button" id="tab-restore" class="mode-tab-btn" onclick="setGalleryTab('restore')">♻️ 휴지통에서 복원하기</button>
+          </div>
+
+          <div id="gal-guide-delete" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">첫 번째 사진 3초 꾹~ 길게 누르기</span>
+                <span class="step-btn-desc">동그라미 체크 표시가 생기면 준비 완료!</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">지울 사진들 톡톡 여러 장 선택</span>
+                <span class="step-btn-desc">오른쪽 폰 화면에서 사진을 눌러 직접 선택해 보세요</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">아래 [🗑️ 삭제] → [휴지통으로 이동]</span>
+                <span class="step-btn-desc">선택한 사진들이 한꺼번에 깔끔하게 정리됩니다</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="gal-guide-restore" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="step-btn active">
+              <span class="num-circle green">1</span>
+              <span>
+                <span class="step-btn-title">갤러리 메뉴(≡ 또는 ⋮) → [휴지통]</span>
+                <span class="step-btn-desc">지운 사진은 30일 동안 휴지통에 보관됩니다</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle green">2</span>
+              <span>
+                <span class="step-btn-title">되살릴 사진 선택하기</span>
+                <span class="step-btn-desc">실수로 지운 사진을 눌러 체크해 주세요</span>
+              </span>
+            </div>
+            <div class="step-btn">
+              <span class="num-circle green">3</span>
+              <span>
+                <span class="step-btn-title">아래 [♻️ 복원] 버튼 누르기</span>
+                <span class="step-btn-desc">원래 앨범으로 사진이 감쪽같이 돌아옵니다!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                사진·동영상이 너무 많으면 <strong>'용량 부족'</strong> 알림이 뜹니다. 안 쓰는 사진은 지우고, 실수했다면 <strong>30일 안에 휴지통</strong>에서 살릴 수 있어요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 인터랙티브 갤러리 목업 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen gal-screen">
+              <div class="gal-header">
+                <div>
+                  <div id="gal-screen-title" style="font-weight:900; font-size:1.1rem; color:#111827;">📷 내 갤러리 (사진)</div>
+                  <div id="gal-screen-sub" style="font-size:0.78rem; font-weight:700; color:#64748B;">사진을 눌러 여러 장 선택해 보세요</div>
+                </div>
+                <span id="gal-selected-badge" style="background:#FFE4E6; color:#BE123C; font-weight:900; font-size:0.85rem; padding:4px 10px; border-radius:999px;">0장 선택</span>
+              </div>
+
+              <div id="gal-grid" class="gal-grid"></div>
+
+              <div class="gal-footer">
+                <button type="button" id="gal-primary-btn" class="gal-action-btn delete" onclick="handleGalleryAction()">🗑️ 삭제</button>
+                <button type="button" class="gal-action-btn reset" onclick="resetGallery()">↩️ 초기화</button>
+              </div>
+
+              <div id="gal-toast" class="phone-toast">휴지통으로 이동했습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: 사진에 스티커·글씨 꾸미기 ================= -->
+    <section id="slide-4" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">사진 예쁘게 꾸미기</div>
+        <span class="page-chip">4 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            예쁜 사진에 <span class="accent">스티커와 마음의 글씨</span>를 넣어<br />
+            가족에게 선물해 보세요!
+          </p>
+
+          <div class="step-btn-list">
+            <div class="step-btn">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">사진 열고 아래 연필(✏️ 편집) 누르기</span>
+                <span class="step-btn-desc">사진을 꾸밀 수 있는 도구들이 나타납니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">스티커(😊) 눌러 하트·꽃 붙이기</span>
+                <span class="step-btn-desc">원하는 모양을 골라 사진 위에 예쁘게 꾸미기</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">글씨(T) 눌러 인사 문구 적기</span>
+                <span class="step-btn-desc">"사랑해", "건강하세요!" 등 따뜻한 한마디 입력</span>
+              </span>
+            </div>
+
+            <div class="step-btn active">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="step-btn-title" style="color:#E53935;">오른쪽 위 [저장] 꼭 누르기!</span>
+                <span class="step-btn-desc">저장을 눌러야 꾸민 사진이 앨범에 남습니다</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">🎨</div>
+            <div>
+              <span class="postit-badge">실습 체험 팁</span>
+              <p style="font-size:0.95rem; font-weight:800; color:#1F2937;">
+                오른쪽 스마트폰 아래 버튼들을 직접 눌러보며 꾸미기 과정을 시연해 보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 사진 편집기 목업 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen editor-screen">
+              <div class="editor-top">
+                <span style="font-weight:800; font-size:0.92rem; color:#CBD5E1;">✕ 취소</span>
+                <span style="font-weight:900; font-size:0.98rem;">✏️ 사진 편집</span>
+                <button type="button" class="editor-save-btn" onclick="saveEditedPhoto()">💾 저장</button>
+              </div>
+
+              <div class="editor-canvas">
+                <div style="font-size:5.2rem; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.15));">🐶</div>
+                <div style="font-size:1.8rem; margin-top:-6px;">🌼🌿🌼</div>
+
+                <div id="ed-crop" class="crop-overlay hidden"></div>
+                <div id="ed-heart" class="sticker-item hidden" style="top:20px; left:22px;">❤️</div>
+                <div id="ed-flower" class="sticker-item hidden" style="top:24px; right:22px;">🌸</div>
+                <div id="ed-text" class="editor-text-pill hidden">사랑해</div>
+              </div>
+
+              <div class="editor-toolbar">
+                <button type="button" id="tbtn-crop" class="tool-btn" onclick="toggleEditorTool('crop')">
+                  <span style="font-size:1.25rem;">✂️</span>
+                  <span>자르기</span>
+                </button>
+                <button type="button" id="tbtn-heart" class="tool-btn" onclick="toggleEditorTool('heart')">
+                  <span style="font-size:1.25rem;">❤️</span>
+                  <span>하트</span>
+                </button>
+                <button type="button" id="tbtn-flower" class="tool-btn" onclick="toggleEditorTool('flower')">
+                  <span style="font-size:1.25rem;">🌸</span>
+                  <span>꽃 스티커</span>
+                </button>
+                <button type="button" id="tbtn-text" class="tool-btn" onclick="cycleEditorText()">
+                  <span style="font-size:1.25rem; font-weight:900;">T</span>
+                  <span>글씨 추가</span>
+                </button>
+              </div>
+
+              <div id="editor-toast" class="phone-toast">잠시 기다려 주세요...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= -->
+    <section id="slide-5" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">깜짝 퀴즈 &amp; 오늘의 미션</div>
+        <span class="page-chip">5 / 6</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 1 · 여러 장 선택</span>
+            <h2 class="quiz-question">갤러리에서 사진 여러 장을 한꺼번에 선택하려면 첫 번째 사진을 어떻게 눌러야 할까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">① 살짝 한 번 누른다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, true)">② 3초 동안 꾹 길게 누른다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">③ 두 번 빠르게 누른다</button>
+          </div>
+
+          <div id="quiz-fb-1" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 2 · 휴지통 복원</span>
+            <h2 class="quiz-question">실수로 소중한 사진을 삭제했을 때, 갤러리 휴지통에서 다시 되살릴 수 있는 기간은?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">① 1일</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">② 7일</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, true)">③ 30일</button>
+          </div>
+
+          <div id="quiz-fb-2" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <span>🎯</span>
+        <span>오늘의 깜짝 미션: 오늘 찍은 사진에 하트 스티커와 '사랑해' 글씨를 넣어 가족에게 보내보기!</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: 오늘의 핵심 요약 (A4 인쇄 전용) ================= -->
+    <section id="slide-6" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">2회차 · 오늘의 핵심 요약</div>
+        <div class="no-print" style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 요약지 인쇄하기</button>
+          <span class="page-chip">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill">핵심 1</span>
+            <h2>카메라 촬영 &amp; 사진/동영상 전환</h2>
+          </div>
+          <div class="summary-body apricot">
+            ① [📷 카메라] 열기 → 두 손으로 꼭 잡고 하얀 동그라미 누르기<br />
+            ② 아래 글자 <strong>[사진] ↔ [동영상]</strong>을 좌우로 밀어 바꾸기<br />
+            ③ 위쪽 비율(3:4, 1:1, 9:16, Full)로 화면 크기 조절하기
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill green">핵심 2</span>
+            <h2>사진 여러 장 선택 및 삭제</h2>
+          </div>
+          <div class="summary-body mint">
+            ① [🌸 갤러리] 열기 → 첫 번째 사진을 <strong>3초 꾹~ 길게 누르기</strong><br />
+            ② 지울 사진들을 톡톡 눌러 여러 장 체크하기<br />
+            ③ 아래 <strong>[🗑️ 삭제]</strong> → [휴지통으로 이동] 누르기
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill blue">핵심 3</span>
+            <h2>삭제한 사진 휴지통 복원 (30일 이내)</h2>
+          </div>
+          <div class="summary-body sky">
+            ① 갤러리 메뉴(≡ 또는 ⋮) → <strong>[휴지통]</strong> 들어가기<br />
+            ② 실수로 지운 사진 선택하기<br />
+            ③ 아래 <strong>[♻️ 복원]</strong> 누르면 원래 앨범으로 복구 완료!
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill pink">핵심 4</span>
+            <h2>사진에 스티커·글씨 넣어 저장</h2>
+          </div>
+          <div class="summary-body rose">
+            ① 사진 선택 → 아래 <strong>연필(✏️ 편집)</strong> 아이콘 누르기<br />
+            ② 스티커(😊) 붙이고, 글씨(T) 눌러 "사랑해" 등 문구 적기<br />
+            ③ 오른쪽 위 <strong>[저장]</strong>을 눌러 앨범에 보관하기
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 컨트롤 바 -->
+  <nav class="control-bar no-print" aria-label="슬라이드 이동">
+    <button type="button" class="nav-btn" onclick="prevSlide()">← 이전</button>
+
+    <div class="slide-dots">
+      <button type="button" class="dot-btn active" onclick="showSlide(1)">1</button>
+      <button type="button" class="dot-btn" onclick="showSlide(2)">2</button>
+      <button type="button" class="dot-btn" onclick="showSlide(3)">3</button>
+      <button type="button" class="dot-btn" onclick="showSlide(4)">4</button>
+      <button type="button" class="dot-btn" onclick="showSlide(5)">5</button>
+      <button type="button" class="dot-btn" onclick="showSlide(6)">6</button>
+      <span id="slide-counter" class="slide-counter">1 / 6</span>
+    </div>
+
+    <button type="button" class="nav-btn primary" onclick="nextSlide()">다음 →</button>
+  </nav>
+
+  <!-- 출석·연동 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">⚙️ 2회차 출석 QR &amp; 실시간 현황판 설정</h3>
+        <button type="button" class="mini-btn" onclick="closeSettingsModal()">닫기 ✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="input-qr-url">2회차 출석 페이지 주소 (QR 코드 URL)</label>
+        <input id="input-qr-url" type="text" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=2회차" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (전 회차 공용 저장)</label>
+        <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="resetSettings()">기본값 복원</button>
+        <button type="button" class="modal-save-btn" onclick="saveSettings()">저장 및 바로 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. 전역 상태 & localStorage ================= */
+    var currentSlide = 1;
+    var totalSlides = 6;
+    var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=2회차';
+    var KEY_QR = 'smartphoneEdu_qrUrl_2';
+    var KEY_GAS = 'smartphoneEdu_gasUrl';
+
+    var autoRefreshOn = true;
+    var autoRefreshTimer = null;
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v !== null && v !== '' ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+    }
+
+    /* ================= 2. 슬라이드 전환 & 키보드 ================= */
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      var slides = document.querySelectorAll('.slide');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
+      }
+      var target = document.getElementById('slide-' + currentSlide);
+      if (target) target.classList.add('active');
+
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var j = 0; j < dots.length; j++) {
+        if (j + 1 === currentSlide) dots[j].classList.add('active');
+        else dots[j].classList.remove('active');
+      }
+
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = currentSlide + ' / ' + totalSlides;
+
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = ((currentSlide / totalSlides) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('settings-modal');
+      if (modal && modal.classList.contains('open')) return;
+      var tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* ================= 3. 표지 QR & GAS 실시간 현황판 ================= */
+    function updateQrImage() {
+      var qrImg = document.getElementById('qr-image');
+      if (!qrImg) return;
+      var url = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
+    }
+
+    function openSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      if (gasInput) gasInput.value = safeGetStorage(KEY_GAS, '');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function resetSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = DEFAULT_QR_URL;
+      if (gasInput) gasInput.value = '';
+    }
+
+    function saveSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      var qrVal = (qrInput ? qrInput.value : '').trim() || DEFAULT_QR_URL;
+      var gasVal = (gasInput ? gasInput.value : '').trim();
+
+      safeSetStorage(KEY_QR, qrVal);
+      safeSetStorage(KEY_GAS, gasVal);
+
+      updateQrImage();
+      closeSettingsModal();
+
+      if (gasVal) fetchAttendance(true);
+      else showSampleAttendance();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAttendance(data, isSample) {
+      var countEl = document.getElementById('attendance-count');
+      var listEl = document.getElementById('attendee-list');
+      var summaryEl = document.getElementById('question-summary');
+      var metaEl = document.getElementById('board-meta');
+
+      var attendees = Array.isArray(data.attendees) ? data.attendees : [];
+      var count = typeof data.count === 'number' ? data.count : attendees.length;
+
+      if (countEl) countEl.textContent = count + '명';
+      if (metaEl) {
+        var nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        metaEl.textContent = isSample
+          ? '샘플 데이터 시연 중 (' + (data.date || '오늘') + ')'
+          : (data.date || '오늘') + ' · 최근 갱신 ' + nowTime;
+      }
+
+      if (listEl) {
+        if (attendees.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">아직 오늘 출석 기록이 없습니다.<br />QR을 찍어 출석해 보세요!</div>';
+        } else {
+          var chips = attendees.map(function (item) {
+            var timeHtml = item.time ? '<span class="chip-time">' + escapeHtml(item.time) + '</span>' : '';
+            return '<span class="name-chip">' + escapeHtml(item.name || '어르신') + timeHtml + '</span>';
+          }).join('');
+          listEl.innerHTML = '<div class="chip-wrap">' + chips + '</div>';
+        }
+      }
+
+      if (summaryEl) {
+        var counts = {};
+        for (var i = 0; i < attendees.length; i++) {
+          var q = String(attendees[i].question || '').trim();
+          if (q && q !== '없음' && q !== '딱히 없어요') {
+            counts[q] = (counts[q] || 0) + 1;
+          }
+        }
+        var keys = Object.keys(counts);
+        if (keys.length === 0) {
+          summaryEl.textContent = attendees.length > 0
+            ? '오늘 오신 어르신들 모두 카메라·갤러리 실습을 편하게 진행해요!'
+            : '아직 등록된 질문이 없습니다.';
+        } else {
+          keys.sort(function (a, b) { return counts[b] - counts[a]; });
+          summaryEl.textContent = keys.map(function (k) {
+            return counts[k] > 1 ? k + '(' + counts[k] + ')' : k;
+          }).join(' · ');
+        }
+      }
+    }
+
+    function showSampleAttendance() {
+      var today = new Date().toISOString().slice(0, 10);
+      renderAttendance({
+        date: today,
+        count: 6,
+        attendees: [
+          { time: '09:50', name: '김영숙', question: '사진·앨범' },
+          { time: '09:53', name: '이정호', question: '사진·앨범' },
+          { time: '09:56', name: '박순자', question: '카카오톡' },
+          { time: '09:59', name: '최미자', question: '없음' },
+          { time: '10:02', name: '정태식', question: '사진·앨범' },
+          { time: '10:04', name: '한옥순', question: '글자·소리' }
+        ]
+      }, true);
+    }
+
+    function fetchAttendance(showLoading) {
+      var gasUrl = safeGetStorage(KEY_GAS, '').trim();
+      var metaEl = document.getElementById('board-meta');
+      if (!gasUrl) {
+        showSampleAttendance();
+        return;
+      }
+      if (showLoading && metaEl) metaEl.textContent = '실시간 출석 명단 불러오는 중...';
+
+      var sep = gasUrl.indexOf('?') !== -1 ? '&' : '?';
+      fetch(gasUrl + sep + 'action=list&_t=' + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.ok === false) throw new Error('응답 오류');
+          renderAttendance(data, false);
+        })
+        .catch(function () {
+          if (metaEl) metaEl.textContent = 'GAS 연결 대기 중 (샘플 표시 중)';
+          showSampleAttendance();
+        });
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshOn = !autoRefreshOn;
+      var btn = document.getElementById('auto-refresh-btn');
+      if (btn) {
+        btn.textContent = autoRefreshOn ? '⏱️ 자동갱신 ON (15초)' : '⏸️ 자동갱신 OFF';
+        btn.className = autoRefreshOn ? 'mini-btn amber' : 'mini-btn';
+      }
+      startAutoRefresh();
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      if (autoRefreshOn) {
+        autoRefreshTimer = setInterval(function () {
+          if (currentSlide === 1 && safeGetStorage(KEY_GAS, '').trim()) {
+            fetchAttendance(false);
+          }
+        }, 15000);
+      }
+    }
+
+    /* ================= 4. SLIDE 2: 카메라 실습 ================= */
+    var currentCamStep = 1;
+    var camMode = 'photo';
+    var camCallouts = {
+      1: '① 하얀 버튼을 눌러 사진 촬영! (두 손으로 꼭)',
+      2: '② 사진 ↔ 동영상을 좌우로 쓸어 전환!',
+      3: '③ 상단 비율(3:4, 9:16, 1:1, Full)을 눌러보세요!',
+      4: '④ 좌측 하단 썸네일로 방금 찍은 사진 확인!'
+    };
+
+    function highlightCam(step) {
+      currentCamStep = step;
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('cam-el-' + i);
+        var badge = document.getElementById('cam-badge-' + i);
+        var btn = document.getElementById('cbtn-' + i);
+        if (el) el.classList.remove('red-focus-box');
+        if (badge) badge.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      }
+      var tEl = document.getElementById('cam-el-' + step);
+      var tBadge = document.getElementById('cam-badge-' + step);
+      var tBtn = document.getElementById('cbtn-' + step);
+      if (tEl) tEl.classList.add('red-focus-box');
+      if (tBadge) tBadge.classList.remove('hidden');
+      if (tBtn) tBtn.classList.add('active');
+
+      var callout = document.getElementById('cam-callout');
+      if (callout) callout.textContent = camCallouts[step] || '';
+    }
+
+    function nextCamHighlight() {
+      highlightCam(currentCamStep >= 4 ? 1 : currentCamStep + 1);
+    }
+
+    function setCamRatio(cls, label, btnEl) {
+      highlightCam(3);
+      var vf = document.getElementById('cam-viewfinder');
+      var tag = document.getElementById('cam-ratio-tag');
+      if (vf) vf.className = 'cam-viewfinder ratio-' + cls;
+      if (tag) {
+        var extra = label === '1:1' ? ' (정사각형)' : label === '9:16' ? ' (전신/세로)' : label === 'Full' ? ' (전체화면)' : ' (기본)';
+        tag.textContent = '비율 ' + label + extra;
+      }
+      var btns = document.querySelectorAll('.ratio-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function setCamMode(mode) {
+      highlightCam(2);
+      camMode = mode;
+      var pBtn = document.getElementById('mode-photo-btn');
+      var vBtn = document.getElementById('mode-video-btn');
+      var shutter = document.getElementById('cam-shutter-btn');
+      if (pBtn) pBtn.classList.toggle('active', mode === 'photo');
+      if (vBtn) vBtn.classList.toggle('active', mode === 'video');
+      if (shutter) shutter.classList.toggle('video-mode', mode === 'video');
+    }
+
+    function triggerShutter() {
+      highlightCam(1);
+      var flash = document.getElementById('cam-flash');
+      if (flash) {
+        flash.classList.add('show');
+        setTimeout(function () { flash.classList.remove('show'); }, 180);
+      }
+      showPhoneToast('cam-toast', camMode === 'photo' ? '📸 찰칵! 사진이 앨범에 저장되었습니다.' : '🎥 동영상 녹화를 시작했습니다!');
+    }
+
+    function showPhoneToast(id, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    }
+
+    /* ================= 5. SLIDE 3: 갤러리 삭제 & 휴지통 복원 ================= */
+    var initialPhotos = [
+      { id: 1, emoji: '🐶', label: '강아지', bg: '#FEF3C7', deleted: false },
+      { id: 2, emoji: '🌸', label: '봄꽃', bg: '#FCE7F3', deleted: false },
+      { id: 3, emoji: '👨‍👩‍👧‍👦', label: '가족', bg: '#DBEAFE', deleted: false },
+      { id: 4, emoji: '🍲', label: '점심', bg: '#FFEDD5', deleted: false },
+      { id: 5, emoji: '⛰️', label: '등산', bg: '#DCFCE7', deleted: false },
+      { id: 6, emoji: '🌅', label: '바다', bg: '#E0F2FE', deleted: false },
+      { id: 7, emoji: '🎂', label: '생일', bg: '#F3E8FF', deleted: false },
+      { id: 8, emoji: '🌻', label: '해바라기', bg: '#FEF9C3', deleted: false },
+      { id: 9, emoji: '☕', label: '커피', bg: '#F1F5F9', deleted: false }
+    ];
+
+    var galleryPhotos = [];
+    var selectedPhotoIds = {};
+    var galleryTab = 'delete';
+
+    function resetGallery() {
+      galleryPhotos = initialPhotos.map(function (p) {
+        return { id: p.id, emoji: p.emoji, label: p.label, bg: p.bg, deleted: false };
+      });
+      selectedPhotoIds = {};
+      renderGallery();
+      showPhoneToast('gal-toast', '사진 9장을 처음 상태로 되돌렸습니다.');
+    }
+
+    function setGalleryTab(tab) {
+      galleryTab = tab;
+      selectedPhotoIds = {};
+
+      var tabDel = document.getElementById('tab-delete');
+      var tabRes = document.getElementById('tab-restore');
+      var guideDel = document.getElementById('gal-guide-delete');
+      var guideRes = document.getElementById('gal-guide-restore');
+      var title = document.getElementById('gal-screen-title');
+      var sub = document.getElementById('gal-screen-sub');
+      var pBtn = document.getElementById('gal-primary-btn');
+
+      if (tabDel) tabDel.classList.toggle('active', tab === 'delete');
+      if (tabRes) tabRes.classList.toggle('active', tab === 'restore');
+      if (guideDel) guideDel.classList.toggle('hidden', tab !== 'delete');
+      if (guideRes) guideRes.classList.toggle('hidden', tab !== 'restore');
+
+      if (tab === 'delete') {
+        if (title) title.textContent = '📷 내 갤러리 (사진)';
+        if (sub) sub.textContent = '사진을 눌러 여러 장 선택해 보세요';
+        if (pBtn) { pBtn.textContent = '🗑️ 삭제'; pBtn.className = 'gal-action-btn delete'; }
+      } else {
+        if (title) title.textContent = '🗑️ 휴지통 (30일 보관)';
+        if (sub) sub.textContent = '30일 후 완전 삭제 · 복원할 사진 선택';
+        if (pBtn) { pBtn.textContent = '♻️ 복원'; pBtn.className = 'gal-action-btn restore'; }
+      }
+      renderGallery();
+    }
+
+    function togglePhotoSelect(id) {
+      if (selectedPhotoIds[id]) delete selectedPhotoIds[id];
+      else selectedPhotoIds[id] = true;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      var grid = document.getElementById('gal-grid');
+      var badge = document.getElementById('gal-selected-badge');
+      if (!grid) return;
+
+      var visible = galleryPhotos.filter(function (p) {
+        return galleryTab === 'delete' ? !p.deleted : p.deleted;
+      });
+
+      var selCount = Object.keys(selectedPhotoIds).length;
+      if (badge) badge.textContent = selCount + '장 선택';
+
+      if (visible.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1 / -1; text-align:center; padding:60px 10px; color:#64748B; font-weight:800; font-size:0.95rem;">' +
+          (galleryTab === 'delete' ? '모든 사진을 정리했습니다! 👍' : '휴지통이 비어 있습니다.<br />[삭제하기]에서 사진을 지워보세요!') +
+          '</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map(function (p) {
+        var isSel = !!selectedPhotoIds[p.id];
+        return '<div class="photo-tile' + (isSel ? ' selected' : '') + '" style="background:' + p.bg + ';" onclick="togglePhotoSelect(' + p.id + ')">' +
+          '<span class="photo-check">' + (isSel ? '✓' : '') + '</span>' +
+          '<span style="font-size:2.1rem;">' + p.emoji + '</span>' +
+          '<span style="font-size:0.74rem; font-weight:800; color:#334155; margin-top:2px;">' + p.label + '</span>' +
+          '</div>';
+      }).join('');
+    }
+
+    function handleGalleryAction() {
+      var ids = Object.keys(selectedPhotoIds);
+      if (ids.length === 0) {
+        showPhoneToast('gal-toast', '먼저 사진을 1장 이상 선택해 주세요!');
+        return;
+      }
+
+      for (var i = 0; i < galleryPhotos.length; i++) {
+        if (selectedPhotoIds[galleryPhotos[i].id]) {
+          galleryPhotos[i].deleted = (galleryTab === 'delete');
+        }
+      }
+      selectedPhotoIds = {};
+      renderGallery();
+
+      if (galleryTab === 'delete') {
+        showPhoneToast('gal-toast', '🗑️ ' + ids.length + '장을 휴지통으로 이동했습니다!');
+      } else {
+        showPhoneToast('gal-toast', '♻️ ' + ids.length + '장이 앨범으로 복원되었습니다!');
+      }
+    }
+
+    /* ================= 6. SLIDE 4: 사진 꾸미기 ================= */
+    var editorState = { crop: false, heart: false, flower: false, textIdx: -1 };
+    var editorMessages = ['사랑해 ❤️', '건강하세요! 😊', '오늘도 행복하세요 🌸'];
+
+    function toggleEditorTool(tool) {
+      editorState[tool] = !editorState[tool];
+      var el = document.getElementById('ed-' + tool);
+      var btn = document.getElementById('tbtn-' + tool);
+      if (el) el.classList.toggle('hidden', !editorState[tool]);
+      if (btn) btn.classList.toggle('active', editorState[tool]);
+    }
+
+    function cycleEditorText() {
+      editorState.textIdx++;
+      if (editorState.textIdx >= editorMessages.length) editorState.textIdx = -1;
+
+      var textEl = document.getElementById('ed-text');
+      var btn = document.getElementById('tbtn-text');
+      if (editorState.textIdx === -1) {
+        if (textEl) textEl.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      } else {
+        if (textEl) {
+          textEl.textContent = editorMessages[editorState.textIdx];
+          textEl.classList.remove('hidden');
+        }
+        if (btn) btn.classList.add('active');
+      }
+    }
+
+    function saveEditedPhoto() {
+      showPhoneToast('editor-toast', '⏳ 잠시 기다려 주세요...');
+      setTimeout(function () {
+        showPhoneToast('editor-toast', '✅ 꾸민 사진 저장 완료!');
+      }, 800);
+    }
+
+    /* ================= 7. SLIDE 5: 깜짝 퀴즈 ================= */
+    function checkQuiz(qNum, isCorrect) {
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!fb) return;
+      fb.classList.remove('correct', 'wrong');
+
+      if (isCorrect) {
+        fb.classList.add('correct');
+        fb.textContent = qNum === 1
+          ? '🎉 정답입니다! 첫 번째 사진을 3초 꾹~ 길게 누르면 여러 장을 한꺼번에 고를 수 있어요!'
+          : '🎉 정답입니다! 실수로 지워도 30일 안에는 휴지통에서 언제든 되살릴 수 있어요!';
+      } else {
+        fb.classList.add('wrong');
+        fb.textContent = qNum === 1
+          ? '😊 아쉬워요! 힌트: ②번처럼 3초 동안 꾹 길게 눌러야 선택 모드가 열려요.'
+          : '😊 아쉬워요! 힌트: 한 달(30일) 동안 휴지통에 안전하게 보관됩니다!';
+      }
+    }
+
+    /* ================= 8. 초기화 ================= */
+    window.onload = function () {
+      showSlide(1);
+      updateQrImage();
+      highlightCam(1);
+      resetGallery();
+      fetchAttendance(true);
+      startAutoRefresh();
+    };
+  </script>
+</body>
+</html>
