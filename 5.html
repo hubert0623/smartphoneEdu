@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트폰 할만하군 - 5회차: 생활 필수 앱 &amp; 알람 설정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F0;
+      --bg-warm: #FDF6EC;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --ribbon-pink: #FF7E8A;
+      --ribbon-pink-dark: #F43F5E;
+      --highlight-red: #E53935;
+      --mint-soft: #E6F6EE;
+      --mint-border: #86EFAC;
+      --apricot-soft: #FFF1E0;
+      --apricot-border: #FDBA74;
+      --postit-yellow: #FEF9C3;
+      --postit-border: #FACC15;
+      --blue-primary: #2563EB;
+      --green-primary: #16A34A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #262626;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 12px 84px 12px;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+    }
+
+    /* 16:9 프레젠테이션 무대 */
+    .deck-container {
+      width: 100%;
+      max-width: 1240px;
+      aspect-ratio: 16 / 9;
+      min-height: 620px;
+      background-color: var(--bg-cream);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 4px solid #FDE68A;
+    }
+
+    /* 상단 진행률 바 */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #F3E8D2;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, #FF7E8A, #E53935);
+      transition: width 0.3s ease;
+    }
+
+    /* 개별 슬라이드 */
+    .slide {
+      display: none;
+      flex: 1;
+      padding: 24px 36px 22px 36px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 슬라이드 헤더 */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* 분홍 리본 소제목 태그 */
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, #FF7E8A, #F472B6);
+      color: #ffffff;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.55rem;
+      padding: 8px 42px 8px 22px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 50%, 100% 100%, 0 100%);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28);
+      letter-spacing: 0.4px;
+    }
+
+    .page-chip {
+      background: #ffffff;
+      border: 2px solid #E5E7EB;
+      color: #4B5563;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* 버튼 공통 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-setting {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .btn-setting:hover {
+      background: #FDE68A;
+    }
+
+    /* 포스트잇 생생 생활 정보 박스 */
+    .postit-box {
+      background-color: var(--postit-yellow);
+      border: 2.5px solid var(--postit-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 4px 5px 0 rgba(234, 179, 8, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .postit-badge {
+      display: inline-block;
+      background: #FACC15;
+      color: #1F2937;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 3px;
+    }
+
+    .num-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .num-circle.green {
+      background: var(--green-primary);
+    }
+
+    .pill-callout {
+      display: inline-block;
+      background: #ffffff;
+      border: 3px solid var(--highlight-red);
+      color: #111827;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 5px 12px rgba(229, 57, 53, 0.2);
+      white-space: nowrap;
+    }
+
+    .dotted-line {
+      width: 0;
+      height: 12px;
+      border-left: 3.5px dotted var(--highlight-red);
+    }
+
+    .red-focus-box {
+      border: 3.5px solid var(--highlight-red) !important;
+      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25) !important;
+      z-index: 10;
+    }
+
+    .red-badge {
+      position: absolute;
+      top: -11px;
+      left: -11px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= SLIDE 1: 표지 + QR + 현황판 ================= */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.75fr 1.05fr;
+      gap: 20px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .round-badge {
+      display: inline-block;
+      background: var(--mint-soft);
+      color: #065F46;
+      border: 2px solid var(--mint-border);
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .cover-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 2.7rem;
+      line-height: 1.22;
+      color: #111827;
+    }
+
+    .cover-title span {
+      color: var(--highlight-red);
+    }
+
+    .cover-sub {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .goal-card {
+      border-radius: 18px;
+      padding: 15px 18px;
+      border: 2.5px solid transparent;
+    }
+
+    .goal-card.apricot {
+      background: var(--apricot-soft);
+      border-color: var(--apricot-border);
+    }
+
+    .goal-card.mint {
+      background: var(--mint-soft);
+      border-color: var(--mint-border);
+    }
+
+    .goal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .goal-head h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.38rem;
+      color: #111827;
+    }
+
+    .goal-card p {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #374151;
+      padding-left: 40px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(255, 126, 138, 0.16);
+    }
+
+    .qr-chip {
+      background: #FFE4E6;
+      color: #BE123C;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box {
+      width: 196px;
+      height: 196px;
+      border: 2px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 8px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .qr-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .qr-help {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4B5563;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .qr-help strong {
+      color: var(--highlight-red);
+    }
+
+    .board-card {
+      background: #ffffff;
+      border: 3px solid #22C55E;
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(34, 197, 94, 0.12);
+      min-height: 0;
+    }
+
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .board-title {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.45rem;
+      color: #111827;
+    }
+
+    .count-badge {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .board-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .mini-btn {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+
+    .mini-btn:hover { background: #F3F4F6; }
+    .mini-btn.green { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .mini-btn.amber { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .mini-btn.blue { background: #EFF6FF; border-color: #93C5FD; color: #1D4ED8; }
+
+    .board-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .attendee-list {
+      flex: 1;
+      background: var(--bg-cream);
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 10px;
+      overflow-y: auto;
+      min-height: 120px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .name-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .name-chip .chip-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+    }
+
+    .question-box {
+      margin-top: 10px;
+      background: var(--postit-yellow);
+      border: 2px solid #FDE047;
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .question-box-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #854D0E;
+      margin-bottom: 3px;
+    }
+
+    .question-box-text {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #1F2937;
+      line-height: 1.35;
+    }
+
+    /* ================= 2단 실습 공통 ================= */
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 26px;
+      flex: 1;
+      min-height: 0;
+      align-items: center;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .lead-text {
+      font-size: 1.26rem;
+      font-weight: 800;
+      line-height: 1.4;
+      color: #111827;
+    }
+
+    .lead-text .accent {
+      color: var(--highlight-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .step-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 2.5px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .step-btn.active {
+      border-color: var(--highlight-red);
+      background: #FFF1F2;
+      box-shadow: 0 4px 12px rgba(229, 57, 53, 0.14);
+    }
+
+    .step-btn-title {
+      display: block;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #111827;
+    }
+
+    .step-btn-desc {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #4B5563;
+    }
+
+    .btn-next-focus {
+      width: 100%;
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 11px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #B71C1C;
+    }
+
+    .btn-next-focus:hover {
+      background: #C62828;
+    }
+
+    /* 스마트폰 목업 공통 */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .phone-frame {
+      width: 344px;
+      height: 495px;
+      background: #18181B;
+      border-radius: 38px;
+      padding: 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      border-radius: 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .phone-toast {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.94);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 40;
+    }
+
+    .phone-toast.show {
+      opacity: 1;
+    }
+
+    /* ================= SLIDE 2: Play 스토어 앱 설치 & 홈 화면 삭제 ================= */
+    .ps-screen {
+      background: #F8FAFC;
+      padding: 11px;
+      justify-content: space-between;
+    }
+
+    .ps-search-bar {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #1F2937;
+    }
+
+    .ps-app-card {
+      background: #ffffff;
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ps-install-btn {
+      position: relative;
+      background: #01875F;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2.5px solid transparent;
+    }
+
+    .ps-install-btn.installed {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .ps-home-box {
+      background: linear-gradient(180deg, #DBEAFE 0%, #EFF6FF 100%);
+      border: 2px solid #93C5FD;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ps-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ps-app-tile {
+      position: relative;
+      background: #ffffff;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #1F2937;
+    }
+
+    .ps-del-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .ps-del-btn {
+      position: relative;
+      padding: 7px 6px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      border: 2.5px solid #CBD5E1;
+      background: #ffffff;
+      color: #1F2937;
+    }
+
+    /* ================= SLIDE 3: 시계(약 먹는 시간) 알람 설정 ================= */
+    .alarm-screen {
+      background: #111827;
+      color: #ffffff;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .alarm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .alarm-add-btn {
+      background: #F59E0B;
+      color: #111827;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .alarm-editor {
+      background: #1F2937;
+      border: 2px solid #374151;
+      border-radius: 18px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alarm-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0F172A;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .alarm-day-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day-pill {
+      padding: 5px 0;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: #374151;
+      color: #D1D5DB;
+    }
+
+    .day-pill.on {
+      background: #F59E0B;
+      color: #111827;
+    }
+
+    .alarm-label-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .alarm-tag-btn {
+      background: #374151;
+      color: #F9FAFB;
+      border: 2px solid #4B5563;
+      border-radius: 10px;
+      padding: 6px 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .alarm-tag-btn.active {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #F59E0B;
+    }
+
+    .alarm-save-btn {
+      width: 100%;
+      background: #22C55E;
+      color: #052E16;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .alarm-saved-card {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 2.5px solid #34D399;
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ================= SLIDE 4: 가입 시 [선택] 약관 체크 빼기 ================= */
+    .terms-screen {
+      background: #F8FAFC;
+      padding: 12px;
+      justify-content: space-between;
+    }
+
+    .terms-card {
+      background: #ffffff;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .term-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #1F2937;
+      text-align: left;
+    }
+
+    .term-row.checked-req {
+      background: #EFF6FF;
+      border-color: #60A5FA;
+      color: #1E3A8A;
+    }
+
+    .term-row.checked-opt {
+      background: #FEF2F2;
+      border-color: #F87171;
+      color: #991B1B;
+    }
+
+    .term-row.unchecked-opt {
+      background: #ECFDF5;
+      border-color: #34D399;
+      color: #065F46;
+    }
+
+    .terms-submit-btn {
+      width: 100%;
+      background: var(--blue-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .quiz-q-badge {
+      display: inline-block;
+      background: #FFEDD5;
+      color: #C2410C;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-question {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.35;
+      color: #111827;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt-btn {
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #1F2937;
+    }
+
+    .quiz-opt-btn:hover {
+      background: #FFF1F2;
+      border-color: var(--ribbon-pink);
+    }
+
+    .quiz-feedback {
+      min-height: 50px;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .quiz-feedback.correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+    }
+
+    .quiz-feedback.wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+    }
+
+    .mission-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #FFE4E6, #FEF3C7);
+      border: 3px solid var(--ribbon-pink);
+      border-radius: 20px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-family: 'Jua', sans-serif;
+      font-size: 1.36rem;
+      color: #111827;
+      text-align: center;
+    }
+
+    /* ================= SLIDE 6: A4 요약지 ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .summary-card {
+      background: #ffffff;
+      border: 3px solid #1F2937;
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-pill {
+      background: var(--highlight-red);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .summary-pill.green { background: var(--green-primary); }
+    .summary-pill.blue { background: var(--blue-primary); }
+    .summary-pill.pink { background: #DB2777; }
+
+    .summary-head h2 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.4rem;
+      color: #111827;
+    }
+
+    .summary-body {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.03rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #111827;
+      flex: 1;
+    }
+
+    .summary-body.apricot { background: var(--apricot-soft); }
+    .summary-body.mint { background: var(--mint-soft); }
+    .summary-body.sky { background: #EFF6FF; }
+    .summary-body.rose { background: #FFF1F2; }
+
+    .btn-print {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #15803D;
+    }
+
+    /* ================= 하단 고정 컨트롤 바 ================= */
+    .control-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 1240px;
+      background: rgba(24, 24, 27, 0.95);
+      border: 1.5px solid #3F3F46;
+      border-radius: 18px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: #3F3F46;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 10px 22px;
+      border-radius: 12px;
+    }
+
+    .nav-btn:hover { background: #52525B; }
+    .nav-btn.primary { background: var(--ribbon-pink); }
+    .nav-btn.primary:hover { background: var(--ribbon-pink-dark); }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #3F3F46;
+      color: #D4D4D8;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .dot-btn.active {
+      background: #FACC15;
+      color: #18181B;
+    }
+
+    .slide-counter {
+      color: #F4F4F5;
+      font-weight: 900;
+      font-size: 1rem;
+      margin-left: 8px;
+    }
+
+    /* ================= 설정 모달 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #ffffff;
+      border: 4px solid var(--ribbon-pink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Jua', sans-serif;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    .field-group label {
+      display: block;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .field-group input:focus { border-color: var(--ribbon-pink); }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 10px;
+    }
+
+    .modal-save-btn {
+      background: var(--green-primary);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+    }
+
+    /* ================= 반응형 ================= */
+    @media (max-width: 960px) {
+      .deck-container {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 108px);
+      }
+      .slide { padding: 20px 18px; }
+      .cover-grid,
+      .two-col,
+      .quiz-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-title { font-size: 2.1rem; }
+      .ribbon-tag { font-size: 1.25rem; }
+      .dot-btn { display: none; }
+    }
+
+    /* ================= A4 요약지 인쇄 전용 ================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .deck-container {
+        max-width: none !important;
+        aspect-ratio: auto !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+      }
+      .progress-track,
+      .control-bar,
+      .modal-backdrop,
+      .no-print {
+        display: none !important;
+      }
+      .slide { display: none !important; }
+      #slide-6 {
+        display: flex !important;
+        padding: 12mm 12mm !important;
+        animation: none !important;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .summary-card {
+        border: 3px solid #000000 !important;
+        page-break-inside: avoid;
+      }
+      .summary-body {
+        background: #ffffff !important;
+        border: 1.5px solid #9CA3AF !important;
+        font-size: 1.15rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck-container" aria-label="어르신 스마트폰 교육 5회차 슬라이드">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+
+    <!-- ================= SLIDE 1: 표지 + QR 출석부 & 실시간 출석 현황판 ================= -->
+    <section id="slide-1" class="slide active">
+      <div class="slide-header">
+        <span class="round-badge">5회차 로테이션 교실 · 스마트폰 할만하군</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-setting" onclick="openSettingsModal()">⚙️ 출석·연동 설정</button>
+          <span class="page-chip">1 / 6</span>
+        </div>
+      </div>
+
+      <div class="cover-grid">
+        <div class="cover-left">
+          <div>
+            <div class="ribbon-tag" style="margin-bottom:12px;">5회차 · 생활 필수 앱 &amp; 알람</div>
+            <h1 class="cover-title">
+              생활 필수 앱 &amp;<br />
+              <span>약 먹는 시간 알람</span>
+            </h1>
+            <p class="cover-sub">안전하게 앱 설치·삭제하고, 회원가입 광고 스팸까지 원천 차단!</p>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="goal-card apricot">
+              <div class="goal-head">
+                <span class="num-circle">1</span>
+                <h3>Play 스토어 앱 설치 &amp; 홈 화면 삭제</h3>
+              </div>
+              <p>공식 스토어에서 안전한 앱 설치 · 불필요한 앱 정리하기</p>
+            </div>
+
+            <div class="goal-card mint">
+              <div class="goal-head">
+                <span class="num-circle green">2</span>
+                <h3>약 먹는 시간 알람 &amp; [선택] 약관 빼기</h3>
+              </div>
+              <p>시계 앱으로 매일 복약 알람 · 가입 시 광고 동의 체크 해제</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <span class="qr-chip">📱 5회차 QR 출석</span>
+          <div class="qr-img-box">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fhubert0623.github.io%2FsmartphoneEdu%2F%3Fround%3D5%ED%9A%8C%EC%B0%A8"
+              alt="5회차 출석 체크 QR 코드"
+              onerror="this.alt='QR 이미지를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'"
+            />
+          </div>
+          <div class="pill-callout">카메라로 비춰 출석해 주세요!</div>
+          <p class="qr-help">
+            잘 안 되시면<br />
+            <strong>선생님께 말씀해 주세요!</strong>
+          </p>
+        </div>
+
+        <div class="board-card">
+          <div>
+            <div class="board-top">
+              <span class="board-title">🙋 오늘 출석 현황</span>
+              <span id="attendance-count" class="count-badge">0명</span>
+            </div>
+
+            <div class="board-controls">
+              <button type="button" class="mini-btn green" onclick="fetchAttendance(true)">🔄 새로고침</button>
+              <button type="button" id="auto-refresh-btn" class="mini-btn amber" onclick="toggleAutoRefresh()">⏱️ 자동갱신 ON (15초)</button>
+              <button type="button" class="mini-btn blue" onclick="showSampleAttendance()">👀 샘플 보기</button>
+            </div>
+
+            <div id="board-meta" class="board-meta">GAS 주소 미설정 · 샘플로 미리 볼 수 있어요</div>
+          </div>
+
+          <div id="attendee-list" class="attendee-list">
+            <div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">
+              출석 명단을 기다리는 중입니다.
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-box-label">💬 오늘 궁금한 점 요약</div>
+            <div id="question-summary" class="question-box-text">아직 등록된 질문이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 2: 실습 1 - Play 스토어 앱 설치 & 홈 화면 삭제 ================= -->
+    <section id="slide-2" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 1 · Play 스토어 앱 설치 &amp; 홈 화면 삭제</div>
+        <span class="page-chip">2 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            새 앱은 꼭 <span class="accent">Play 스토어</span>에서 설치하고,<br />
+            안 쓰는 앱은 길게 눌러 깔끔하게 지워보세요!
+          </p>
+
+          <div class="step-btn-list">
+            <button type="button" class="step-btn active" id="psbtn-1" onclick="highlightStore(1)">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">Play 스토어(▶) 검색창에 앱 이름 입력</span>
+                <span class="step-btn-desc">예: 만보기, 날씨, 버스정보, 정부24 등 필요한 앱 검색</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="psbtn-2" onclick="highlightStore(2)">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">초록색 [설치] 버튼 누르기</span>
+                <span class="step-btn-desc">동그라미가 100% 돌면 [열기] 버튼으로 바뀝니다</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="psbtn-3" onclick="highlightStore(3)">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">홈 화면 앱 아이콘 2초 꾹~ 길게 누르기</span>
+                <span class="step-btn-desc">지우고 싶은 앱 위에 작은 메뉴 창이 뜹니다</span>
+              </span>
+            </button>
+
+            <button type="button" class="step-btn" id="psbtn-4" onclick="highlightStore(4)">
+              <span class="num-circle">4</span>
+              <span>
+                <span class="step-btn-title">[홈 화면에서 삭제] vs [설치 삭제] 선택</span>
+                <span class="step-btn-desc">'홈 화면에서 삭제'는 아이콘만 정리, '설치 삭제'는 완전히 지우기!</span>
+              </span>
+            </button>
+          </div>
+
+          <button type="button" class="btn-next-focus" onclick="nextStoreHighlight()">👉 다음 버튼 강조하기</button>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💡</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                <strong>[홈 화면에서 삭제]</strong>를 눌러도 앱이 사라진 게 아니라 <strong>전체 앱 화면(위로 쓸어올리기)</strong>에 그대로 남아 있으니 안심하세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 Play 스토어 & 홈 화면 목업 -->
+        <div class="phone-wrap">
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <span id="ps-callout" class="pill-callout">① 위쪽 검색창을 눌러 앱 찾기!</span>
+            <div class="dotted-line"></div>
+          </div>
+
+          <div class="phone-frame">
+            <div class="phone-screen ps-screen">
+              <div id="ps-el-1" class="ps-search-bar red-focus-box" onclick="cycleStoreApp()">
+                <span id="ps-badge-1" class="red-badge">1</span>
+                <span id="ps-search-text">▶ Play 스토어 · 🔍 캐시워크 만보기</span>
+                <span style="font-size:0.74rem; color:#2563EB;">바꾸기</span>
+              </div>
+
+              <div class="ps-app-card">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <span id="ps-app-emoji" style="font-size:2.1rem;">👟</span>
+                  <div>
+                    <div id="ps-app-name" style="font-weight:900; font-size:0.95rem; color:#111827;">매일 만보기 건강걷기</div>
+                    <div style="font-size:0.74rem; font-weight:700; color:#64748B;">★ 4.8 · 공식 검증 앱 (무료)</div>
+                  </div>
+                </div>
+                <button type="button" id="ps-el-2" class="ps-install-btn" onclick="installStoreApp()">
+                  <span id="ps-badge-2" class="red-badge hidden">2</span>
+                  설치
+                </button>
+              </div>
+
+              <div class="ps-home-box">
+                <div style="font-size:0.78rem; font-weight:900; color:#1E40AF;">📱 내 스마트폰 홈 화면 (앱을 눌러 선택)</div>
+                <div id="ps-home-grid" class="ps-icon-grid"></div>
+
+                <div id="ps-el-4" class="ps-del-bar" style="position:relative; border-radius:12px; padding:2px;">
+                  <span id="ps-badge-4" class="red-badge hidden">4</span>
+                  <button type="button" class="ps-del-btn" onclick="removeHomeIconOnly()">🧹 홈 화면에서 삭제</button>
+                  <button type="button" class="ps-del-btn" style="background:#FFF1F2; border-color:#FDA4AF; color:#BE123C;" onclick="uninstallSelectedApp()">🗑️ 설치 삭제(완전)</button>
+                </div>
+              </div>
+
+              <div id="ps-toast" class="phone-toast">앱이 설치되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 3: 실습 2 - 시계(약 먹는 시간) 알람 설정 ================= -->
+    <section id="slide-3" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">실습 2 · 시계(약 먹는 시간) 알람 설정</div>
+        <span class="page-chip">3 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            매일 깜빡하기 쉬운 <span class="accent">혈압약·비타민 시간</span>,<br />
+            시계 앱 알람에 이름을 적어두면 제때 알려줍니다!
+          </p>
+
+          <div class="step-btn-list">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">[시계] 앱 열기 → 오른쪽 위 [+] 누르기</span>
+                <span class="step-btn-desc">새로운 알람을 추가하는 화면으로 들어갑니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">오전·오후와 시·분 맞추고 요일(월~일) 선택</span>
+                <span class="step-btn-desc">매일 먹는 약이라면 월·화·수·목·금·토·일을 전부 터치!</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">[알람 이름]에 "아침 식후 혈압약" 적고 [저장]</span>
+                <span class="step-btn-desc">알람이 울릴 때 화면에 글씨가 크게 떠서 헷갈리지 않아요</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">💊</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                오른쪽 시계 화면에서 <strong>시간·요일·약 이름</strong>을 직접 눌러 바꾸고 초록색 <strong>[알람 저장하기]</strong> 버튼을 눌러보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 시계 알람 설정 목업 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen alarm-screen">
+              <div class="alarm-top">
+                <span style="font-weight:900; font-size:1.05rem;">⏰ 시계 · 알람 추가</span>
+                <button type="button" class="alarm-add-btn" onclick="cycleAlarmPreset()">+ 약 시간 바꾸기</button>
+              </div>
+
+              <div class="alarm-editor">
+                <div class="alarm-time-row">
+                  <span id="alarm-ampm" style="font-weight:900; color:#FBBF24; font-size:0.95rem;">오전</span>
+                  <span id="alarm-time-text" style="font-family:'Jua',sans-serif; font-size:2rem; letter-spacing:1px;">08 : 30</span>
+                  <button type="button" class="mini-btn amber" style="padding:5px 9px;" onclick="cycleAlarmPreset()">🕒 시간 변경</button>
+                </div>
+
+                <div>
+                  <div style="font-size:0.75rem; font-weight:800; color:#9CA3AF; margin-bottom:5px;">반복 요일 (눌러서 켜고 끄기)</div>
+                  <div id="alarm-days" class="alarm-day-row"></div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.75rem; font-weight:800; color:#9CA3AF; margin-bottom:5px;">알람 이름 (무슨 알람인지 표시)</div>
+                  <div class="alarm-label-row">
+                    <button type="button" id="atag-0" class="alarm-tag-btn active" onclick="selectAlarmLabel(0)">💊 아침 혈압약</button>
+                    <button type="button" id="atag-1" class="alarm-tag-btn" onclick="selectAlarmLabel(1)">🥗 점심 식후 약</button>
+                    <button type="button" id="atag-2" class="alarm-tag-btn" onclick="selectAlarmLabel(2)">🌙 저녁 비타민</button>
+                    <button type="button" id="atag-3" class="alarm-tag-btn" onclick="selectAlarmLabel(3)">🚶‍♂️ 산책 운동</button>
+                  </div>
+                </div>
+
+                <button type="button" class="alarm-save-btn" onclick="saveAlarmMock()">✅ 알람 저장하기</button>
+              </div>
+
+              <div id="alarm-saved-card" class="alarm-saved-card">
+                <div>
+                  <div id="saved-alarm-title" style="font-weight:900; font-size:0.92rem;">💊 오전 08:30 · 아침 혈압약</div>
+                  <div id="saved-alarm-days" style="font-size:0.76rem; font-weight:800;">매일 (월·화·수·목·금·토·일) 울림</div>
+                </div>
+                <span style="background:#16A34A; color:#ffffff; font-size:0.75rem; font-weight:900; padding:4px 9px; border-radius:999px;">ON</span>
+              </div>
+
+              <div id="alarm-toast" class="phone-toast">알람이 저장되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 4: 생활정보 - 가입 시 [선택] 약관 체크 빼기 ================= -->
+    <section id="slide-4" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">생활정보 · 가입 시 [선택] 약관 체크 빼기</div>
+        <span class="page-chip">4 / 6</span>
+      </div>
+
+      <div class="two-col">
+        <div class="left-panel">
+          <p class="lead-text">
+            새 앱이나 멤버십에 회원가입할 때<br />
+            <span class="accent">[전체 동의]를 그대로 누르면</span> 광고 문자가 쏟아집니다!
+          </p>
+
+          <div class="step-btn-list">
+            <div class="step-btn active">
+              <span class="num-circle">1</span>
+              <span>
+                <span class="step-btn-title">맨 위 [약관 전체 동의] 한 번에 누르지 않기!</span>
+                <span class="step-btn-desc">전체 동의를 누르면 광고·마케팅 동의까지 한꺼번에 체크됩니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">2</span>
+              <span>
+                <span class="step-btn-title">[필수] 글자만 체크하고, [선택]은 체크 빼기!</span>
+                <span class="step-btn-desc">[선택] 항목은 안 눌러도 회원가입이 100% 정상 진행됩니다</span>
+              </span>
+            </div>
+
+            <div class="step-btn">
+              <span class="num-circle">3</span>
+              <span>
+                <span class="step-btn-title">'마케팅·이벤트 알림 수신 동의' 꼭 해제하기</span>
+                <span class="step-btn-desc">광고 전화와 스팸 문자를 미리 막아주는 가장 좋은 습관!</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="postit-box">
+            <div style="font-size:2rem; flex-shrink:0;">✂️</div>
+            <div>
+              <span class="postit-badge">생생 생활 정보</span>
+              <p style="font-size:0.93rem; font-weight:800; color:#1F2937; line-height:1.4;">
+                오른쪽 가입 화면에서 빨간색 <strong>[선택] 항목 2개를 눌러 체크를 해제</strong>한 뒤 아래 <strong>[다음으로 가입하기]</strong>를 눌러보세요!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 가상 회원가입 약관 화면 -->
+        <div class="phone-wrap">
+          <div class="phone-frame">
+            <div class="phone-screen terms-screen">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:8px; border-bottom:2px solid #E2E8F0;">
+                  <span style="font-weight:900; font-size:0.98rem; color:#111827;">📝 앱 회원가입 약관 동의</span>
+                  <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.74rem;" onclick="resetTermsDemo()">전체체크 상태</button>
+                </div>
+
+                <div style="font-size:0.8rem; font-weight:900; color:#B91C1C; margin:8px 0 6px 0;">
+                  👇 [선택] 글자가 적힌 항목을 눌러 체크(✓)를 빼세요!
+                </div>
+
+                <div class="terms-card">
+                  <button type="button" class="term-row checked-req" onclick="showPhoneToast('terms-toast', 'ℹ️ [필수] 약관은 가입을 위해 꼭 필요합니다!')">
+                    <span>☑️ <strong>[필수]</strong> 서비스 이용약관 동의</span>
+                    <span style="font-size:0.74rem;">필수 유지</span>
+                  </button>
+
+                  <button type="button" class="term-row checked-req" onclick="showPhoneToast('terms-toast', 'ℹ️ [필수] 개인정보 수집은 가입에 필요합니다!')">
+                    <span>☑️ <strong>[필수]</strong> 개인정보 수집·이용 동의</span>
+                    <span style="font-size:0.74rem;">필수 유지</span>
+                  </button>
+
+                  <button type="button" id="opt-term-0" class="term-row checked-opt" onclick="toggleOptionalTerm(0)">
+                    <span>☑️ <strong>[선택]</strong> 광고성 정보(문자·카톡) 수신</span>
+                    <span id="opt-badge-0" style="font-size:0.74rem;">눌러서 해제</span>
+                  </button>
+
+                  <button type="button" id="opt-term-1" class="term-row checked-opt" onclick="toggleOptionalTerm(1)">
+                    <span>☑️ <strong>[선택]</strong> 제3자 마케팅·이벤트 제공</span>
+                    <span id="opt-badge-1" style="font-size:0.74rem;">눌러서 해제</span>
+                  </button>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                <div id="terms-feedback-box" style="background:#FEF2F2; border:2px solid #FCA5A5; border-radius:12px; padding:8px 10px; font-size:0.8rem; font-weight:900; color:#991B1B; text-align:center;">
+                  ⚠️ 지금 가입하면 광고 문자·전화가 올 수 있어요!
+                </div>
+                <button type="button" class="terms-submit-btn" onclick="submitTermsDemo()">다음으로 가입하기 ➤</button>
+              </div>
+
+              <div id="terms-toast" class="phone-toast">약관 설정이 변경되었습니다!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 5: 깜짝 퀴즈 & 오늘의 미션 ================= -->
+    <section id="slide-5" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">깜짝 퀴즈 &amp; 오늘의 미션</div>
+        <span class="page-chip">5 / 6</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 1 · 앱 삭제 구분하기</span>
+            <h2 class="quiz-question">앱 아이콘을 길게 눌러 [홈 화면에서 삭제]를 선택하면 스마트폰 속 앱은 어떻게 될까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, true)">① 홈 화면 아이콘만 정리되고, 전체 앱 목록에는 남아 있다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">② 스마트폰이 고장 나서 전원이 꺼진다</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(1, false)">③ 카카오톡 친구 목록이 전부 지워진다</button>
+          </div>
+
+          <div id="quiz-fb-1" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+
+        <div class="quiz-card">
+          <div>
+            <span class="quiz-q-badge">문제 2 · 회원가입 광고 예방</span>
+            <h2 class="quiz-question">회원가입을 할 때 광고 문자와 스팸 전화를 피하려면 어떤 항목의 체크(✓)를 꼭 빼야 할까요?</h2>
+          </div>
+
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, true)">① [선택] 광고·마케팅 수신 동의 항목</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">② [필수] 서비스 이용약관 항목</button>
+            <button type="button" class="quiz-opt-btn" onclick="checkQuiz(2, false)">③ 휴대폰 번호 입력 칸</button>
+          </div>
+
+          <div id="quiz-fb-2" class="quiz-feedback">알맞은 보기를 눌러보세요!</div>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <span>🎯</span>
+        <span>오늘의 깜짝 미션: 시계 앱에서 내가 매일 챙겨 먹는 '약 먹는 시간 알람' 1개 직접 맞춰보기!</span>
+      </div>
+    </section>
+
+    <!-- ================= SLIDE 6: 오늘의 핵심 요약 (A4 인쇄 전용) ================= -->
+    <section id="slide-6" class="slide">
+      <div class="slide-header">
+        <div class="ribbon-tag">5회차 · 오늘의 핵심 요약</div>
+        <div class="no-print" style="display:flex; align-items:center; gap:10px;">
+          <button type="button" class="btn-print" onclick="window.print()">🖨️ A4 요약지 인쇄하기</button>
+          <span class="page-chip">6 / 6</span>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill">핵심 1</span>
+            <h2>Play 스토어에서 안전하게 앱 설치하기</h2>
+          </div>
+          <div class="summary-body apricot">
+            ① 바탕화면에서 세모 모양 <strong>[Play 스토어]</strong> 앱 열기<br />
+            ② 맨 위 검색창에 필요한 앱 이름(예: 만보기, 날씨) 입력 후 검색<br />
+            ③ 초록색 <strong>[설치]</strong>를 누르고 완료되면 <strong>[열기]</strong>로 실행
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill green">핵심 2</span>
+            <h2>홈 화면 아이콘 정리 &amp; 앱 완전 삭제</h2>
+          </div>
+          <div class="summary-body mint">
+            ① 정리할 앱 아이콘을 손가락으로 <strong>2초 꾹~ 길게 누르기</strong><br />
+            ② <strong>[홈 화면에서 삭제]</strong>: 바탕화면 아이콘만 정리 (앱은 남아 있음)<br />
+            ③ <strong>[설치 삭제]</strong>: 스마트폰에서 앱을 완전히 지워 용량 확보
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill blue">핵심 3</span>
+            <h2>시계 앱으로 약 먹는 시간 알람 설정</h2>
+          </div>
+          <div class="summary-body sky">
+            ① <strong>[시계]</strong> 앱 실행 → 오른쪽 위 <strong>[+]</strong> 버튼 누르기<br />
+            ② 약 먹을 <strong>오전·오후 시간</strong> 맞추고 <strong>요일(월~일)</strong> 전부 선택<br />
+            ③ <strong>[알람 이름]</strong>에 '아침 혈압약'처럼 적어두고 <strong>[저장]</strong> 누르기
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-head">
+            <span class="summary-pill pink">핵심 4</span>
+            <h2>회원가입 시 [선택] 약관 체크 빼기</h2>
+          </div>
+          <div class="summary-body rose">
+            ① 맨 위 <strong>[약관 전체 동의]</strong>는 한꺼번에 누르지 않기<br />
+            ② <strong>[필수]</strong> 항목만 체크하고 <strong>[선택]</strong> 항목은 체크(✓) 해제하기<br />
+            ③ 마케팅·광고 수신 동의를 빼야 스팸 문자와 광고 전화를 막을 수 있음
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 컨트롤 바 -->
+  <nav class="control-bar no-print" aria-label="슬라이드 이동">
+    <button type="button" class="nav-btn" onclick="prevSlide()">← 이전</button>
+
+    <div class="slide-dots">
+      <button type="button" class="dot-btn active" onclick="showSlide(1)">1</button>
+      <button type="button" class="dot-btn" onclick="showSlide(2)">2</button>
+      <button type="button" class="dot-btn" onclick="showSlide(3)">3</button>
+      <button type="button" class="dot-btn" onclick="showSlide(4)">4</button>
+      <button type="button" class="dot-btn" onclick="showSlide(5)">5</button>
+      <button type="button" class="dot-btn" onclick="showSlide(6)">6</button>
+      <span id="slide-counter" class="slide-counter">1 / 6</span>
+    </div>
+
+    <button type="button" class="nav-btn primary" onclick="nextSlide()">다음 →</button>
+  </nav>
+
+  <!-- 출석·연동 설정 모달 -->
+  <div id="settings-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">⚙️ 5회차 출석 QR &amp; 실시간 현황판 설정</h3>
+        <button type="button" class="mini-btn" onclick="closeSettingsModal()">닫기 ✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="input-qr-url">5회차 출석 페이지 주소 (QR 코드 URL)</label>
+        <input id="input-qr-url" type="text" placeholder="https://hubert0623.github.io/smartphoneEdu/?round=5회차" />
+      </div>
+
+      <div class="field-group">
+        <label for="input-gas-url">구글 Apps Script(GAS) 웹앱 주소 (전 회차 공용 저장)</label>
+        <input id="input-gas-url" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="resetSettings()">기본값 복원</button>
+        <button type="button" class="modal-save-btn" onclick="saveSettings()">저장 및 바로 적용</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. 전역 상태 & localStorage ================= */
+    var currentSlide = 1;
+    var totalSlides = 6;
+    var DEFAULT_QR_URL = 'https://hubert0623.github.io/smartphoneEdu/?round=5회차';
+    var KEY_QR = 'smartphoneEdu_qrUrl_5';
+    var KEY_GAS = 'smartphoneEdu_gasUrl';
+
+    var autoRefreshOn = true;
+    var autoRefreshTimer = null;
+
+    function safeGetStorage(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v !== null && v !== '' ? v : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // 스토리지 제한 환경 무시
+      }
+    }
+
+    /* ================= 2. 슬라이드 전환 & 키보드 ================= */
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > totalSlides) n = totalSlides;
+      currentSlide = n;
+
+      var slides = document.querySelectorAll('.slide');
+      for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
+      }
+      var target = document.getElementById('slide-' + currentSlide);
+      if (target) target.classList.add('active');
+
+      var dots = document.querySelectorAll('.dot-btn');
+      for (var j = 0; j < dots.length; j++) {
+        if (j + 1 === currentSlide) dots[j].classList.add('active');
+        else dots[j].classList.remove('active');
+      }
+
+      var counter = document.getElementById('slide-counter');
+      if (counter) counter.textContent = currentSlide + ' / ' + totalSlides;
+
+      var fill = document.getElementById('progress-fill');
+      if (fill) fill.style.width = ((currentSlide / totalSlides) * 100) + '%';
+    }
+
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('settings-modal');
+      if (modal && modal.classList.contains('open')) return;
+      var tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    /* ================= 3. 표지 QR & GAS 실시간 현황판 ================= */
+    function updateQrImage() {
+      var qrImg = document.getElementById('qr-image');
+      if (!qrImg) return;
+      var url = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=' + encodeURIComponent(url);
+    }
+
+    function openSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = safeGetStorage(KEY_QR, DEFAULT_QR_URL);
+      if (gasInput) gasInput.value = safeGetStorage(KEY_GAS, '');
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeSettingsModal() {
+      var modal = document.getElementById('settings-modal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function resetSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      if (qrInput) qrInput.value = DEFAULT_QR_URL;
+      if (gasInput) gasInput.value = '';
+    }
+
+    function saveSettings() {
+      var qrInput = document.getElementById('input-qr-url');
+      var gasInput = document.getElementById('input-gas-url');
+      var qrVal = (qrInput ? qrInput.value : '').trim() || DEFAULT_QR_URL;
+      var gasVal = (gasInput ? gasInput.value : '').trim();
+
+      safeSetStorage(KEY_QR, qrVal);
+      safeSetStorage(KEY_GAS, gasVal);
+
+      updateQrImage();
+      closeSettingsModal();
+
+      if (gasVal) fetchAttendance(true);
+      else showSampleAttendance();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAttendance(data, isSample) {
+      var countEl = document.getElementById('attendance-count');
+      var listEl = document.getElementById('attendee-list');
+      var summaryEl = document.getElementById('question-summary');
+      var metaEl = document.getElementById('board-meta');
+
+      var attendees = Array.isArray(data.attendees) ? data.attendees : [];
+      var count = typeof data.count === 'number' ? data.count : attendees.length;
+
+      if (countEl) countEl.textContent = count + '명';
+      if (metaEl) {
+        var nowTime = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        metaEl.textContent = isSample
+          ? '샘플 데이터 시연 중 (' + (data.date || '오늘') + ')'
+          : (data.date || '오늘') + ' · 최근 갱신 ' + nowTime;
+      }
+
+      if (listEl) {
+        if (attendees.length === 0) {
+          listEl.innerHTML = '<div style="text-align:center; color:#6B7280; font-weight:700; padding:26px 8px; font-size:0.95rem;">아직 오늘 출석 기록이 없습니다.<br />QR을 찍어 출석해 보세요!</div>';
+        } else {
+          var chips = attendees.map(function (item) {
+            var timeHtml = item.time ? '<span class="chip-time">' + escapeHtml(item.time) + '</span>' : '';
+            return '<span class="name-chip">' + escapeHtml(item.name || '어르신') + timeHtml + '</span>';
+          }).join('');
+          listEl.innerHTML = '<div class="chip-wrap">' + chips + '</div>';
+        }
+      }
+
+      if (summaryEl) {
+        var counts = {};
+        for (var i = 0; i < attendees.length; i++) {
+          var q = String(attendees[i].question || '').trim();
+          if (q && q !== '없음' && q !== '딱히 없어요') {
+            counts[q] = (counts[q] || 0) + 1;
+          }
+        }
+        var keys = Object.keys(counts);
+        if (keys.length === 0) {
+          summaryEl.textContent = attendees.length > 0
+            ? '오늘 오신 어르신들 모두 앱 설치·알람 설정·약관 관리법을 익혀봐요!'
+            : '아직 등록된 질문이 없습니다.';
+        } else {
+          keys.sort(function (a, b) { return counts[b] - counts[a]; });
+          summaryEl.textContent = keys.map(function (k) {
+            return counts[k] > 1 ? k + '(' + counts[k] + ')' : k;
+          }).join(' · ');
+        }
+      }
+    }
+
+    function showSampleAttendance() {
+      var today = new Date().toISOString().slice(0, 10);
+      renderAttendance({
+        date: today,
+        count: 6,
+        attendees: [
+          { time: '09:49', name: '김영숙', question: '앱 설치' },
+          { time: '09:52', name: '박순자', question: '알람 설정' },
+          { time: '09:55', name: '이정호', question: '앱 설치' },
+          { time: '09:57', name: '최미자', question: '광고 문자' },
+          { time: '10:00', name: '정태식', question: '알람 설정' },
+          { time: '10:03', name: '한옥순', question: '없음' }
+        ]
+      }, true);
+    }
+
+    function fetchAttendance(showLoading) {
+      var gasUrl = safeGetStorage(KEY_GAS, '').trim();
+      var metaEl = document.getElementById('board-meta');
+      if (!gasUrl) {
+        showSampleAttendance();
+        return;
+      }
+      if (showLoading && metaEl) metaEl.textContent = '실시간 출석 명단 불러오는 중...';
+
+      var sep = gasUrl.indexOf('?') !== -1 ? '&' : '?';
+      fetch(gasUrl + sep + 'action=list&_t=' + Date.now())
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || data.ok === false) throw new Error('응답 오류');
+          renderAttendance(data, false);
+        })
+        .catch(function () {
+          if (metaEl) metaEl.textContent = 'GAS 연결 대기 중 (샘플 표시 중)';
+          showSampleAttendance();
+        });
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshOn = !autoRefreshOn;
+      var btn = document.getElementById('auto-refresh-btn');
+      if (btn) {
+        btn.textContent = autoRefreshOn ? '⏱️ 자동갱신 ON (15초)' : '⏸️ 자동갱신 OFF';
+        btn.className = autoRefreshOn ? 'mini-btn amber' : 'mini-btn';
+      }
+      startAutoRefresh();
+    }
+
+    function startAutoRefresh() {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+      if (autoRefreshOn) {
+        autoRefreshTimer = setInterval(function () {
+          if (currentSlide === 1 && safeGetStorage(KEY_GAS, '').trim()) {
+            fetchAttendance(false);
+          }
+        }, 15000);
+      }
+    }
+
+    function showPhoneToast(id, msg) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    }
+
+    /* ================= 4. SLIDE 2: Play 스토어 & 홈 화면 삭제 ================= */
+    var currentStoreStep = 1;
+    var storeCallouts = {
+      1: '① 위쪽 Play 스토어 검색창 눌러 앱 찾기!',
+      2: '② 초록색 [설치] 버튼을 눌러 내려받기!',
+      3: '③ 아래 홈 화면에서 정리할 앱 터치!',
+      4: '④ [홈 화면에서 삭제] 또는 [설치 삭제] 선택!'
+    };
+
+    var storeApps = [
+      { search: '▶ Play 스토어 · 🔍 만보기 건강걷기', emoji: '👟', name: '매일 만보기 건강걷기', short: '만보기' },
+      { search: '▶ Play 스토어 · 🔍 동네 날씨 미세먼지', emoji: '🌤️', name: '오늘의 동네 날씨', short: '동네날씨' },
+      { search: '▶ Play 스토어 · 🔍 전국 시내버스 도착', emoji: '🚌', name: '똑똑한 버스 도착알림', short: '버스알림' }
+    ];
+    var storeIdx = 0;
+    var homeApps = [
+      { emoji: '💛', name: '카카오톡' },
+      { emoji: '🗺️', name: '지도길찾기' },
+      { emoji: '🎮', name: '안쓰는게임' }
+    ];
+    var selectedHomeIdx = 2;
+
+    function highlightStore(step) {
+      currentStoreStep = step;
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('ps-el-' + i);
+        var badge = document.getElementById('ps-badge-' + i);
+        var btn = document.getElementById('psbtn-' + i);
+        if (el) el.classList.remove('red-focus-box');
+        if (badge) badge.classList.add('hidden');
+        if (btn) btn.classList.remove('active');
+      }
+      if (step === 3) {
+        renderHomeApps(true);
+      } else {
+        renderHomeApps(false);
+        var tEl = document.getElementById('ps-el-' + step);
+        var tBadge = document.getElementById('ps-badge-' + step);
+        if (tEl) tEl.classList.add('red-focus-box');
+        if (tBadge) tBadge.classList.remove('hidden');
+      }
+      var tBtn = document.getElementById('psbtn-' + step);
+      if (tBtn) tBtn.classList.add('active');
+
+      var callout = document.getElementById('ps-callout');
+      if (callout) callout.textContent = storeCallouts[step] || '';
+    }
+
+    function nextStoreHighlight() {
+      highlightStore(currentStoreStep >= 4 ? 1 : currentStoreStep + 1);
+    }
+
+    function cycleStoreApp() {
+      highlightStore(1);
+      storeIdx = (storeIdx + 1) % storeApps.length;
+      var item = storeApps[storeIdx];
+      var sTxt = document.getElementById('ps-search-text');
+      var aEmoji = document.getElementById('ps-app-emoji');
+      var aName = document.getElementById('ps-app-name');
+      var instBtn = document.getElementById('ps-el-2');
+
+      if (sTxt) sTxt.textContent = item.search;
+      if (aEmoji) aEmoji.textContent = item.emoji;
+      if (aName) aName.textContent = item.name;
+      if (instBtn) {
+        instBtn.classList.remove('installed');
+        instBtn.innerHTML = '<span id="ps-badge-2" class="red-badge hidden">2</span>설치';
+      }
+      showPhoneToast('ps-toast', '🔍 "' + item.name + '" 앱을 찾았습니다!');
+    }
+
+    function installStoreApp() {
+      highlightStore(2);
+      var item = storeApps[storeIdx];
+      var instBtn = document.getElementById('ps-el-2');
+      if (instBtn) {
+        instBtn.classList.add('installed');
+        instBtn.innerHTML = '<span id="ps-badge-2" class="red-badge">2</span>✓ 설치됨';
+      }
+      var exists = homeApps.some(function (a) { return a.name === item.short; });
+      if (!exists) {
+        if (homeApps.length >= 3) homeApps.pop();
+        homeApps.push({ emoji: item.emoji, name: item.short });
+        selectedHomeIdx = homeApps.length - 1;
+      }
+      renderHomeApps(false);
+      showPhoneToast('ps-toast', '✅ 홈 화면에 "' + item.short + '" 앱이 설치됐어요!');
+    }
+
+    function renderHomeApps(focusSelected) {
+      var grid = document.getElementById('ps-home-grid');
+      if (!grid) return;
+      if (homeApps.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; font-size:0.78rem; font-weight:800; color:#475569; padding:12px 0;">홈 화면 앱이 모두 정리되었습니다! 위에서 [설치]를 눌러보세요.</div>';
+        return;
+      }
+      grid.innerHTML = homeApps.map(function (app, idx) {
+        var isSel = idx === selectedHomeIdx;
+        var cls = 'ps-app-tile' + (isSel ? ' red-focus-box' : '');
+        var badge = (isSel && focusSelected) ? '<span class="red-badge">3</span>' : '';
+        return '<button type="button" class="' + cls + '" onclick="selectHomeApp(' + idx + ')">' +
+          badge +
+          '<span style="font-size:1.45rem;">' + app.emoji + '</span>' +
+          '<span>' + app.name + '</span>' +
+          '</button>';
+      }).join('');
+    }
+
+    function selectHomeApp(idx) {
+      selectedHomeIdx = idx;
+      highlightStore(3);
+      if (homeApps[idx]) {
+        showPhoneToast('ps-toast', '👆 "' + homeApps[idx].name + '" 선택됨! 아래 삭제 방식을 고르세요.');
+      }
+    }
+
+    function removeHomeIconOnly() {
+      highlightStore(4);
+      if (homeApps.length === 0) return;
+      var removed = homeApps.splice(selectedHomeIdx, 1)[0];
+      selectedHomeIdx = Math.max(0, homeApps.length - 1);
+      renderHomeApps(false);
+      showPhoneToast('ps-toast', '🧹 "' + removed.name + '" 홈 화면 아이콘만 정리됨 (앱은 유지)');
+    }
+
+    function uninstallSelectedApp() {
+      highlightStore(4);
+      if (homeApps.length === 0) return;
+      var removed = homeApps.splice(selectedHomeIdx, 1)[0];
+      selectedHomeIdx = Math.max(0, homeApps.length - 1);
+      renderHomeApps(false);
+      showPhoneToast('ps-toast', '🗑️ "' + removed.name + '" 앱이 스마트폰에서 완전히 삭제됐어요!');
+    }
+
+    /* ================= 5. SLIDE 3: 시계(약 먹는 시간) 알람 설정 ================= */
+    var alarmPresets = [
+      { ampm: '오전', time: '08 : 30', labelIdx: 0 },
+      { ampm: '오후', time: '01 : 00', labelIdx: 1 },
+      { ampm: '오후', time: '07 : 30', labelIdx: 2 },
+      { ampm: '오전', time: '10 : 00', labelIdx: 3 }
+    ];
+    var alarmPresetIdx = 0;
+    var alarmLabels = ['💊 아침 혈압약', '🥗 점심 식후 약', '🌙 저녁 비타민', '🚶‍♂️ 산책 운동'];
+    var selectedLabelIdx = 0;
+    var dayNames = ['월', '화', '수', '목', '금', '토', '일'];
+    var dayActive = [true, true, true, true, true, true, true];
+
+    function renderAlarmDays() {
+      var box = document.getElementById('alarm-days');
+      if (!box) return;
+      box.innerHTML = dayNames.map(function (d, i) {
+        return '<button type="button" class="day-pill' + (dayActive[i] ? ' on' : '') + '" onclick="toggleAlarmDay(' + i + ')">' + d + '</button>';
+      }).join('');
+    }
+
+    function toggleAlarmDay(idx) {
+      dayActive[idx] = !dayActive[idx];
+      renderAlarmDays();
+    }
+
+    function selectAlarmLabel(idx) {
+      selectedLabelIdx = idx;
+      for (var i = 0; i < 4; i++) {
+        var btn = document.getElementById('atag-' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+    }
+
+    function cycleAlarmPreset() {
+      alarmPresetIdx = (alarmPresetIdx + 1) % alarmPresets.length;
+      var p = alarmPresets[alarmPresetIdx];
+      var ampmEl = document.getElementById('alarm-ampm');
+      var timeEl = document.getElementById('alarm-time-text');
+      if (ampmEl) ampmEl.textContent = p.ampm;
+      if (timeEl) timeEl.textContent = p.time;
+      selectAlarmLabel(p.labelIdx);
+      showPhoneToast('alarm-toast', '🕒 시간을 ' + p.ampm + ' ' + p.time + '로 맞췄습니다!');
+    }
+
+    function saveAlarmMock() {
+      var p = alarmPresets[alarmPresetIdx];
+      var pickedDays = [];
+      for (var i = 0; i < dayNames.length; i++) {
+        if (dayActive[i]) pickedDays.push(dayNames[i]);
+      }
+      var daySummary = pickedDays.length === 7
+        ? '매일 (월·화·수·목·금·토·일) 울림'
+        : (pickedDays.length > 0 ? pickedDays.join('·') + '요일 울림' : '한 번만 울림');
+
+      var titleEl = document.getElementById('saved-alarm-title');
+      var daysEl = document.getElementById('saved-alarm-days');
+      if (titleEl) titleEl.textContent = alarmLabels[selectedLabelIdx].slice(0, 2) + ' ' + p.ampm + ' ' + p.time + ' · ' + alarmLabels[selectedLabelIdx].slice(2).trim();
+      if (daysEl) daysEl.textContent = daySummary;
+
+      showPhoneToast('alarm-toast', '✅ "' + alarmLabels[selectedLabelIdx] + '" 알람이 저장되었습니다!');
+    }
+
+    /* ================= 6. SLIDE 4: 가입 시 [선택] 약관 체크 빼기 ================= */
+    var optChecked = [true, true];
+
+    function updateTermsUI() {
+      for (var i = 0; i < 2; i++) {
+        var row = document.getElementById('opt-term-' + i);
+        var badge = document.getElementById('opt-badge-' + i);
+        if (row) {
+          row.classList.toggle('checked-opt', optChecked[i]);
+          row.classList.toggle('unchecked-opt', !optChecked[i]);
+          var labelText = i === 0
+            ? '<strong>[선택]</strong> 광고성 정보(문자·카톡) 수신'
+            : '<strong>[선택]</strong> 제3자 마케팅·이벤트 제공';
+          row.innerHTML = '<span>' + (optChecked[i] ? '☑️ ' : '⬜ ') + labelText + '</span>' +
+            '<span id="opt-badge-' + i + '" style="font-size:0.74rem;">' + (optChecked[i] ? '눌러서 해제' : '✓ 해제됨!') + '</span>';
+        }
+      }
+
+      var fbBox = document.getElementById('terms-feedback-box');
+      if (fbBox) {
+        if (!optChecked[0] && !optChecked[1]) {
+          fbBox.style.background = '#DCFCE7';
+          fbBox.style.borderColor = '#22C55E';
+          fbBox.style.color = '#166534';
+          fbBox.textContent = '🎉 완벽합니다! 광고 문자·스팸 전화 없이 깔끔하게 가입됩니다!';
+        } else {
+          fbBox.style.background = '#FEF2F2';
+          fbBox.style.borderColor = '#FCA5A5';
+          fbBox.style.color = '#991B1B';
+          fbBox.textContent = '⚠️ 아직 [선택] 광고 항목에 체크가 남아 있습니다!';
+        }
+      }
+    }
+
+    function toggleOptionalTerm(idx) {
+      optChecked[idx] = !optChecked[idx];
+      updateTermsUI();
+      showPhoneToast('terms-toast', optChecked[idx] ? '⚠️ [선택] 광고 동의가 다시 체크됐습니다.' : '✂️ [선택] 광고 동의를 깔끔히 뺐습니다!');
+    }
+
+    function resetTermsDemo() {
+      optChecked = [true, true];
+      updateTermsUI();
+      showPhoneToast('terms-toast', '전체 동의 상태로 되돌렸습니다.');
+    }
+
+    function submitTermsDemo() {
+      if (!optChecked[0] && !optChecked[1]) {
+        showPhoneToast('terms-toast', '🎉 광고 스팸 걱정 없는 클린 회원가입 완료!');
+      } else {
+        showPhoneToast('terms-toast', '⚠️ 먼저 빨간 [선택] 항목 체크를 빼고 가입해 보세요!');
+      }
+    }
+
+    /* ================= 7. SLIDE 5: 깜짝 퀴즈 ================= */
+    function checkQuiz(qNum, isCorrect) {
+      var fb = document.getElementById('quiz-fb-' + qNum);
+      if (!fb) return;
+      fb.classList.remove('correct', 'wrong');
+
+      if (isCorrect) {
+        fb.classList.add('correct');
+        fb.textContent = qNum === 1
+          ? '🎉 정답입니다! [홈 화면에서 삭제]는 바탕화면 아이콘만 정리하는 기능이라 앱은 그대로 남아 있어요!'
+          : '🎉 정답입니다! [필수]만 체크하고 [선택] 광고·마케팅 동의는 체크를 빼야 스팸을 막을 수 있어요!';
+      } else {
+        fb.classList.add('wrong');
+        fb.textContent = qNum === 1
+          ? '😊 아쉬워요! 힌트: 바탕화면 아이콘만 정리되므로 ①번처럼 전체 앱 목록에는 남아 있습니다.'
+          : '😊 아쉬워요! 힌트: 가입 시 꼭 빼야 하는 ①번 [선택] 광고·마케팅 항목을 골라보세요!';
+      }
+    }
+
+    /* ================= 8. 초기화 ================= */
+    window.onload = function () {
+      showSlide(1);
+      updateQrImage();
+      highlightStore(1);
+      renderAlarmDays();
+      updateTermsUI();
+      fetchAttendance(true);
+      startAutoRefresh();
+    };
+  </script>
+</body>
+</html>
